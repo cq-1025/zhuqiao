@@ -250,7 +250,7 @@ const SIM = (() => {
 
   /* hp 血量, dmg 伤害, rate 几秒打一次, range 距离, sight 多远会去打, only 只打建筑, air/ground 能打天上/地上,
      splash 炸一片, charge 冲起来第一下的倍数, follow 跟着队伍走, heal 一次给几个人加血, taunt 多远的敌人会来打它, life 几秒后坏掉, multi 一次射几支箭,
-     beam 激光有多粗（一条线上都打到）, mend 每秒给旁边的塔加多少血（旁边没有敌人就快一倍） */
+     beam 激光有多粗（一条线上都打到）, mend 每秒给旁边用卡片造的塔加多少血（旁边没有敌人就快一倍） */
   const UNITS = {
     spear:   { hp: 240,  dmg: 60,  rate: 1.1,  range: 16,  speed: 34, r: 8,   sight: 92,  ground: 1, air: 0, val: 1 },
     archer:  { hp: 165,  dmg: 56,  rate: 1.1,  range: 92,  speed: 31, r: 8,   sight: 108, ground: 1, air: 1, shot: 'arrow', vel: 330, val: 1.5 },
@@ -289,7 +289,7 @@ const SIM = (() => {
     rider:    { cost: 4, kind: 'unit',  unit: 'rider',   count: 1 }, // 骑兵
     doctor:   { cost: 2, kind: 'unit',  unit: 'doctor',  count: 1 }, // 医生
     dummy:    { cost: 1, kind: 'unit',  unit: 'dummy',   count: 1 }, // 稻草人
-    queen:    { cost: 6, kind: 'unit',  unit: 'queen',   count: 1 }, // 女王
+    queen:    { cost: 7, kind: 'unit',  unit: 'queen',   count: 1 }, // 女王
     arrowT:   { cost: 3, kind: 'tower', unit: 'arrowT' }, // 箭塔
     cannonT:  { cost: 4, kind: 'tower', unit: 'cannonT' }, // 炮塔
     fire:     { cost: 4, kind: 'spell', radius: 50, dmg: 100, bld: 0.35 }, // 火雨
@@ -549,7 +549,7 @@ const SIM = (() => {
         if (u.bld) { u.tgt = null; return; }
       }
       if (u.bld || u.strike > 0) return;
-      if (!t && u.d.mend) {                                          // 没有敌人的时候，女王先修好旁边的塔再往前走
+      if (!t && u.d.mend) {                                          // 没有敌人的时候，女王先修好旁边造的塔再往前走
         const b = this.broken(u, 150);
         if (b) { if (hyp(b.x - u.x, b.y - u.y) - b.r > 60) this.move(u, b, dt, null); return; }
       }
@@ -557,10 +557,10 @@ const SIM = (() => {
       if (goal) this.move(u, goal, dt, !t && goal.main ? u.lane : null);
     }
 
-    /* 旁边坏得最厉害的塔 */
+    /* 旁边坏得最厉害的、用卡片造的塔。地图上的防御塔（外塔、高地塔、大本营）修不了 */
     broken(u, far) {
       let b = null;
-      for (const t of this.units) if (t.side === u.side && t.bld && !t.dead && t.wait <= 0 && !t.d.life && t.hp < t.max && hyp(t.x - u.x, t.y - u.y) - t.r - u.r <= far && (!b || t.hp / t.max < b.hp / b.max)) b = t;
+      for (const t of this.units) if (t.side === u.side && t.bld && !t.main && !t.dead && t.wait <= 0 && !t.d.life && t.hp < t.max && hyp(t.x - u.x, t.y - u.y) - t.r - u.r <= far && (!b || t.hp / t.max < b.hp / b.max)) b = t;
       return b;
     }
     mend(u) {
@@ -900,10 +900,6 @@ const SIM = (() => {
           return;
         }
       }
-      if (H.includes('queen') && rnd() < k.combo) {                  // 塔坏得厉害，放女王去修
-        const b = g.units.filter(u => u.side === me && u.main && !u.dead && !g.locked(u) && u.hp < u.max * 0.62).sort((a, b) => a.hp / a.max - b.hp / b.max)[0];
-        if (b) { this.put('queen', b.x, clamp(own(b.y) + 46, g.top(me, b.x), M.H - 40)); return; }
-      }
       // 2. 跟着水牛、大象或者超级兵一起推
       if (tank && S.rice >= 4 && rnd() < k.combo) {
         const close = t => g.units.some(u => u.side === me && u.type === t && !u.dead && hyp(u.x - tank.x, u.y - tank.y) < 170);
@@ -986,7 +982,7 @@ const LANG = (() => {
     names: { spear: '枪兵', archer: '弓手', buffalo: '水牛', boomer: '鞭炮手', bees: '蜂群', rider: '骑兵', doctor: '医生', dummy: '稻草人', queen: '女王', arrowT: '箭塔', cannonT: '炮塔', fire: '火雨', sticky: '糯米', elephant: '象兵', crossT: '神弩塔', lantern: '孔明灯', drummer: '鼓手', thunder: '雷电', dragon: '神龙' },
     texts: {
       spear: '近战 3 人，打水牛快，怕鞭炮。', archer: '远程 2 人，天上也能打，血少。', buffalo: '血很多，只打塔。让它走前面。', boomer: '远程，炸一片。打不到天上。', bees: '会飞，跑得快。怕弓手和箭塔。', rider: '跑得快。跑起来以后，第一下很疼。', doctor: '跟着士兵走，给旁边的人加血。',
-      dummy: '假人，敌人会先打它。16 秒后坏掉。', queen: '激光打穿一条线，天上也能打。还会修塔。', arrowT: '地上、天上都能打。可以升级。', cannonT: '炸一片，打不到天上。可以升级。', fire: '放哪里都行，烧士兵。对塔弱。', sticky: '粘住一片士兵，3 秒不能动。',
+      dummy: '假人，敌人会先打它。16 秒后坏掉。', queen: '激光打穿一条线，天上也能打。会修你造的塔。', arrowT: '地上、天上都能打。可以升级。', cannonT: '炸一片，打不到天上。可以升级。', fire: '放哪里都行，烧士兵。对塔弱。', sticky: '粘住一片士兵，3 秒不能动。',
       elephant: '血最多，一脚踩一片。', crossT: '一次射 4 支箭，天上也能打。可以升级。', lantern: '会飞，只炸塔。怕弓手和箭塔。', drummer: '旁边的士兵走得更快，打得更快。', thunder: '劈 3 个血最多的敌人，也能劈塔。', dragon: '沿着一条路飞，烧到路上所有的敌人。',
     },
     lessons: ['', '先点一张卡', '再点下面的草地，把它放出来', '上下拖动地图，可以看对面'], miniTip: '点右上角的小地图，可以直接跳过去', pick: '先点下面的一张卡', march: '小兵出发了，它们自己会往前走', grow: '每过 1 分钟，两边的士兵都会变强',
@@ -996,7 +992,7 @@ const LANG = (() => {
     fast: { 1.5: ['大米 1.5 倍！', '长得更快了，多放卡！'], 3: ['大米 3 倍！', '放开打，爽就完了！'] },
     hit: (m, l) => (m === 'base' ? '大本营' : '左右'[l] + '路' + (m === 'keep' ? '高地塔' : '外塔')) + '被打了', lvl: n => `${n} 级！`, rage: '加速！', fixed: '修好了！', toLvl: n => `升到 ${n} 级`, toFix: '修好这座塔', toRage: n => `加速 ${n} 秒`, burn: '烧这条路',
     pass: n => `第 ${n} 关过了！`, all: '三关全过了！', lose: '输了', winS: '你拆掉了对面的大本营！', allS: '你太厉害了！', rows: ['拆掉的塔', '丢掉的塔', '打倒的敌人', '放了几张卡', '用时'],
-    hints: ['等小兵到了塔下，再放水牛一起进攻。', '多看小地图，红点多的那条路要先守。', '看到蜜蜂和孔明灯，马上放弓手或者箭塔。', '让水牛走前面，弓手和医生跟在后面。', '大米存到 15 以上，再一口气进攻。', '敌人很多的时候，先用糯米粘住，再放火雨。', '丢了外塔别着急，你多 5 大米，还有高级卡。', '高地塔丢了，超级兵会来帮你。跟在它后面反扑。', '女王放在坏掉的塔旁边，会把塔修好。', '拆对面的高地塔以前，先存点大米，好挡住超级兵。'],
+    hints: ['等小兵到了塔下，再放水牛一起进攻。', '多看小地图，红点多的那条路要先守。', '看到蜜蜂和孔明灯，马上放弓手或者箭塔。', '让水牛走前面，弓手和医生跟在后面。', '大米存到 15 以上，再一口气进攻。', '敌人很多的时候，先用糯米粘住，再放火雨。', '丢了外塔别着急，你多 5 大米，还有高级卡。', '高地塔丢了，超级兵会来帮你。跟在它后面反扑。', '女王会修你造的塔，但是外塔和高地塔修不了。', '拆对面的高地塔以前，先存点大米，好挡住超级兵。'],
   };
   const side = l => ['trái', 'phải'][l];
   const vi = {
@@ -1009,7 +1005,7 @@ const LANG = (() => {
     names: { spear: 'Lính giáo', archer: 'Cung thủ', buffalo: 'Trâu', boomer: 'Ném pháo', bees: 'Bầy ong', rider: 'Kỵ binh', doctor: 'Thầy lang', dummy: 'Bù nhìn', queen: 'Nữ hoàng', arrowT: 'Tháp cung', cannonT: 'Tháp pháo', fire: 'Mưa lửa', sticky: 'Bánh chưng', elephant: 'Voi chiến', crossT: 'Nỏ thần', lantern: 'Đèn trời', drummer: 'Tay trống', thunder: 'Sấm sét', dragon: 'Rồng thần' },
     texts: {
       spear: '3 lính đánh gần. Hạ trâu nhanh, sợ ném pháo.', archer: '2 người bắn xa, bắn được cả trên trời. Ít máu.', buffalo: 'Rất nhiều máu, chỉ đánh trụ và tháp. Cho đi trước.', boomer: 'Ném xa, nổ cả đám. Không đánh được trên trời.', bees: 'Biết bay, rất nhanh. Sợ cung thủ và tháp cung.', rider: 'Chạy nhanh. Lấy đà xong thì cú đánh đầu rất đau.', doctor: 'Đi theo lính, hồi máu cho người bên cạnh.',
-      dummy: 'Hình nộm, địch sẽ đánh nó trước. 16 giây sau thì hỏng.', queen: 'Bắn laser xuyên cả hàng, cả trên trời. Biết sửa trụ và tháp.', arrowT: 'Bắn được cả dưới đất lẫn trên trời. Nâng cấp được.', cannonT: 'Nổ cả đám, không bắn được trên trời. Nâng cấp được.', fire: 'Thả ở đâu cũng được, đốt lính. Yếu với trụ.', sticky: 'Dính chân cả đám lính, 3 giây không đi được.',
+      dummy: 'Hình nộm, địch sẽ đánh nó trước. 16 giây sau thì hỏng.', queen: 'Bắn laser xuyên cả hàng, cả trên trời. Biết sửa tháp bạn xây.', arrowT: 'Bắn được cả dưới đất lẫn trên trời. Nâng cấp được.', cannonT: 'Nổ cả đám, không bắn được trên trời. Nâng cấp được.', fire: 'Thả ở đâu cũng được, đốt lính. Yếu với trụ.', sticky: 'Dính chân cả đám lính, 3 giây không đi được.',
       elephant: 'Nhiều máu nhất, giẫm một phát trúng cả đám.', crossT: 'Bắn 4 mũi tên một lúc, cả trên trời. Nâng cấp được.', lantern: 'Biết bay, chỉ ném bom vào trụ và tháp. Sợ cung thủ và tháp cung.', drummer: 'Lính bên cạnh đi nhanh hơn, đánh nhanh hơn.', thunder: 'Đánh 3 kẻ địch nhiều máu nhất, trúng cả trụ và tháp.', dragon: 'Bay dọc một đường, đốt hết địch trên đường đó.',
     },
     lessons: ['', 'Chạm vào một thẻ trước', 'Rồi chạm vào bãi cỏ bên dưới để thả ra', 'Kéo bản đồ lên xuống để xem phía địch'], miniTip: 'Chạm bản đồ nhỏ ở góc phải để nhảy tới đó', pick: 'Chạm vào một thẻ ở dưới trước', march: 'Lính đã xuất phát, chúng tự đi lên phía trước', grow: 'Cứ mỗi phút, lính hai bên đều mạnh lên',
@@ -1019,7 +1015,7 @@ const LANG = (() => {
     fast: { 1.5: ['Gạo nhanh gấp 1,5!', 'Thả nhiều thẻ vào!'], 3: ['Gạo nhanh gấp 3!', 'Cứ thả ga đi!'] },
     hit: (m, l) => (m === 'base' ? 'Nhà chính' : (m === 'keep' ? 'Trụ trong ' : 'Trụ ngoài ') + side(l)) + ' bị đánh', lvl: n => `Cấp ${n}!`, rage: 'Tăng tốc!', fixed: 'Sửa xong!', toLvl: n => `Lên cấp ${n}`, toFix: 'Sửa tháp này', toRage: n => `Tăng tốc ${n} giây`, burn: 'Đốt đường này',
     pass: n => `Qua màn ${n}!`, all: 'Qua cả 3 màn!', lose: 'Thua rồi', winS: 'Bạn đã phá nhà chính của địch!', allS: 'Bạn giỏi quá!', rows: ['Trụ đã phá', 'Trụ bị mất', 'Địch bị hạ', 'Thẻ đã thả', 'Thời gian'],
-    hints: ['Chờ lính tới chân trụ rồi hãy thả trâu cùng tấn công.', 'Để ý bản đồ nhỏ: đường nào nhiều chấm đỏ thì giữ trước.', 'Thấy ong hoặc đèn trời thì thả ngay cung thủ hoặc tháp cung.', 'Cho trâu đi trước, cung thủ và thầy lang theo sau.', 'Để dành hơn 15 gạo rồi tấn công một lượt.', 'Địch đông thì dùng bánh chưng giữ chân, rồi thả mưa lửa.', 'Mất trụ ngoài đừng lo: bạn được thêm 5 gạo và thẻ cao cấp.', 'Mất trụ trong thì có lính siêu cấp tới giúp. Cho quân đi theo nó để phản công.', 'Thả nữ hoàng cạnh trụ bị hỏng để sửa trụ.', 'Trước khi phá trụ trong của địch, để dành ít gạo để chặn lính siêu cấp.'],
+    hints: ['Chờ lính tới chân trụ rồi hãy thả trâu cùng tấn công.', 'Để ý bản đồ nhỏ: đường nào nhiều chấm đỏ thì giữ trước.', 'Thấy ong hoặc đèn trời thì thả ngay cung thủ hoặc tháp cung.', 'Cho trâu đi trước, cung thủ và thầy lang theo sau.', 'Để dành hơn 15 gạo rồi tấn công một lượt.', 'Địch đông thì dùng bánh chưng giữ chân, rồi thả mưa lửa.', 'Mất trụ ngoài đừng lo: bạn được thêm 5 gạo và thẻ cao cấp.', 'Mất trụ trong thì có lính siêu cấp tới giúp. Cho quân đi theo nó để phản công.', 'Nữ hoàng sửa được tháp bạn xây, nhưng không sửa được trụ.', 'Trước khi phá trụ trong của địch, để dành ít gạo để chặn lính siêu cấp.'],
   };
   const all = { zh, vi }; let now = 'zh';
   const t = (k, ...a) => { const v = all[now][k]; return typeof v === 'function' ? v(...a) : v; };
