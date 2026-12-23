@@ -38,7 +38,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 .team i.gone{background:#ffffff24}
 .team.me{--c:#5db4ff}.team.foe{--c:#ff7a58}
 #clock{text-align:center;min-width:86px;line-height:1.05}
-#clock small{display:block;font-size:11px;color:var(--dim)}
+#clock small{display:block;font-size:11px;color:var(--dim)}#clock small.me{color:#7cc4ff;font-weight:700}#clock small.foe{color:#ff8a6b;font-weight:700}#clock small.both{color:var(--gold);font-weight:700}
 #clock strong{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 
 #stage{position:relative;flex:1;min-height:0;touch-action:none;background:#3a7033;overflow:hidden}
@@ -163,7 +163,7 @@ html[lang=vi] .card .nm{font-size:11px;letter-spacing:-.02em}html[lang=vi] .card
 html[lang=vi] .team{gap:4px}html[lang=vi] .team b{font-size:12px;margin:0 1px}html[lang=vi] #clock small{font-size:10.5px}
 html[lang=vi] #guide .rules,html[lang=vi] #info p{font-size:13px;line-height:1.4}
 html[lang=vi] #bDeck b{font-size:15.5px}html[lang=vi] .tab{font-size:13px}html[lang=vi] #decks h2{font-size:26px}html[lang=vi] #deckOld{grid-template-columns:repeat(5,minmax(0,1fr))}html[lang=vi] #deckOld span{font-size:10.5px;letter-spacing:-.02em}
-@media(max-height:790px){#guide{padding-top:10px}#guide .rules{gap:1px;margin-bottom:9px}html[lang=vi] #guide .rules{font-size:12.5px;line-height:1.36}#guide .grid{margin-bottom:9px}#info{min-height:62px;padding:7px 12px}#guide .keys{margin-top:8px}}
+@media(max-height:790px){#guide{padding-top:10px}#guide .rules{gap:1px;margin-bottom:9px}html[lang=vi] #guide .rules{font-size:12.5px;line-height:1.29}#guide .grid{margin-bottom:9px}#info{min-height:62px;padding:7px 12px}#guide .keys{margin-top:8px}}
 @media(max-width:385px){#bDeck{gap:8px;padding:8px 11px}#bDeck .minis{gap:3px}#bDeck .minis canvas{width:31px;height:31px}}
 /* 矮的手机：菜单挤一点，按钮才都看得到 */
 @media(max-height:680px){#menu,#end{gap:8px;padding:14px 24px}#menu h1{font-size:50px}html[lang=vi] #menu h1{font-size:36px}#menu .big{margin-top:3px;padding:11px 18px}#end h2{font-size:34px}html[lang=vi] #end h2{font-size:28px}#endStars{font-size:28px}#got{padding:7px 12px 9px}#got .minis canvas{width:42px;height:42px}#endL{gap:2px 22px;font-size:14px;margin-bottom:2px}}
@@ -267,19 +267,20 @@ const SIM = (() => {
     ],
     camps: [[100, 1100], [340, 1100]],
   };
-  /* every：几秒涨 1 个大米，max：最多存多少，gift：丢一座外塔补多少，boost：[多少秒以后, 两边的大米快几倍] */
-  const RICE = { start: 5, every: 1.5, max: 20, gift: 5, boost: [[300, 1.5], [600, 3]] };
+  /* every：几秒涨 1 个大米，max：最多存多少，gift：丢一座外塔补多少，prize：攻破一座高地塔奖励多少（刚好够放一次神龙），boost：[多少秒以后, 两边的大米快几倍] */
+  const RICE = { start: 5, every: 1.5, max: 20, gift: 5, prize: 9, boost: [[300, 1.5], [600, 3]] };
   /* 兵线：第一波几秒后出发，之后每几秒一波，第几波开始多一个弩兵。
      grow：每过一分钟，两边所有士兵和火雨变强多少（塔不变强，所以一定打得完）。
-     rally：丢了一座高地塔，那条路一共来几个超级兵帮忙反扑 */
-  const LINE = { first: 3, every: 20, more: 6, grow: 0.12, rally: 3 };
+     rally：丢了高地塔的那条路，马上来一个超级兵帮忙反扑，以后每几波小兵再来一个，一直有。
+     bulk：超级兵跟着时间变强，但是只有别的士兵的几成（一直有，所以不能长得太快） */
+  const LINE = { first: 3, every: 20, more: 6, grow: 0.12, rally: 4, bulk: 0.5 };
 
   /* hp 血量, dmg 伤害, rate 几秒打一次, range 距离, sight 多远会去打, only 只打建筑, air/ground 能打天上/地上,
      splash 炸一片, charge 冲起来第一下的倍数, follow 跟着队伍走, heal 一次给几个人加血, taunt 多远的敌人会来打它, life 几秒后坏掉, multi 一次射几支箭,
      beam 激光有多粗（一条线上都打到）, mend 每秒给旁边用卡片造的塔加多少血（旁边没有敌人就快一倍）,
      leap 跳着走（能跳过河和墙）, daze 打中以后震晕几秒, chill 打中以后变慢几秒, gulp 血少于这么多的士兵一口吞掉, farm 每 rate 秒长几个大米,
      guard/reach 旁边多远的自己人少受多少伤害, volley 一次几支火箭, soft 对塔的伤害打几折, bang 跑过去自己爆炸, trap 敌人走多近就爆炸,
-     cone 喷一片火（左右各多大角度）, quake 从天上掉下来的时候 [伤害, 多大一片, 震晕几秒], split 死了以后变成 [什么, 几个] */
+     cone 喷一片火（左右各多大角度）, crash 被打下来的时候炸一片 [伤害, 多大一片], beat 鼓声让士兵 [打得快多少, 走得快多少], quake 从天上掉下来的时候 [伤害, 多大一片, 震晕几秒], split 死了以后变成 [什么, 几个] */
   const UNITS = {
     spear:   { hp: 240,  dmg: 60,  rate: 1.1,  range: 16,  speed: 34, r: 8,   sight: 92,  ground: 1, air: 0, val: 1 },
     archer:  { hp: 165,  dmg: 56,  rate: 1.1,  range: 92,  speed: 31, r: 8,   sight: 108, ground: 1, air: 1, shot: 'arrow', vel: 330, val: 1.5 },
@@ -308,12 +309,12 @@ const SIM = (() => {
     lion:    { hp: 2500, dmg: 150, rate: 1.5,  range: 10,  speed: 25, r: 16,  sight: 96,  ground: 1, air: 0, quake: [260, 48, 1.3], val: 7 },
     yeti:    { hp: 2750, dmg: 140, rate: 1.6,  range: 12,  speed: 25, r: 17,  sight: 98,  ground: 1, air: 0, splash: 32, chill: 1.2, split: ['snowman', 4], val: 8 },
     elephant: { hp: 3900, dmg: 122, rate: 1.7, range: 12,  speed: 21, r: 19,  sight: 100, ground: 1, air: 0, splash: 34, val: 9 },
-    lantern: { hp: 1250, dmg: 260, rate: 1.9,  range: 6,   speed: 27, r: 13,  sight: 150, ground: 1, air: 0, fly: 1, only: 1, splash: 34, val: 6 },
-    drummer: { hp: 560,  dmg: 0,   rate: 0.3,  range: 88,  speed: 36, r: 9,   follow: 1, val: 3 },
+    lantern: { hp: 1900, dmg: 380, rate: 1.9,  range: 6,   speed: 36, r: 13,  sight: 150, ground: 1, air: 0, fly: 1, only: 1, splash: 42, crash: [380, 48], val: 7 },
+    drummer: { hp: 1000, dmg: 0,   rate: 0.3,  range: 112, speed: 42, r: 9,   follow: 1, beat: [1, 1.4], val: 4 },
     // 小兵：自动出发，不用大米
     grunt:   { hp: 150,  dmg: 17,  rate: 1.0,  range: 11,  speed: 33, r: 6.5, sight: 86,  ground: 1, air: 0, minion: 1, val: 0.35 },
     slinger: { hp: 95,   dmg: 22,  rate: 1.3,  range: 76,  speed: 33, r: 6.5, sight: 92,  ground: 1, air: 1, minion: 1, shot: 'arrow', vel: 300, val: 0.4 },
-    brute:   { hp: 3300, dmg: 175, rate: 1.1,  range: 16,  speed: 36, r: 14,  sight: 135, ground: 1, air: 0, minion: 1, splash: 26, val: 6 },
+    brute:   { hp: 2500, dmg: 150, rate: 1.1,  range: 16,  speed: 36, r: 14,  sight: 135, ground: 1, air: 0, minion: 1, splash: 26, val: 6 },
     // 卡片造的塔
     arrowT:  { hp: 660,  dmg: 40,  rate: 0.85, range: 104, r: 13, ground: 1, air: 1, bld: 1, shot: 'arrow', vel: 380, val: 3 },
     cannonT: { hp: 720,  dmg: 78,  rate: 1.9,  range: 96,  r: 14, ground: 1, air: 0, bld: 1, shot: 'ball', vel: 250, splash: 26, val: 4 },
@@ -358,7 +359,7 @@ const SIM = (() => {
     elephant: { cost: 8, kind: 'unit',  unit: 'elephant', count: 1, tier: 1 }, // 象兵
     crossT:   { cost: 7, kind: 'tower', unit: 'crossT', tier: 1 }, // 神弩塔
     lantern:  { cost: 6, kind: 'unit',  unit: 'lantern', count: 1, tier: 1 }, // 孔明灯
-    drummer:  { cost: 5, kind: 'unit',  unit: 'drummer', count: 1, tier: 2 }, // 鼓手
+    drummer:  { cost: 4, kind: 'unit',  unit: 'drummer', count: 1, tier: 2 }, // 鼓手
     thunder:  { cost: 6, kind: 'spell', radius: 72, dmg: 620, bld: 0.5, hits: 3, tier: 2 }, // 雷电
     dragon:   { cost: 9, kind: 'spell', radius: 44, dmg: 420, bld: 0.4, big: 0.5, tier: 2 }, // 神龙。big：超级兵直接扣掉一半血
   };
@@ -393,7 +394,7 @@ const SIM = (() => {
       this.fast = 1;                                                   // 大米现在快几倍
       this.down = [0, 1].map(() => this.map.lanes.map(() => 0));       // 每条路倒了几座塔
       this.order = [0, 1].map(() => this.map.lanes.map(() => []));     // 每条路要按顺序拆的塔
-      this.rally = [0, 1].map(() => this.map.lanes.map(() => 0));      // 每条路还有几个超级兵要来
+      this.rally = [0, 1].map(() => this.map.lanes.map(() => -1));     // 每条路的高地塔丢了以后，过了几波小兵（-1：还没丢）
       const [a, b] = o.decks || [0, 0]; this.sides = [this.newSide(o.first, a), this.newSide(false, b)];
       this.addMain(0); this.addMain(1);
       this.line = 0; this.lineT = LINE.first;
@@ -555,28 +556,33 @@ const SIM = (() => {
       this.lineT -= dt;
       if (this.lineT > 0) return;
       this.lineT += LINE.every; this.line++;
-      const m = this.might(), H = this.map.H;
+      const m = this.might(), H = this.map.H, big = [0, 1].map(s => this.soon(s));
       for (const side of [0, 1]) this.map.camps.forEach(([cx, cy], lane) => {
         const list = ['grunt', 'grunt', 'grunt', 'slinger'];
         if (this.line >= LINE.more) list.push('slinger');
-        if (this.rally[side][lane] > 0) { this.rally[side][lane]--; list.unshift('brute'); }
-        list.forEach((type, i) => this.queue.push({ t: this.time + i * 0.42, side, type, lane, x: cx + (i % 2 ? 7 : -7), y: side ? H - cy : cy, wait: 0.4, mult: m, power: m }));
+        if (this.rally[side][lane] >= 0 && ++this.rally[side][lane] % LINE.rally === 0) list.unshift('brute');
+        list.forEach((type, i) => { const k = type === 'brute' ? this.bulk() : m; this.queue.push({ t: this.time + i * 0.42, side, type, lane, x: cx + (i % 2 ? 7 : -7), y: side ? H - cy : cy, wait: 0.4, mult: k, power: k }); });
       });
-      this.ev('line', { n: this.line });
+      this.ev('line', { n: this.line, big });
     }
 
-    /* 高地塔丢了：丢塔的一方，这条路马上出一个超级兵，后面几波小兵也各带一个。给他一个反扑的机会 */
+    bulk() { return 1 + (this.might() - 1) * LINE.bulk; }               // 超级兵现在强几倍
+    /* 下一波小兵里，这一边会不会有超级兵 */
+    soon(side) { return this.rally[side].some(n => n >= 0 && (n + 1) % LINE.rally === 0); }
+
+    /* 高地塔丢了：丢塔的一方，这条路马上出一个超级兵，以后每 4 波小兵再带一个。给他一个反扑的机会 */
     big(side, lane) {
-      const [x, y] = this.map.camps[lane], m = this.might();
-      this.rally[side][lane] = LINE.rally - 1;
+      const [x, y] = this.map.camps[lane], m = this.bulk();
+      this.rally[side][lane] = 0;
       this.queue.push({ t: this.time + 0.6, side, type: 'brute', lane, x, y: side ? this.map.H - y : y, wait: 0.4, mult: m, power: m });
     }
 
-    /* 攻破高地的一方马上拿到神龙，好对付超级兵 */
+    /* 攻破高地的一方马上拿到神龙和 9 大米，好对付超级兵 */
     arm(side) {
       while (this.stage < 2) this.unlock();
-      const S = this.sides[side]; if (S.hand[4] === 'dragon') return;
-      S.elite = [S.hand[4], ...S.elite.filter(k => k !== 'dragon')]; S.hand[4] = 'dragon'; this.ev('armed', { side });
+      const S = this.sides[side], fresh = S.hand[4] !== 'dragon'; S.rice = Math.min(RICE.max, S.rice + RICE.prize);
+      if (fresh) { S.elite = [S.hand[4], ...S.elite.filter(k => k !== 'dragon')]; S.hand[4] = 'dragon'; }
+      this.ev('armed', { side, n: RICE.prize, fresh });
     }
 
     arrive() {
@@ -613,7 +619,7 @@ const SIM = (() => {
         u.hp -= u.max / u.d.life * dt; if (u.hp <= 0) this.die(u); return;
       }
       if (u.rage > 0) { u.rage -= dt; u.cool -= dt; }
-      if (u.haste > 0) { u.haste -= dt; u.cool -= dt * 0.5; }                                    // 听到鼓声，打得更快
+      if (u.haste > 0) { u.haste -= dt; u.cool -= dt * UNITS.drummer.beat[0]; }                  // 听到鼓声，打得更快
       if (u.chill > 0) { u.chill -= dt; u.cool += dt * 0.35; }                                   // 冻得打不快
       u.cool -= dt; u.moving = false;
       if (u.air > 0) return this.hop(u, null, dt);                                             // 青蛙跳在半空中
@@ -654,7 +660,7 @@ const SIM = (() => {
         if (u.air <= 0) { u.air = 0; u.rest = 0.4; const l = this.blast(u.x, u.y, u.d.splash, u.dmg * 0.5, u.side, u.type, false, 0); if (l.length) this.ev('thud', { x: u.x, y: u.y, r: u.d.splash }); for (const q of l) this.dizzy(q, u.d.daze); }
         return;
       }
-      if (u.rest > 0) { u.rest -= dt * (u.haste > 0 ? 1.4 : 1) * (u.chill > 0 ? 0.6 : 1); return; }
+      if (u.rest > 0) { u.rest -= dt * (u.haste > 0 ? UNITS.drummer.beat[1] : 1) * (u.chill > 0 ? 0.6 : 1); return; }
       const dx = goal.x - u.x, dy = goal.y - u.y, d = hyp(dx, dy) || 1, L = clamp(d - goal.r - u.r - 3, 8, u.d.speed * this.map.pace); let hx = dx / d * L, hy = dy / d * L;
       for (const w of this.map.walls) {
         const y = u.y + hy, over = dy > 0 ? u.y <= w.a + 1 && y > w.a - 6 : u.y >= w.b - 1 && y < w.b + 6;
@@ -702,7 +708,7 @@ const SIM = (() => {
           const ill = by.filter(t => t.hp < t.max).sort((a, b) => a.hp / a.max - b.hp / b.max).slice(0, u.d.heal);
           for (const t of ill) { const n = Math.min(u.dmg, t.max - t.hp); t.hp += n; this.sides[u.side].dealt.doctor = (this.sides[u.side].dealt.doctor || 0) + n; this.ev('heal', { x: t.x, y: t.y, side: u.side }); }
           if (ill.length) u.swing = SWING;
-        } else { for (const t of by) t.haste = 0.5; if (by.length && u.swing <= 0) u.swing = SWING; }
+        } else { for (const t of by) t.haste = 0.5; if (by.length && u.swing <= 0) u.swing = SWING; u.fix -= u.d.rate; if (by.length && u.fix <= 0) { u.fix = 0.9; this.ev('beat', { x: u.x, y: u.y, side: u.side }); } }
       }
       const back = u.side ? -1 : 1, far = t => hyp(t.x - u.x, t.y - u.y);
       if (!u.pal || u.pal.dead || far(u.pal) > 330) {
@@ -785,7 +791,7 @@ const SIM = (() => {
     }
 
     move(u, goal, dt, lane) {
-      const [wx, wy] = this.way(u, goal, lane), sp = u.hen > 0 ? 17 : u.d.speed * this.map.pace * (u.haste > 0 ? 1.3 : 1) * (u.chill > 0 ? 0.6 : 1) * (u.d.charge && u.run > RUN ? 1.35 : 1);
+      const [wx, wy] = this.way(u, goal, lane), sp = u.hen > 0 ? 17 : u.d.speed * this.map.pace * (u.haste > 0 ? UNITS.drummer.beat[1] : 1) * (u.chill > 0 ? 0.6 : 1) * (u.d.charge && u.run > RUN ? 1.35 : 1);
       let dx = wx - u.x, dy = wy - u.y, l = hyp(dx, dy) || 1;
       dx /= l; dy /= l;
       if (!u.fly && u.ghost <= 0) {
@@ -910,6 +916,7 @@ const SIM = (() => {
       if (!t.bld) this.sides[foe].kills++;
       this.ev('die', { x: t.x, y: t.y, type: t.type, side: t.side, fly: t.fly, bld: t.bld, main: t.main, lane: t.lane, r: t.r });
       if (t.d.bang && !t.done) { t.done = true; this.bang(t, 0.5); }       // 炸药兵在路上被打死，也会炸
+      if (t.d.crash && !(t.hen > 0)) { const [n, r] = t.d.crash; this.ev('bang', { x: t.x, y: t.y, r, fall: true }); this.blast(t.x, t.y, r, n * t.dmg / t.d.dmg, t.side, t.type, false); }   // 孔明灯掉下来，也炸一片
       if (t.d.split && !(t.hen > 0)) { const [k, n] = t.d.split; for (let i = 0; i < n; i++) this.make(t.side, k, clamp(t.x + Math.cos(i / n * TAU + 0.8) * 15, 9, this.map.W - 9), clamp(t.y + Math.sin(i / n * TAU + 0.8) * 12, 9, this.map.H - 9), { wait: 0.3, lane: t.lane, mult: t.max / t.d.hp, power: t.dmg / t.d.dmg }); }
       if (!t.main) return;
       this.sides[foe].score++;
@@ -1080,6 +1087,11 @@ const SIM = (() => {
         const list = any(BACK).filter(q => (q !== 'doctor' && q !== 'drummer') || !close(q));
         if (list.length) { this.put(list[(rnd() * Math.min(3, list.length)) | 0], tank.x + (rnd() - 0.5) * 24, clamp(own(tank.y) + 36, g.top(me, tank.x), M.H - 40)); return; }
       }
+      // 自己人多的地方，放一个鼓手
+      if (H.includes('drummer') && rnd() < k.combo) {
+        let best = null, bs = 6; for (const u of g.units) { if (u.side !== me || u.bld || u.dead || u.d.follow) continue; let s = 0; for (const v of g.units) if (v.side === me && !v.bld && !v.dead && hyp(v.x - u.x, v.y - u.y) < 80) s += v.type === 'drummer' ? -99 : v.d.val; if (s > bs) { bs = s; best = u; } }
+        if (best) { this.put('drummer', best.x, clamp(own(best.y) + 26, g.top(me, best.x), M.H - 40)); return; }
+      }
       // 3. 大米攒够了，就造塔或者一口气进攻，打到快没大米为止
       if (S.rice >= this.goal) { this.rush = true; this.goal = k.atk + rnd() * k.save; } else if (S.rice < 4) this.rush = false;
       if (!this.rush) return;
@@ -1161,16 +1173,16 @@ const LANG = (() => {
     rec: (g, w) => `玩了 ${g} 局，赢了 ${w} 局`, look: '看规则和卡片', pause: '暂停', go: '继续', redo: '重新开始', home: '回到菜单', back: '返回', next: '下一关', again: '再打一次',
     deck: '卡组', deckT: '选卡组', change: '换', deckOf: s => `${s}卡组`, mainT: '主要的卡', restT: '还有这些卡', useDeck: '用这套卡组', inUse: '正在用这套', deckLock: n => `打赢第 ${n} 关就能用`, gotDeck: s => `新卡组：${s}！`, gotTip: '已经帮你换上了', swap: '换卡组', aLockDeck: '还不能用',
     deckTxt: ['最开始的卡组，什么都有一点。', '青蛙会跳，鳄鱼会吞，米仓会长大米。', '全是火药：火箭、炸药、地雷、喷火。', '让敌人变慢，还能把他们变成小鸡。'],
-    me: '我', foe: '敌', rice: '大米', soon: '下一张', wave: s => `下波小兵 ${s} 秒`, shut: '高级卡<small>外塔倒了<br>解锁</small>', cost: n => `${n} 大米`, need: (k, n) => `${k}，要 ${n} 大米`, colon: '：',
+    me: '我', foe: '敌', rice: '大米', soon: '下一张', wave: s => `下波小兵 ${s} 秒`, waveBig: s => `超级兵 ${s} 秒`, shut: '高级卡<small>外塔倒了<br>解锁</small>', cost: n => `${n} 大米`, need: (k, n) => `${k}，要 ${n} 大米`, colon: '：',
     aSound: '声音开关', aMe: '我方剩下的塔', aFoe: '敌方剩下的塔', aMini: '小地图，点哪里就看哪里', aLock: '还没解锁',
     rulesT: '对战规则', normalT: '普通卡', eliteT: '高级卡', tapT: '点一下看说明', whenT: '外塔倒了才有', keys: '按住鼠标拖动地图，或者用滚轮。<br>按 1–5 选卡，按空格暂停。',
-    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方会来 3 个很强的超级兵，帮他反扑。', '神龙一下打掉超级兵一半血。谁攻破高地，谁马上拿到神龙。', '同样的塔放在一起就升级。塔想造几座都行。', '5 分钟后大米快 1.5 倍，10 分钟后快 3 倍。', '士兵每分钟都会变强，塔不会。', '每打开新的一关，就多一套新卡组。对面用的是那一关的卡组。'],
+    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方马上来 1 个超级兵帮他反扑，以后每 4 波小兵再来 1 个。', '神龙一下打掉超级兵一半血。谁攻破高地，谁马上拿到神龙和 9 大米。', '同样的塔放在一起就升级。塔想造几座都行。', '5 分钟后大米快 1.5 倍，10 分钟后快 3 倍。', '士兵每分钟都会变强，塔不会。', '每打开新的一关，就多一套新卡组。对面用的是那一关的卡组。'],
     names: { spear: '枪兵', archer: '弓手', buffalo: '水牛', boomer: '鞭炮手', bees: '蜂群', rider: '骑兵', doctor: '医生', dummy: '稻草人', queen: '女王', arrowT: '箭塔', cannonT: '炮塔', fire: '火雨', sticky: '糯米', elephant: '象兵', crossT: '神弩塔', lantern: '孔明灯', drummer: '鼓手', thunder: '雷电', dragon: '神龙',
       frog: '青蛙', croc: '鳄鱼', barn: '米仓', wave: '大浪', turtle: '神龟', rocket: '火箭车', keg: '炸药兵', mine: '地雷', flamer: '喷火兵', lion: '石狮子', wolf: '雪狼', mage: '冰法师', iceT: '冰塔', hen: '变小鸡', yeti: '雪怪' },
     texts: {
       spear: '近战 3 人，打水牛快，怕鞭炮。', archer: '远程 2 人，天上也能打，血少。', buffalo: '血很多，只打塔。让它走前面。', boomer: '远程，炸一片。打不到天上。', bees: '会飞，跑得快。怕弓手和箭塔。', rider: '跑得快。跑起来以后，第一下很疼。', doctor: '跟着士兵走，给旁边的人加血。',
       dummy: '假人，敌人会先打它。16 秒后坏掉。', queen: '激光打穿一条线，天上也能打。会修你造的塔。', arrowT: '地上、天上都能打。可以升级。', cannonT: '炸一片，打不到天上。可以升级。', fire: '放哪里都行，烧士兵。对塔弱。', sticky: '粘住一片士兵，3 秒不能动。',
-      elephant: '血最多，一脚踩一片。', crossT: '一次射 4 支箭，天上也能打。可以升级。', lantern: '会飞，只炸塔。怕弓手和箭塔。', drummer: '旁边的士兵走得更快，打得更快。', thunder: '劈 3 个血最多的敌人，也能劈塔。', dragon: '沿着一条路飞，烧到所有敌人。超级兵直接掉一半血。',
+      elephant: '血最多，一脚踩一片。', crossT: '一次射 4 支箭，天上也能打。可以升级。', lantern: '会飞，炸塔很疼，被打下来也会炸一片。怕弓手和箭塔。', drummer: '旁边的士兵打得快一倍，走得也更快。', thunder: '劈 3 个血最多的敌人，也能劈塔。', dragon: '沿着一条路飞，烧到所有敌人。超级兵直接掉一半血。',
       frog: '2 只，一跳一跳，能跳过河。落地把敌人震晕。', croc: '血少的士兵一口吞掉，自己还会回血。', barn: '每 5 秒多 1 个大米，一共 6 个。放在后面。', wave: '一个大浪，把敌人推回去。推不动塔。', turtle: '走得慢，血很多。旁边的自己人少受 4 成伤害。',
       rocket: '很远就能打，一次 6 支火箭。怕敌人靠近。', keg: '跑到塔下面爆炸，塔很疼。路上被打死也会炸。', mine: '埋 3 个在地下，敌人踩到就炸。', flamer: '喷一大片火，天上也能烧。要走近才行。', lion: '从天上掉下来，放哪里都行，旁边的敌人都震晕。',
       wolf: '3 只，跑得快。被咬的敌人会变慢。', mage: '冰球炸一片，敌人会变慢。天上也能打。', iceT: '让敌人变慢，天上也能打。可以升级。', hen: '把一片敌人变成小鸡，4 秒不能打人。', yeti: '血很多。死了以后，变成 4 个小雪人。',
@@ -1178,11 +1190,11 @@ const LANG = (() => {
     lessons: ['', '先点一张卡', '再点下面的草地，把它放出来', '上下拖动地图，可以看对面'], miniTip: '点右上角的小地图，可以直接跳过去', pick: '先点下面的一张卡', march: '小兵出发了，它们自己会往前走', grow: '每过 1 分钟，两边的士兵都会变强',
     why: { zone: '只能放在自己这边。拆了外塔，才能往前放', rice: '大米不够，等一下', locked: '一座外塔倒了，才能用高级卡', max: '这座塔正在加速', full: '这里放不下' },
     goal: '拆掉对面的大本营就赢', outerWon: l => `拆掉${'左右'[l]}路外塔！`, outerLost: l => `${'左右'[l]}路外塔丢了！`, keepWon: l => `攻破${'左右'[l]}路高地！`, keepLost: l => `${'左右'[l]}路高地丢了！`,
-    front: '士兵和塔可以往前放了。', gift: n => `补你 ${n} 大米。`, fresh: '高级卡解锁！', hold: '守住高地塔！', bigFoe: n => `对面来 ${n} 个超级兵，用神龙打他们！`, bigMe: n => `${n} 个超级兵来帮你，快反扑！`, plus: n => `+${n} 大米`, unlock: s => '新的高级卡：' + s, and: '、',
+    front: '士兵和塔可以往前放了。', gift: n => `补你 ${n} 大米。`, fresh: '高级卡解锁！', hold: '守住高地塔！', bigFoe: n => `神龙到手，多 ${n} 大米。小心超级兵！`, bigMe: '超级兵来帮你了，快反扑！', bigWave: ['你的超级兵出发了，跟着它进攻！', '小心，对面的超级兵来了！', '两边的超级兵都出发了！'], plus: n => `+${n} 大米`, unlock: s => '新的高级卡：' + s, and: '、',
     fast: { 1.5: ['大米 1.5 倍！', '长得更快了，多放卡！'], 3: ['大米 3 倍！', '放开打，爽就完了！'] },
     hit: (m, l) => (m === 'base' ? '大本营' : '左右'[l] + '路' + (m === 'keep' ? '高地塔' : '外塔')) + '被打了', lvl: n => `${n} 级！`, rage: '加速！', fixed: '修好了！', toLvl: n => `升到 ${n} 级`, toFix: '修好这座塔', toRage: n => `加速 ${n} 秒`, burn: '烧这条路',
     pass: n => `第 ${n} 关过了！`, all: '四关全过了！', lose: '输了', winS: '你拆掉了对面的大本营！', allS: '你太厉害了！', rows: ['拆掉的塔', '丢掉的塔', '打倒的敌人', '放了几张卡', '用时'],
-    hints: ['等小兵到了塔下，再放水牛一起进攻。', '多看小地图，红点多的那条路要先守。', '看到蜜蜂和孔明灯，马上放弓手或者箭塔。', '让水牛走前面，弓手和医生跟在后面。', '大米存到 15 以上，再一口气进攻。', '敌人很多的时候，先用糯米粘住，再放火雨。', '丢了外塔别着急，你多 5 大米，还有高级卡。', '高地塔丢了，超级兵会来帮你。跟在它后面反扑。', '女王会修你造的塔，但是外塔和高地塔修不了。', '超级兵来了，就用神龙：一下少一半血。', '打不过？换一套卡组再试试。'],
+    hints: ['等小兵到了塔下，再放水牛一起进攻。', '多看小地图，红点多的那条路要先守。', '看到蜜蜂和孔明灯，马上放弓手或者箭塔。', '让水牛走前面，弓手和医生跟在后面。', '大米存到 15 以上，再一口气进攻。', '敌人很多的时候，先用糯米粘住，再放火雨。', '丢了外塔别着急，你多 5 大米，还有高级卡。', '高地塔丢了，每 4 波小兵就来 1 个超级兵帮你。跟在它后面反扑。', '士兵多的时候放鼓手，大家打得快一倍。', '对面没有弓手的时候，放孔明灯去炸塔。', '女王会修你造的塔，但是外塔和高地塔修不了。', '超级兵来了，就用神龙：一下少一半血。', '打不过？换一套卡组再试试。'],
   };
   const side = l => ['trái', 'phải'][l];
   const vi = {
@@ -1190,16 +1202,16 @@ const LANG = (() => {
     rec: (g, w) => `Đã chơi ${g} trận, thắng ${w} trận`, look: 'Xem luật chơi và thẻ', pause: 'Tạm dừng', go: 'Chơi tiếp', redo: 'Chơi lại từ đầu', home: 'Về menu', back: 'Quay lại', next: 'Màn tiếp theo', again: 'Chơi lại',
     deck: 'Bộ thẻ', deckT: 'Chọn bộ thẻ', change: 'Đổi', deckOf: s => `Bộ thẻ ${s}`, mainT: 'Thẻ chính', restT: 'Còn có các thẻ này', useDeck: 'Dùng bộ thẻ này', inUse: 'Đang dùng bộ này', deckLock: n => `Thắng màn ${n} là dùng được`, gotDeck: s => `Bộ thẻ mới: ${s}!`, gotTip: 'Đã đổi sang bộ này cho bạn', swap: 'Đổi bộ thẻ', aLockDeck: 'chưa dùng được',
     deckTxt: ['Bộ thẻ đầu tiên, cái gì cũng có một ít.', 'Ếch biết nhảy, cá sấu biết nuốt, kho gạo ra thêm gạo.', 'Toàn thuốc nổ: tên lửa, thùng nổ, bẫy nổ, phun lửa.', 'Làm chậm địch, còn biến chúng thành gà.'],
-    me: 'Ta', foe: 'Địch', rice: 'Gạo', soon: 'Kế tiếp', wave: s => `Lính ra sau ${s}s`, shut: 'Thẻ<br>cao cấp<small>Trụ ngoài<br>đổ là mở</small>', cost: n => `${n} gạo`, need: (k, n) => `${k}, cần ${n} gạo`, colon: ': ',
+    me: 'Ta', foe: 'Địch', rice: 'Gạo', soon: 'Kế tiếp', wave: s => `Lính ra sau ${s}s`, waveBig: s => `Siêu cấp sau ${s}s`, shut: 'Thẻ<br>cao cấp<small>Trụ ngoài<br>đổ là mở</small>', cost: n => `${n} gạo`, need: (k, n) => `${k}, cần ${n} gạo`, colon: ': ',
     aSound: 'Bật tắt âm thanh', aMe: 'Trụ còn lại của ta', aFoe: 'Trụ còn lại của địch', aMini: 'Bản đồ nhỏ, chạm vào đâu là xem chỗ đó', aLock: 'chưa mở',
     rulesT: 'Luật chơi', normalT: 'Thẻ thường', eliteT: 'Thẻ cao cấp', tapT: 'Chạm để xem', whenT: 'Trụ ngoài đổ mới có', keys: 'Giữ chuột để kéo bản đồ, hoặc dùng con lăn.<br>Phím 1–5 chọn thẻ, phím cách để tạm dừng.',
-    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có 3 lính siêu cấp rất mạnh tới giúp phản công.', 'Rồng thần đánh lính siêu cấp mất luôn nửa máu. Ai phá được trụ trong thì có ngay rồng thần.', 'Đặt tháp cùng loại chồng lên nhau là nâng cấp. Xây bao nhiêu tháp cũng được.', 'Sau 5 phút gạo ra nhanh gấp 1,5. Sau 10 phút nhanh gấp 3.', 'Mỗi phút lính lại mạnh thêm, tháp thì không.', 'Mở màn mới là có thêm một bộ thẻ mới. Địch dùng bộ thẻ của màn đó.'],
+    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có ngay 1 lính siêu cấp. Sau đó cứ 4 đợt lính có thêm 1.', 'Rồng thần đánh lính siêu cấp mất nửa máu. Ai phá trụ trong được ngay rồng thần và 9 gạo.', 'Đặt tháp cùng loại chồng lên nhau là nâng cấp. Xây bao nhiêu tháp cũng được.', 'Sau 5 phút gạo ra nhanh gấp 1,5. Sau 10 phút nhanh gấp 3.', 'Mỗi phút lính lại mạnh thêm, tháp thì không.', 'Mở màn mới là có thêm một bộ thẻ mới. Địch dùng bộ thẻ của màn đó.'],
     names: { spear: 'Lính giáo', archer: 'Cung thủ', buffalo: 'Trâu', boomer: 'Ném pháo', bees: 'Bầy ong', rider: 'Kỵ binh', doctor: 'Thầy lang', dummy: 'Bù nhìn', queen: 'Nữ hoàng', arrowT: 'Tháp cung', cannonT: 'Tháp pháo', fire: 'Mưa lửa', sticky: 'Bánh chưng', elephant: 'Voi chiến', crossT: 'Nỏ thần', lantern: 'Đèn trời', drummer: 'Tay trống', thunder: 'Sấm sét', dragon: 'Rồng thần',
       frog: 'Ếch xanh', croc: 'Cá sấu', barn: 'Kho gạo', wave: 'Sóng lớn', turtle: 'Rùa thần', rocket: 'Xe tên lửa', keg: 'Thùng nổ', mine: 'Bẫy nổ', flamer: 'Phun lửa', lion: 'Sư tử đá', wolf: 'Sói tuyết', mage: 'Pháp sư', iceT: 'Tháp băng', hen: 'Hóa gà', yeti: 'Quái tuyết' },
     texts: {
       spear: '3 lính đánh gần. Hạ trâu nhanh, sợ ném pháo.', archer: '2 người bắn xa, bắn được cả trên trời. Ít máu.', buffalo: 'Rất nhiều máu, chỉ đánh trụ và tháp. Cho đi trước.', boomer: 'Ném xa, nổ cả đám. Không đánh được trên trời.', bees: 'Biết bay, rất nhanh. Sợ cung thủ và tháp cung.', rider: 'Chạy nhanh. Lấy đà xong thì cú đánh đầu rất đau.', doctor: 'Đi theo lính, hồi máu cho người bên cạnh.',
       dummy: 'Hình nộm, địch sẽ đánh nó trước. 16 giây sau thì hỏng.', queen: 'Bắn laser xuyên cả hàng, cả trên trời. Biết sửa tháp bạn xây.', arrowT: 'Bắn được cả dưới đất lẫn trên trời. Nâng cấp được.', cannonT: 'Nổ cả đám, không bắn được trên trời. Nâng cấp được.', fire: 'Thả ở đâu cũng được, đốt lính. Yếu với trụ.', sticky: 'Dính chân cả đám lính, 3 giây không đi được.',
-      elephant: 'Nhiều máu nhất, giẫm một phát trúng cả đám.', crossT: 'Bắn 4 mũi tên một lúc, cả trên trời. Nâng cấp được.', lantern: 'Biết bay, chỉ ném bom vào trụ và tháp. Sợ cung thủ và tháp cung.', drummer: 'Lính bên cạnh đi nhanh hơn, đánh nhanh hơn.', thunder: 'Đánh 3 kẻ địch nhiều máu nhất, trúng cả trụ và tháp.', dragon: 'Bay dọc một đường, đốt hết địch. Lính siêu cấp mất luôn nửa máu.',
+      elephant: 'Nhiều máu nhất, giẫm một phát trúng cả đám.', crossT: 'Bắn 4 mũi tên một lúc, cả trên trời. Nâng cấp được.', lantern: 'Biết bay, ném bom vào trụ rất đau, bị bắn rơi cũng nổ. Sợ cung thủ, tháp cung.', drummer: 'Lính bên cạnh đánh nhanh gấp đôi, đi cũng nhanh hơn.', thunder: 'Đánh 3 kẻ địch nhiều máu nhất, trúng cả trụ và tháp.', dragon: 'Bay dọc một đường, đốt hết địch. Lính siêu cấp mất luôn nửa máu.',
       frog: '2 con, nhảy qua được sông. Đáp xuống làm địch choáng.', croc: 'Nuốt chửng lính ít máu, nuốt xong còn hồi máu.', barn: 'Cứ 5 giây thêm 1 gạo, tất cả 6 gạo. Đặt ở phía sau.', wave: 'Một cơn sóng lớn đẩy lùi địch. Không đẩy được trụ.', turtle: 'Đi chậm, rất nhiều máu. Quân bên cạnh bớt 40% sát thương.',
       rocket: 'Bắn từ rất xa, một lần 6 quả. Sợ địch tới gần.', keg: 'Chạy tới trụ rồi nổ, trụ rất đau. Chết giữa đường cũng nổ.', mine: 'Chôn 3 cái dưới đất, địch giẫm vào là nổ.', flamer: 'Phun lửa cả đám, đốt được cả trên trời. Phải tới gần.', lion: 'Rơi từ trên trời xuống, thả đâu cũng được, làm địch choáng.',
       wolf: '3 con, chạy rất nhanh. Địch bị cắn sẽ chậm lại.', mage: 'Cầu băng nổ cả đám, địch sẽ chậm lại. Bắn được cả trên trời.', iceT: 'Làm địch chậm lại, bắn được cả trên trời. Nâng cấp được.', hen: 'Biến cả đám địch thành gà, 4 giây không đánh được.', yeti: 'Rất nhiều máu. Chết rồi tách thành 4 người tuyết nhỏ.',
@@ -1207,11 +1219,11 @@ const LANG = (() => {
     lessons: ['', 'Chạm vào một thẻ trước', 'Rồi chạm vào bãi cỏ bên dưới để thả ra', 'Kéo bản đồ lên xuống để xem phía địch'], miniTip: 'Chạm bản đồ nhỏ ở góc phải để nhảy tới đó', pick: 'Chạm vào một thẻ ở dưới trước', march: 'Lính đã xuất phát, chúng tự đi lên phía trước', grow: 'Cứ mỗi phút, lính hai bên đều mạnh lên',
     why: { zone: 'Chỉ thả được ở phía mình. Phá trụ ngoài rồi mới thả lên trước được', rice: 'Chưa đủ gạo, chờ chút', locked: 'Có trụ ngoài đổ thì mới dùng được thẻ cao cấp', max: 'Tháp này đang tăng tốc', full: 'Chỗ này không đặt được' },
     goal: 'Phá nhà chính của địch là thắng', outerWon: l => `Phá trụ ngoài bên ${side(l)}!`, outerLost: l => `Mất trụ ngoài bên ${side(l)}!`, keepWon: l => `Phá trụ trong bên ${side(l)}!`, keepLost: l => `Mất trụ trong bên ${side(l)}!`,
-    front: 'Được thả lính, xây tháp lên trước rồi. ', gift: n => `Bù cho bạn ${n} gạo. `, fresh: 'Mở thẻ cao cấp!', hold: 'Giữ lấy trụ trong!', bigFoe: n => `Địch có ${n} lính siêu cấp, dùng rồng thần đi!`, bigMe: n => `${n} lính siêu cấp tới giúp, phản công đi!`, plus: n => `+${n} gạo`, unlock: s => 'Thẻ cao cấp mới: ' + s, and: ', ',
+    front: 'Được thả lính, xây tháp lên trước rồi. ', gift: n => `Bù cho bạn ${n} gạo. `, fresh: 'Mở thẻ cao cấp!', hold: 'Giữ lấy trụ trong!', bigFoe: n => `Có ngay rồng thần và ${n} gạo. Coi chừng lính siêu cấp!`, bigMe: 'Lính siêu cấp tới giúp rồi, phản công đi!', bigWave: ['Lính siêu cấp của bạn xuất phát, đánh theo nó!', 'Coi chừng, lính siêu cấp của địch tới!', 'Lính siêu cấp hai bên đều xuất phát!'], plus: n => `+${n} gạo`, unlock: s => 'Thẻ cao cấp mới: ' + s, and: ', ',
     fast: { 1.5: ['Gạo nhanh gấp 1,5!', 'Thả nhiều thẻ vào!'], 3: ['Gạo nhanh gấp 3!', 'Cứ thả ga đi!'] },
     hit: (m, l) => (m === 'base' ? 'Nhà chính' : (m === 'keep' ? 'Trụ trong ' : 'Trụ ngoài ') + side(l)) + ' bị đánh', lvl: n => `Cấp ${n}!`, rage: 'Tăng tốc!', fixed: 'Sửa xong!', toLvl: n => `Lên cấp ${n}`, toFix: 'Sửa tháp này', toRage: n => `Tăng tốc ${n} giây`, burn: 'Đốt đường này',
     pass: n => `Qua màn ${n}!`, all: 'Qua cả 4 màn!', lose: 'Thua rồi', winS: 'Bạn đã phá nhà chính của địch!', allS: 'Bạn giỏi quá!', rows: ['Trụ đã phá', 'Trụ bị mất', 'Địch bị hạ', 'Thẻ đã thả', 'Thời gian'],
-    hints: ['Chờ lính tới chân trụ rồi hãy thả trâu cùng tấn công.', 'Để ý bản đồ nhỏ: đường nào nhiều chấm đỏ thì giữ trước.', 'Thấy ong hoặc đèn trời thì thả ngay cung thủ hoặc tháp cung.', 'Cho trâu đi trước, cung thủ và thầy lang theo sau.', 'Để dành hơn 15 gạo rồi tấn công một lượt.', 'Địch đông thì dùng bánh chưng giữ chân, rồi thả mưa lửa.', 'Mất trụ ngoài đừng lo: bạn được thêm 5 gạo và thẻ cao cấp.', 'Mất trụ trong thì có lính siêu cấp tới giúp. Cho quân đi theo nó để phản công.', 'Nữ hoàng sửa được tháp bạn xây, nhưng không sửa được trụ.', 'Lính siêu cấp tới thì dùng rồng thần: mất luôn nửa máu.', 'Đánh không lại? Đổi bộ thẻ khác rồi thử lại.'],
+    hints: ['Chờ lính tới chân trụ rồi hãy thả trâu cùng tấn công.', 'Để ý bản đồ nhỏ: đường nào nhiều chấm đỏ thì giữ trước.', 'Thấy ong hoặc đèn trời thì thả ngay cung thủ hoặc tháp cung.', 'Cho trâu đi trước, cung thủ và thầy lang theo sau.', 'Để dành hơn 15 gạo rồi tấn công một lượt.', 'Địch đông thì dùng bánh chưng giữ chân, rồi thả mưa lửa.', 'Mất trụ ngoài đừng lo: bạn được thêm 5 gạo và thẻ cao cấp.', 'Mất trụ trong thì cứ 4 đợt lính có 1 lính siêu cấp. Cho quân đi theo nó để phản công.', 'Lúc đông quân thì thả tay trống, cả đám đánh nhanh gấp đôi.', 'Địch không có cung thủ thì thả đèn trời đi phá trụ.', 'Nữ hoàng sửa được tháp bạn xây, nhưng không sửa được trụ.', 'Lính siêu cấp tới thì dùng rồng thần: mất luôn nửa máu.', 'Đánh không lại? Đổi bộ thẻ khác rồi thử lại.'],
   };
   const all = { zh, vi }; let now = 'zh';
   const t = (k, ...a) => { const v = all[now][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -1788,9 +1800,9 @@ const ART = (() => {
   /* 孔明灯：下面挂一个炸弹 */
   function lantern(c, u, t) {
     const p = TEAM[u.side], k = kick(u), h = 22 + Math.sin(t * 2.2 + u.id) * 1.8, path = () => { c.beginPath(); c.moveTo(-7.4, 3); c.lineTo(-13.4, -17); c.quadraticCurveTo(-13.6, -32, 0, -32.4); c.quadraticCurveTo(13.6, -32, 13.4, -17); c.lineTo(7.4, 3); c.closePath(); };
-    shade(c, 10, 4.4);
-    c.save(); c.translate(0, -h); c.rotate(Math.sin(t * 1.3 + u.id) * 0.06);
-    if (k < 0.5) { line(c, -5, 3, 0, 10, INK, 1.1); line(c, 5, 3, 0, 10, INK, 1.1); } bomb(c, 0, 13 + k * 15, t, 4.8);
+    shade(c, 12, 5.2);
+    c.save(); c.translate(0, -h); c.rotate(Math.sin(t * 1.3 + u.id) * 0.06); c.scale(1.16, 1.16);
+    if (k < 0.5) { line(c, -5, 3, 0, 10, INK, 1.1); line(c, 5, 3, 0, 10, INK, 1.1); } bomb(c, 0, 14.5 + k * 14, t, 6.6);
     el(c, 0, -13, 21, 23); c.fillStyle = 'rgba(255,196,90,.2)'; c.fill();
     path(); fs(c, '#ffab3d', INK); c.save(); path(); c.clip(); el(c, 0, -2, 8.6, 15); c.fillStyle = 'rgba(255,243,176,.9)'; c.fill(); c.beginPath(); c.moveTo(-15, -20.6); c.quadraticCurveTo(0, -16.4, 15, -20.6); c.lineTo(15, -12.6); c.quadraticCurveTo(0, -8.2, -15, -12.6); c.closePath(); fs(c, p.main, INK, 0.9);
     for (const x of [-0.42, 0.42]) { c.beginPath(); c.moveTo(x * 16, 3); c.quadraticCurveTo(x * 34, -18, x * 8, -33); c.strokeStyle = 'rgba(150,75,20,.55)'; c.lineWidth = 1; c.stroke(); } el(c, -7, -25, 2.6, 4, 0.6); c.fillStyle = 'rgba(255,255,255,.4)'; c.fill(); c.restore();
@@ -1936,7 +1948,7 @@ const ART = (() => {
   };
   const NEW = BEASTS({ TEAM, INK, GOLD, SKIN, TAU, UNITS, HOP, fs, el, rr, line, pole, shade, kick, aiming, clamp, man, hand, star, stars, flag }); Object.assign(DRAW, NEW.draw);
   /* 每种兵有多高：血条、头上的星星放在哪里 */
-  const TOP = { spear: 34, archer: 31, boomer: 31, buffalo: 40, bee: 28, rider: 58, doctor: 35, drummer: 33, dummy: 49, elephant: 75, lantern: 61, arrowT: 58, cannonT: 33, crossT: 61, iceT: 66, grunt: 28, slinger: 27, brute: 69, queen: 57,
+  const TOP = { spear: 34, archer: 31, boomer: 31, buffalo: 40, bee: 28, rider: 58, doctor: 35, drummer: 33, dummy: 49, elephant: 75, lantern: 66, arrowT: 58, cannonT: 33, crossT: 61, iceT: 66, grunt: 28, slinger: 27, brute: 69, queen: 57,
     frog: 35, croc: 50, barn: 48, turtle: 56, rocket: 50, keg: 53, mine: 14, flamer: 33, lion: 58, wolf: 38, mage: 53, yeti: 65, snowman: 39 };
 
   function unit(c, u, t) {
@@ -1950,8 +1962,9 @@ const ART = (() => {
     } else if (u.rage > 0) { const q = 0.5 + 0.5 * Math.sin(t * 14); el(c, 0, -2, u.r + 7 + q * 2, (u.r + 7 + q * 2) * 0.55); c.fillStyle = `rgba(255,150,40,${(0.3 + q * 0.2).toFixed(2)})`; c.fill(); fs(c, null, '#ffb13d', 1.8); }
     else if (u.stun > 0 || u.daze > 0) c.translate(Math.sin(t * 24 + u.id) * 0.8, 0);
     else if (u.hurt > 0 && !u.main) c.translate(Math.sin(u.hurt * 90) * 0.9, 0);
+    if (u.haste > 0) { const q = 0.5 + 0.5 * Math.sin(t * 9 + u.id); el(c, 0, 0, u.r + 4 + q, (u.r + 4 + q) * 0.5); fs(c, `rgba(255,200,60,${(0.3 + q * 0.2).toFixed(2)})`, 'rgba(255,232,150,.95)', 1.4); }
     if (u.haste > 0 && !u.fly) for (const m of [-1, 1]) for (const i of [0, 1]) { const q = (t * 2.4 + i * 0.5 + (m > 0 ? 0.25 : 0)) % 1, x = m * (u.r + 3 + i * 2.4); line(c, x, -2 - q * 13, x, -8 - q * 13, `rgba(255,214,90,${(0.95 * (1 - q)).toFixed(2)})`, 2); }
-    if (u.type === 'drummer' && u.wait <= 0) { const q = (t * 1.1) % 1, r = UNITS.drummer.range * q; el(c, 0, 0, r, r * 0.92); fs(c, null, `rgba(255,214,90,${(0.42 * (1 - q)).toFixed(2)})`, 2.4); }
+    if (u.type === 'drummer' && u.wait <= 0) for (const i of [0, 0.18]) { const q = (t * 1.1 + i) % 1, r = UNITS.drummer.range * q; el(c, 0, 0, r, r * 0.92); fs(c, null, `rgba(255,214,90,${(0.6 * (1 - q)).toFixed(2)})`, 3); }
     if (u.safe > 0) { el(c, 0, 0, u.r + 5, (u.r + 5) * 0.48); fs(c, 'rgba(120,235,170,.3)', 'rgba(190,255,215,.85)', 1.4); }                       // 神龟保护着
     if (u.chill > 0 && u.wait <= 0) { const r = u.r + 4; el(c, 0, 1, r, r * 0.5); fs(c, 'rgba(160,226,255,.62)', 'rgba(255,255,255,.9)', 1.2); }     // 脚下结冰，走得慢
     if (u.hen > 0) NEW.hen(c, u, t); else DRAW[u.type](c, u, t);
@@ -2376,7 +2389,7 @@ const ART = (() => {
     else if (key === 'dummy') put('dummy', 0, 26, 1.17);
     else if (key === 'queen') put('queen', -3, 27, 1.06);
     else if (key === 'elephant') put('elephant', 0, 26, 0.82, { id: 2 });
-    else if (key === 'lantern') put('lantern', 0, 34, 1.06);
+    else if (key === 'lantern') put('lantern', 0, 32, 0.92);
     else if (key === 'drummer') put('drummer', 0, 25, 1.75);
     else if (key === 'crossT') put('crossT', 0, 21, 0.96, { aim: -1.1 });
     else if (key === 'sticky') { c.save(); c.translate(0, 13); c.scale(0.55, 0.42); below(c, { key, x: 0, y: 0, r: 56, t: 1 }, 0); c.restore(); cake(c, 0, -3, 1.65); }
@@ -2437,7 +2450,7 @@ const ART = (() => {
       roar: () => { tone(95, 240, 0.35, 0.2, 'sawtooth'); tone(240, 60, 0.8, 0.2, 'sawtooth', 0.32); hiss(1600, 240, 1.1, 0.16); }, burn: () => hiss(1800, 260, 0.26, 0.12),
       rocket: () => hiss(500, 3200, 0.34, 0.1, 'bandpass'), ice: () => { tone(1900, 900, 0.16, 0.035, 'triangle'); tone(2500, 1500, 0.1, 0.025, 'sine', 0.05); }, icy: () => { hiss(5200, 1800, 0.18, 0.07, 'highpass'); tone(1300, 420, 0.16, 0.04, 'triangle'); }, hop: () => tone(210, 430, 0.1, 0.07, 'sine'), gulp: () => { tone(330, 90, 0.16, 0.18); tone(150, 260, 0.1, 0.13, 'sine', 0.15); }, grain: () => [988, 1319].forEach((f, i) => tone(f, f, 0.09, 0.045, 'triangle', i * 0.07)),
       wave: () => { hiss(300, 1700, 0.45, 0.3, 'bandpass'); hiss(900, 200, 0.8, 0.2); }, cluck: () => [620, 700, 940].forEach((f, i) => tone(f, f * 1.25, 0.07, 0.075, 'square', i * 0.1)),
-      no: () => tone(190, 130, 0.13, 0.08, 'square'), warn: () => { tone(660, 640, 0.12, 0.09, 'triangle'); tone(520, 500, 0.16, 0.09, 'triangle', 0.14); }, drum: () => { tone(125, 55, 0.24, 0.32); tone(125, 55, 0.24, 0.32, 'sine', 0.2); }, win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, f, 0.24, 0.1, 'triangle', i * 0.13)), lose: () => [440, 392, 330, 262].forEach((f, i) => tone(f, f * 0.98, 0.34, 0.1, 'triangle', i * 0.19)),
+      beat: () => { tone(155, 62, 0.17, 0.13); tone(155, 62, 0.13, 0.08, 'sine', 0.17); }, no: () => tone(190, 130, 0.13, 0.08, 'square'), warn: () => { tone(660, 640, 0.12, 0.09, 'triangle'); tone(520, 500, 0.16, 0.09, 'triangle', 0.14); }, drum: () => { tone(125, 55, 0.24, 0.32); tone(125, 55, 0.24, 0.32, 'sine', 0.2); }, win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, f, 0.24, 0.1, 'triangle', i * 0.13)), lose: () => [440, 392, 330, 262].forEach((f, i) => tone(f, f * 0.98, 0.34, 0.1, 'triangle', i * 0.19)),
     };
     const show = () => { $('bSound').classList.toggle('off', !on); $('bSound').setAttribute('aria-pressed', on); }; show();
     return {
@@ -2551,7 +2564,7 @@ const ART = (() => {
       once('b' + s, !g.units.some(u => u.main === 'base' && u.side === s), v => hqs[s].classList.toggle('gone', v));
       cols[s].forEach((c, lane) => c.forEach((e, i) => once('p' + s + lane + i, g.down[s][lane] > i, v => e.classList.toggle('gone', v))));
     }
-    once('time', mmss(g.time), v => { $('time').textContent = v; }); once('phase', T('wave', Math.max(1, Math.ceil(g.lineT))), v => { $('phase').textContent = v; });
+    once('time', mmss(g.time), v => { $('time').textContent = v; }); const big = [0, 1].map(s => g.soon(s)); once('phase', T(big[0] || big[1] ? 'waveBig' : 'wave', Math.max(1, Math.ceil(g.lineT))), v => { $('phase').textContent = v; }); once('big', big[0] ? big[1] ? 'both' : 'me' : big[1] ? 'foe' : '', v => { $('phase').className = v; });      // 下一波有超级兵：换成那一边的颜色
     once('rice', Math.floor(S.rice + 1e-6), v => { $('riceN').textContent = v; }); $('riceF').style.transform = `scaleX(${(S.rice / RICE.max).toFixed(3)})`;
     once('fast', kind === 'demo' ? 1 : g.fast, v => { const e = $('fast'); e.hidden = v <= 1; e.textContent = times(v); $('rice').classList.toggle('x2', v > 1 && v < 3); $('rice').classList.toggle('x3', v >= 3); });
     S.hand.forEach((key, i) => {
@@ -2698,20 +2711,21 @@ const ART = (() => {
   function react(e) {
     const loud = kind !== 'demo', S = (n, v) => loud && snd.play(n, v), C = ART.TEAM;
     switch (e.k) {
-      case 'line': if (loud && !lesson && stat.games < 4) { if (e.n === 1) say(T('march'), 2.6); else if (e.n === 1 + Math.ceil((60 - LINE.first) / LINE.every)) say(T('grow'), 3.4); } return;
+      case 'line': if (loud && (e.big[0] || e.big[1])) { S('horn', 0.6); if (!lesson) say(T('bigWave')[e.big[1] ? e.big[0] ? 2 : 1 : 0], 3); return; }
+        if (loud && !lesson && stat.games < 4) { if (e.n === 1) say(T('march'), 2.6); else if (e.n === 1 + Math.ceil((60 - LINE.first) / LINE.every)) say(T('grow'), 3.4); } return;
       case 'boost': if (loud) { banner(...T('fast')[e.n]); again($('rice'), 'gain'); $('rice').dataset.n = times(e.n); S('gold'); } return;
       case 'end': if (loud) { const u = MAP.mains.find(q => q[1] === 'base'); glide(e.win ? u[3] : MAP.H - u[3], 0.7); } return;
       case 'die':
         if (e.type === 'mine') return;
         if (!e.main) break;
         fx.mark({ kind: 'ruin', x: e.x, y: e.y, r: e.r, side: e.side, life: 1e6 }); S('crash'); if (!loud || e.main === 'base') break;
-        if (e.main === 'keep') { banner(T(e.side ? 'keepWon' : 'keepLost', e.lane), T(e.side ? 'bigFoe' : 'bigMe', LINE.rally)); S('horn'); }   // 丢塔的一方来超级兵反扑
+        if (e.main === 'keep') { banner(T(e.side ? 'keepWon' : 'keepLost', e.lane), T(e.side ? 'bigFoe' : 'bigMe', RICE.prize)); S('horn'); }   // 丢塔的一方来超级兵反扑
         break;
       case 'gift':
         if (!loud) return;
         banner(T(e.side ? 'outerWon' : 'outerLost', e.lane), T(e.side ? 'front' : 'gift', e.n) + (e.fresh ? T('fresh') : e.side ? '' : T('hold')));
         if (!e.side) { $('rice').dataset.n = T('plus', e.n); again($('rice'), 'gain'); } return;
-      case 'armed': if (loud && !e.side) { if (sel === 4) { drag = null; select(-1); } again(cards[4], 'pop'); } return;      // 攻破高地，神龙马上到手。正拿着第 5 张卡就先放下，不然会放错
+      case 'armed': if (loud && !e.side) { if (sel === 4 && e.fresh) { drag = null; select(-1); } again(cards[4], 'pop'); $('rice').dataset.n = T('plus', e.n); again($('rice'), 'gain'); } return;      // 攻破高地，神龙和大米马上到手。正拿着第 5 张卡就先放下，不然会放错
       case 'unlock': if (!loud) return; again(cards[4], 'pop'); S('gold'); if (!lesson) say(T('unlock', e.keys.map(k => T('names')[k]).join(T('and'))), 6); return;
     }
     if (!inView(e.y, e.k === 'laser' || e.k === 'mend' ? 130 : 50)) return;
@@ -2736,6 +2750,7 @@ const ART = (() => {
       case 'thud': fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r + 4, col: '#e6ffc9', life: 0.28 }); fx.burst(e.x, e.y + 2, 5, '#dfe8b8', 60, 3.6, { kind: 'puff' }); S('hop'); break;
       case 'gulp': fx.add({ kind: 'ring', x: e.x, y: e.y - 8, s: 22, col: '#b6ff7a', life: 0.35 }); fx.burst(e.x, e.y - 10, 8, ['#fff', C[1 - e.side].main], 90, 2.6); S('gulp'); break;
       case 'grain': fx.add({ kind: 'text', x: e.x, y: e.y - 50, vy: -20, s: 15, txt: '+' + e.n, col: ART.GOLD, life: 1.1 }); fx.burst(e.x, e.y - 6, 6, ['#fff', '#fff4c4'], 70, 2, { g: 160 }); if (!e.side) S('grain'); break;
+      case 'beat': S('beat'); break;
       case 'flame': S('burn', 0.35); break;
       case 'soak': fx.burst(e.x, e.y - 10, 8, ['#8fe0fa', '#fff', '#3fa9d8'], 130, 3, { g: 220 }); break;
       case 'icy': fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r, col: '#c9f2ff', life: 0.36 }); fx.burst(e.x, e.y - 5, 9, ['#fff', '#bfeeff', '#7fd0f5'], 100, 3, { kind: 'chip' }); fx.burst(e.x, e.y - 3, 4, '#e8f8ff', 40, 5, { kind: 'puff' }); S('icy'); break;
@@ -2744,6 +2759,7 @@ const ART = (() => {
       case 'quake': fx.mark({ kind: 'burn', x: e.x, y: e.y, r: e.r * 0.7, life: 3 }); for (const [z, col, life] of [[e.r + 22, '#fff4da', 0.5], [e.r, '#d9dde3', 0.34]]) fx.add({ kind: 'ring', x: e.x, y: e.y, s: z, col, life }); fx.burst(e.x, e.y + 2, 18, ['#d9d4c6', '#b9b2a2'], 150, 8, { kind: 'puff' }); fx.burst(e.x, e.y, 12, ['#a9a190', '#c3c7cd'], 170, 3.6, { kind: 'chip', g: 300, life: 0.7 }); fx.shake = Math.max(fx.shake, 9); S('crash', 0.7); break;
       case 'bang': fx.mark({ kind: 'burn', x: e.x, y: e.y, r: e.r * 0.8, life: 4 }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r + 8, col: '#ffe08a', life: 0.4 }); fx.burst(e.x, e.y - 8, 20, ['#ff8a2a', '#ffd23e', '#e8431c', '#fff0a0'], 190, 4.6); fx.burst(e.x, e.y - 8, 8, '#5d4d44', 70, 9, { kind: 'puff' }); fx.shake = Math.max(fx.shake, e.r > 38 ? 8 : 4.5); S('boom'); break;
       case 'boom': if (e.small) { fx.mark({ kind: 'burn', x: e.x, y: e.y, r: 9, life: 1.8 }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r * 0.8, col: '#ffe08a', life: 0.26 }); fx.burst(e.x, e.y - 4, 5, ['#ff8a2a', '#ffd23e', '#e8431c'], 100, 3); S('boom', 0.45); break; }
+        if (e.r > 38) { fx.shake = Math.max(fx.shake, 4.5); fx.burst(e.x, e.y - 10, 14, ['#ff8a2a', '#ffd23e', '#fff0a0'], 180, 4.6); }      // 孔明灯的大炸弹
         fx.mark({ kind: 'burn', x: e.x, y: e.y, r: e.r * 0.62, life: 2.6 }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r, col: '#ffe08a', life: 0.32 }); fx.burst(e.x, e.y - 4, 9, ['#ff8a2a', '#ffd23e', '#e8431c'], 120, 3.4); fx.burst(e.x, e.y - 5, 5, '#6a5a50', 40, 5.5, { kind: 'puff' }); S('boom'); break;
       case 'fire': if (e.n === 1) fx.mark({ kind: 'burn', x: e.x, y: e.y, r: e.r, life: 5 }); for (let i = 0; i < 4; i++) { const a = Math.random() * 6.3, d = e.r * 0.62 * Math.random(); fx.burst(e.x + Math.cos(a) * d, e.y + Math.sin(a) * d, 7, ['#ff8a2a', '#ffd23e', '#e8431c'], 110, 3.8); } fx.burst(e.x, e.y, 6, '#5d4d44', 60, 8, { kind: 'puff' }); fx.shake = Math.max(fx.shake, 4); S('boom'); break;
       case 'die':
