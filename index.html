@@ -41,7 +41,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 #clock small{display:block;font-size:11px;color:var(--dim)}
 #clock strong{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 
-#stage{position:relative;flex:1;min-height:0;touch-action:none;background:#3a7033}
+#stage{position:relative;flex:1;min-height:0;touch-action:none;background:#3a7033;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #mini{position:absolute;right:6px;top:6px;border-radius:7px;box-shadow:0 0 0 2px #2a1410,0 0 0 3.5px var(--gold2),0 3px 10px #0008;touch-action:none;cursor:pointer}
 #alert{position:absolute;left:8px;top:8px;min-height:40px;padding:0 14px;border-radius:12px;background:#a8261af2;color:#fff;font-size:14px;font-weight:700;box-shadow:0 0 0 2px #ffd0b8,0 3px 10px #0008;animation:ring .5s 3}
@@ -71,7 +71,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 .card.shut>*{display:none}
 .card.shut .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1.3;color:var(--gold)}
 .card.shut .lk svg{width:24px;height:24px;fill:currentColor;margin-bottom:3px}
-.card.shut .lk small{font-size:11px;font-weight:500;color:var(--dim)}
+.card.shut .lk small{display:block;font-size:11px;font-weight:500;color:var(--dim)}
 .card.pop{animation:gold .6s 3}
 @keyframes gold{0%{transform:none}35%{transform:scale(1.13);box-shadow:0 0 0 4px #fff4da,0 0 30px 8px #ffd257}100%{transform:none}}
 #rice{position:relative;display:flex;align-items:center;gap:7px;margin-top:8px}
@@ -80,9 +80,13 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 #rice .bar{position:relative;flex:1;height:15px;border-radius:8px;background:#160906;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line)}
 #rice .bar i{position:absolute;inset:2px;border-radius:6px;background:linear-gradient(#fffdf4,#f0cf83);transform-origin:0 50%;transform:scaleX(.5)}
 #rice .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(5% - 1.5px),#160906 calc(5% - 1.5px) 5%)}
+#fast{font-style:normal;font-size:14px;font-weight:800;line-height:20px;padding:0 7px;border-radius:10px;background:var(--gold);color:var(--dark)}
+#rice.x2 .bar i{background:linear-gradient(#fff3b8,#f0b22e)}
+#rice.x3 .bar i{background:linear-gradient(#ffe9a0,#ff8f2b)}#rice.x3 #fast{background:linear-gradient(#ffb14a,#f0642a);color:#fff;animation:beat .7s infinite}#rice.x3 .bar{box-shadow:inset 0 0 0 1.5px #ffb14a,0 0 12px #ff8f2b99}
+@keyframes beat{50%{transform:scale(1.12)}}
 #rice.no{animation:no .35s}
 #rice.gain .bar{animation:gain .5s 3}
-#rice::before{content:"+" attr(data-n) " 大米";position:absolute;left:38px;bottom:22px;padding:1px 9px;border-radius:12px;background:var(--gold);color:var(--dark);font-size:16px;font-weight:800;opacity:0;pointer-events:none}
+#rice::before{content:attr(data-n);position:absolute;left:38px;bottom:22px;padding:1px 9px;border-radius:12px;background:var(--gold);color:var(--dark);font-size:16px;font-weight:800;opacity:0;pointer-events:none}
 #rice.gain::before{animation:rise 2.4s both}
 @keyframes gain{50%{box-shadow:0 0 0 3px var(--gold),0 0 16px var(--gold)}}
 @keyframes rise{0%{opacity:0;transform:translateY(12px)}15%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
@@ -95,22 +99,31 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 .sheet h1{font:900 62px/1.1 "Songti SC","STSong","Noto Serif SC",serif;letter-spacing:.04em;color:var(--gold);text-shadow:3px 0 #4a160c,-3px 0 #4a160c,0 3px #4a160c,0 -3px #4a160c,2px 2px #4a160c,-2px 2px #4a160c,2px -2px #4a160c,-2px -2px #4a160c,0 6px #4a160c}
 .sheet h2{font:900 42px/1.2 "Songti SC","STSong","Noto Serif SC",serif;color:var(--gold)}
 .sub{color:var(--cream);max-width:300px;text-wrap:balance}
-.seg{display:flex;padding:4px;border-radius:14px;background:#160906;margin-top:8px}
-.seg button{min-width:78px;height:40px;border-radius:10px;font-weight:700;color:var(--dim)}
-.seg button.on{background:var(--cream);color:var(--dark)}
+#lang{display:flex;padding:3px;border-radius:12px;background:#160906}
+#lang button{min-width:92px;height:38px;border-radius:9px;font:700 14px/1 system-ui,-apple-system,"PingFang SC","Segoe UI",Roboto,sans-serif;color:var(--dim)}
+#lang button.on{background:var(--cream);color:var(--dark)}
+#levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(400px,100%);margin-top:4px}
+.lv{position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:7px;border-radius:14px;overflow:hidden;background:#3a1c15;box-shadow:0 0 0 2px #8a5f24,0 5px 0 1px #160906}
+.lv canvas{display:block;width:100%;aspect-ratio:21/19}
+.lv b{font-size:16px;line-height:1.35;margin-top:4px}.lv span{font-size:12.5px;line-height:1.3;color:var(--dim)}
+.lv i{font-style:normal;font-size:16px;line-height:1.25;letter-spacing:1px;color:var(--gold)}.lv i s{color:#ffffff30;text-decoration:none}
+.lv.on{box-shadow:0 0 0 3.5px var(--gold),0 0 22px #e7b84f8c}
+.lv svg{display:none;position:absolute;left:50%;top:26%;width:34px;height:34px;margin-left:-17px;fill:currentColor;color:var(--cream)}
+.lv.shut canvas{filter:grayscale(.75) brightness(.42)}.lv.shut svg{display:block}.lv.shut b,.lv.shut span{opacity:.6}
+.lv.nope{animation:no .35s}
 .big{width:min(300px,100%);padding:11px 18px;border-radius:14px;text-align:center;background:linear-gradient(#f4cd6c,#dfa63a);color:var(--dark);box-shadow:0 4px 0 #7d5313}
 .big b{font-size:20px;line-height:1.35}#bPlay{margin-top:8px;padding:15px 18px}#bPlay b{font-size:23px}
 .big.alt{background:linear-gradient(#a5cf68,#78a83f);box-shadow:0 4px 0 #3f6620}
 .big:active{transform:translateY(3px);box-shadow:none}
 .link{height:44px;padding:0 16px;color:var(--cream);text-decoration:underline;text-underline-offset:4px}
-.rec{font-size:13px;color:var(--dim);min-height:20px}
+.rec{font-size:13px;color:var(--dim);min-height:20px}.rec.bad{color:#ffb59c;font-weight:700}
 #endStars{font-size:34px;line-height:1;letter-spacing:6px;color:var(--gold)}
 #endStars:empty{display:none}
 #endStars s{color:#ffffff30;text-decoration:none}
 #endL{display:grid;grid-template-columns:auto auto;gap:4px 22px;font-size:15px;margin-bottom:6px}
 #endL dt{text-align:left;color:var(--dim)}#endL dd{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .rules{display:grid;gap:5px;padding-left:20px;text-align:left;font-size:14px;line-height:1.5}.rules li{text-wrap:pretty}.rules li::marker{color:var(--gold);font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .grid button{border-radius:8px;overflow:hidden;background:linear-gradient(#fffaf0,#f6e2b6);aspect-ratio:1}
 .grid[data-set="1"] button{background:linear-gradient(#ffefb4,#f0b93b)}
 .grid button.on{box-shadow:0 0 0 2.5px var(--foreground,var(--cream))}
@@ -128,59 +141,69 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 html[data-embed] #guide{padding:0 3px}
 #guide .keys{margin-top:12px;font-size:13px;color:var(--muted-foreground,var(--dim))}
 @media(min-width:700px){#guide{display:block}[data-sheet=cards]{display:none}}
-@media(prefers-reduced-motion:reduce){.card.pop,#rice.gain .bar{animation:none}#banner.go{animation:fade 2.5s both}@keyframes fade{0%,100%{opacity:0}15%,80%{opacity:1}}}
+/* 越南文：用系统字体，字母上下的符号才完整，长一点的词小一点 */
+html[lang=vi] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+html[lang=vi] .sheet h1{font:900 45px/1.16 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;letter-spacing:0;max-width:330px;text-wrap:balance}
+html[lang=vi] .sheet h2{font:900 34px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}html[lang=vi] #cards h2{font-size:24px}
+html[lang=vi] #banner{font:900 27px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}html[lang=vi] #banner small{font:700 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;text-wrap:balance}
+html[lang=vi] .card .nm{font-size:11px;letter-spacing:-.02em}html[lang=vi] .card.shut .lk{font-size:11.5px;line-height:1.25}html[lang=vi] .card.shut .lk small{display:block;font-size:10px;line-height:1.25;margin-top:2px}html[lang=vi] .card.shut .lk svg{width:19px;height:19px;margin-bottom:1px}
+html[lang=vi] .team{gap:4px}html[lang=vi] .team b{font-size:12px;margin:0 1px}html[lang=vi] #clock small{font-size:10.5px}
+html[lang=vi] #guide .rules,html[lang=vi] #info p{font-size:13px;line-height:1.4}
+@media(prefers-reduced-motion:reduce){.card.pop,#rice.gain .bar,#rice.x3 #fast,.lv.nope{animation:none}#banner.go{animation:fade 2.5s both}@keyframes fade{0%,100%{opacity:0}15%,80%{opacity:1}}}
 </style>
 </head>
 <body>
 <div id="app">
   <main id="game">
     <header id="top">
-      <button class="ib" id="bPause" aria-label="暂停"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4h3.2v12H5.5zM11.3 4h3.2v12h-3.2z"/></svg></button>
-      <div class="team me" aria-label="我方剩下的塔"><b>我</b><span><i></i><i></i></span><i class="hq"></i><span><i></i><i></i></span></div>
-      <div id="clock"><small id="phase">下波小兵 3 秒</small><strong id="time">0:00</strong></div>
-      <div class="team foe" aria-label="敌方剩下的塔"><span><i></i><i></i></span><i class="hq"></i><span><i></i><i></i></span><b>敌</b></div>
-      <button class="ib" id="bSound" aria-label="声音开关"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z"/><path class="wave" d="M12.5 7.2a4 4 0 0 1 0 5.6M14.6 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M12.8 7.8l4.4 4.4m0-4.4l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button class="ib" id="bPause" data-a="pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 4h3.2v12H5.5zM11.3 4h3.2v12h-3.2z"/></svg></button>
+      <div class="team me" data-a="aMe"><b data-t="me"></b><span><i></i><i></i></span><i class="hq"></i><span><i></i><i></i></span></div>
+      <div id="clock"><small id="phase"></small><strong id="time">0:00</strong></div>
+      <div class="team foe" data-a="aFoe"><span><i></i><i></i></span><i class="hq"></i><span><i></i><i></i></span><b data-t="foe"></b></div>
+      <button class="ib" id="bSound" data-a="aSound"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z"/><path class="wave" d="M12.5 7.2a4 4 0 0 1 0 5.6M14.6 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M12.8 7.8l4.4 4.4m0-4.4l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </header>
-    <div id="stage"><canvas id="cv"></canvas><canvas id="mini" role="img" aria-label="小地图，点哪里就看哪里" ></canvas><button id="alert" hidden></button><div id="banner" aria-live="polite"></div><div id="tip" aria-live="polite"></div></div>
+    <div id="stage"><canvas id="cv"></canvas><canvas id="mini" role="img" data-a="aMini"></canvas><button id="alert" hidden></button><div id="banner" aria-live="polite"></div><div id="tip" aria-live="polite"></div></div>
     <footer id="tray">
       <div id="hand">
         <button class="card"><canvas width="176" height="144"></canvas><span class="nm"></span><i class="lack"></i><span class="ct"></span></button>
         <button class="card"><canvas width="176" height="144"></canvas><span class="nm"></span><i class="lack"></i><span class="ct"></span></button>
         <button class="card"><canvas width="176" height="144"></canvas><span class="nm"></span><i class="lack"></i><span class="ct"></span></button>
         <button class="card"><canvas width="176" height="144"></canvas><span class="nm"></span><i class="lack"></i><span class="ct"></span></button>
-        <button class="card elite shut"><canvas width="176" height="144"></canvas><span class="nm"></span><i class="lack"></i><span class="ct"></span><span class="lk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 9.5V6.6a3.8 3.8 0 0 1 7.6 0v2.9" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3.8" y="9" width="12.4" height="8.6" rx="2"/></svg>高级卡<small>外塔倒了<br>解锁</small></span></button>
+        <button class="card elite shut"><canvas width="176" height="144"></canvas><span class="nm"></span><i class="lack"></i><span class="ct"></span><span class="lk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 9.5V6.6a3.8 3.8 0 0 1 7.6 0v2.9" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3.8" y="9" width="12.4" height="8.6" rx="2"/></svg><span data-h="shut"></span></span></button>
       </div>
-      <div id="rice"><span class="lb">大米</span><b id="riceN">5</b><div class="bar"><i id="riceF"></i></div><span id="next"><small>下一张</small><canvas width="84" height="84"></canvas></span></div>
+      <div id="rice"><span class="lb" data-t="rice"></span><b id="riceN">5</b><em id="fast" hidden></em><div class="bar"><i id="riceF"></i></div><span id="next"><small data-t="soon"></small><canvas width="84" height="84"></canvas></span></div>
     </footer>
 
     <section class="sheet" id="menu">
-      <h1>竹桥大战</h1>
-      <p class="sub">放士兵、造塔，拆掉对面的大本营</p>
-      <div class="seg" role="group" aria-label="难度"><button data-d="easy">简单</button><button data-d="normal">普通</button><button data-d="hard">困难</button></div>
-      <button class="big" id="bPlay"><b>开始对战</b></button>
-      <button class="link" data-sheet="cards">看规则和卡片</button>
+      <div id="lang" role="group" aria-label="语言 / Ngôn ngữ"><button data-l="zh" lang="zh-CN">中文</button><button data-l="vi" lang="vi">Tiếng Việt</button></div>
+      <h1 data-t="title"></h1>
+      <p class="sub" data-t="sub"></p>
+      <div id="levels"></div>
+      <button class="big" id="bPlay"><b></b></button>
+      <button class="link" data-sheet="cards" data-t="look"></button>
       <p class="rec" id="rec"></p>
     </section>
     <section class="sheet" id="pause" hidden>
-      <h2>暂停</h2>
-      <button class="big" id="bGo"><b>继续</b></button>
-      <button class="big alt" id="bRe"><b>重新开始</b></button>
-      <button class="link" data-sheet="cards">看规则和卡片</button>
-      <button class="link" id="bHome">回到菜单</button>
+      <h2 data-t="pause"></h2><p class="sub" id="pauseS"></p>
+      <button class="big" id="bGo"><b data-t="go"></b></button>
+      <button class="big alt" id="bRe"><b data-t="redo"></b></button>
+      <button class="link" data-sheet="cards" data-t="look"></button>
+      <button class="link" id="bHome" data-t="home"></button>
     </section>
     <section class="sheet" id="end" hidden>
       <h2 id="endT"></h2><div id="endStars"></div><p class="sub" id="endS"></p><dl id="endL"></dl>
-      <button class="big" id="bAgain"><b>再来一局</b></button>
-      <button class="link" id="bMenu">换难度</button>
+      <button class="big" id="bNext"><b data-t="next"></b></button>
+      <button class="big" id="bAgain"><b data-t="again"></b></button>
+      <button class="link" id="bMenu" data-t="home"></button>
     </section>
     <section class="sheet" id="cards" hidden>
-      <h2>对战规则</h2><ol class="rules"><li>拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。</li><li>没有时间限制，大本营倒了才结束。</li><li>拆掉外塔，那条路的士兵和塔都能往前放。</li><li>外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。</li><li>拆掉高地塔，那条路会出超级兵。</li><li>同样的塔放在一起就升级。塔想造几座都行。</li><li>士兵每分钟都会变强，塔不会。</li></ol>
-      <h2>普通卡</h2><ul class="list" data-set="0"></ul>
-      <h2>高级卡</h2><ul class="list" data-set="1"></ul>
-      <button class="big" id="bBack"><b>返回</b></button>
+      <h2 data-t="rulesT"></h2><ol class="rules"></ol>
+      <h2 data-t="normalT"></h2><ul class="list" data-set="0"></ul>
+      <h2 data-t="eliteT"></h2><ul class="list" data-set="1"></ul>
+      <button class="big" id="bBack"><b data-t="back"></b></button>
     </section>
   </main>
-  <aside id="guide"><h2>对战规则</h2><ol class="rules"><li>拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。</li><li>没有时间限制，大本营倒了才结束。</li><li>拆掉外塔，那条路的士兵和塔都能往前放。</li><li>外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。</li><li>拆掉高地塔，那条路会出超级兵。</li><li>同样的塔放在一起就升级。塔想造几座都行。</li><li>士兵每分钟都会变强，塔不会。</li></ol><h2>普通卡<small>点一下看说明</small></h2><div class="grid" data-set="0"></div><h2>高级卡<small>外塔倒了才有</small></h2><div class="grid" data-set="1"></div><div id="info"></div><p class="keys">按住鼠标拖动地图，或者用滚轮。<br>按 1–5 选卡，按空格暂停。</p></aside>
+  <aside id="guide"><h2 data-t="rulesT"></h2><ol class="rules"></ol><h2><span data-t="normalT"></span><small data-t="tapT"></small></h2><div class="grid" data-set="0"></div><h2><span data-t="eliteT"></span><small data-t="whenT"></small></h2><div class="grid" data-set="1"></div><div id="info"></div><p class="keys" data-h="keys"></p></aside>
 </div>
 <script>
 /* 规则部分：不碰画面，所以可以单独跑测试。我方在下，敌方在上。 */
@@ -218,14 +241,16 @@ const SIM = (() => {
     ],
     camps: [[100, 1100], [340, 1100]],
   };
-  /* every：几秒涨 1 个大米，max：最多存多少，gift：丢一座外塔补多少 */
-  const RICE = { start: 5, every: 1.5, max: 20, gift: 5 };
+  /* every：几秒涨 1 个大米，max：最多存多少，gift：丢一座外塔补多少，boost：[多少秒以后, 两边的大米快几倍] */
+  const RICE = { start: 5, every: 1.5, max: 20, gift: 5, boost: [[300, 1.5], [600, 3]] };
   /* 兵线：第一波几秒后出发，之后每几秒一波，第几波开始多一个弩兵。
-     grow：每过一分钟，两边所有士兵和火雨变强多少（塔不变强，所以一定打得完） */
-  const LINE = { first: 3, every: 20, more: 6, grow: 0.12 };
+     grow：每过一分钟，两边所有士兵和火雨变强多少（塔不变强，所以一定打得完）。
+     rally：丢了一座高地塔，那条路一共来几个超级兵帮忙反扑 */
+  const LINE = { first: 3, every: 20, more: 6, grow: 0.12, rally: 3 };
 
   /* hp 血量, dmg 伤害, rate 几秒打一次, range 距离, sight 多远会去打, only 只打建筑, air/ground 能打天上/地上,
-     splash 炸一片, charge 冲起来第一下的倍数, follow 跟着队伍走, heal 一次给几个人加血, taunt 多远的敌人会来打它, life 几秒后坏掉, multi 一次射几支箭 */
+     splash 炸一片, charge 冲起来第一下的倍数, follow 跟着队伍走, heal 一次给几个人加血, taunt 多远的敌人会来打它, life 几秒后坏掉, multi 一次射几支箭,
+     beam 激光有多粗（一条线上都打到）, mend 每秒给旁边的塔加多少血（旁边没有敌人就快一倍） */
   const UNITS = {
     spear:   { hp: 240,  dmg: 60,  rate: 1.1,  range: 16,  speed: 34, r: 8,   sight: 92,  ground: 1, air: 0, val: 1 },
     archer:  { hp: 165,  dmg: 56,  rate: 1.1,  range: 92,  speed: 31, r: 8,   sight: 108, ground: 1, air: 1, shot: 'arrow', vel: 330, val: 1.5 },
@@ -235,6 +260,7 @@ const SIM = (() => {
     rider:   { hp: 900,  dmg: 145, rate: 1.25, range: 14,  speed: 52, r: 11,  sight: 100, ground: 1, air: 0, charge: 2.4, val: 4 },
     doctor:  { hp: 260,  dmg: 38,  rate: 1.0,  range: 78,  speed: 38, r: 8,   follow: 1, heal: 3, val: 2.2 },
     dummy:   { hp: 950,  dmg: 0,   rate: 1,    range: 0,   r: 10, bld: 1, life: 16, taunt: 130, val: 0 },
+    queen:   { hp: 900,  dmg: 85,  rate: 1.1,  range: 104, speed: 29, r: 10,  sight: 118, ground: 1, air: 1, beam: 9, mend: 60, val: 5 },
     // 高级卡的士兵
     elephant: { hp: 3900, dmg: 122, rate: 1.7, range: 12,  speed: 21, r: 19,  sight: 100, ground: 1, air: 0, splash: 34, val: 9 },
     lantern: { hp: 1250, dmg: 260, rate: 1.9,  range: 6,   speed: 27, r: 13,  sight: 150, ground: 1, air: 0, fly: 1, only: 1, splash: 34, val: 6 },
@@ -242,7 +268,7 @@ const SIM = (() => {
     // 小兵：自动出发，不用大米
     grunt:   { hp: 150,  dmg: 17,  rate: 1.0,  range: 11,  speed: 33, r: 6.5, sight: 86,  ground: 1, air: 0, minion: 1, val: 0.35 },
     slinger: { hp: 95,   dmg: 22,  rate: 1.3,  range: 76,  speed: 33, r: 6.5, sight: 92,  ground: 1, air: 1, minion: 1, shot: 'arrow', vel: 300, val: 0.4 },
-    brute:   { hp: 750,  dmg: 58,  rate: 1.1,  range: 14,  speed: 35, r: 10,  sight: 90,  ground: 1, air: 0, minion: 1, val: 2 },
+    brute:   { hp: 3300, dmg: 175, rate: 1.1,  range: 16,  speed: 36, r: 14,  sight: 135, ground: 1, air: 0, minion: 1, splash: 26, val: 6 },
     // 卡片造的塔
     arrowT:  { hp: 660,  dmg: 40,  rate: 0.85, range: 104, r: 13, ground: 1, air: 1, bld: 1, shot: 'arrow', vel: 380, val: 3 },
     cannonT: { hp: 720,  dmg: 78,  rate: 1.9,  range: 96,  r: 14, ground: 1, air: 0, bld: 1, shot: 'ball', vel: 250, splash: 26, val: 4 },
@@ -250,29 +276,30 @@ const SIM = (() => {
     // 地图上的塔：外塔、高地塔、大本营
     outer:   { hp: 4200, dmg: 74,  rate: 0.85, range: 116, r: 17, ground: 1, air: 1, bld: 1, shot: 'arrow', vel: 380 },
     keep:    { hp: 5600, dmg: 90,  rate: 0.85, range: 124, r: 19, ground: 1, air: 1, bld: 1, shot: 'arrow', vel: 400 },
-    hall:    { hp: 6500, dmg: 90,  rate: 0.9,  range: 124, r: 26, ground: 1, air: 1, bld: 1, shot: 'arrow', vel: 400 },
+    hall:    { hp: 10000, dmg: 90,  rate: 0.9,  range: 124, r: 26, ground: 1, air: 1, bld: 1, shot: 'arrow', vel: 400 },
   };
 
-  /* tier 1、2 是高级卡：第一座、第二座外塔倒了才解锁 */
+  /* tier 1、2 是高级卡：第一座、第二座外塔倒了才解锁。卡片的名字和说明在 lang.js */
   const CARDS = {
-    spear:    { name: '枪兵',   cost: 3, kind: 'unit',  unit: 'spear',   count: 3 },
-    archer:   { name: '弓手',   cost: 3, kind: 'unit',  unit: 'archer',  count: 2 },
-    buffalo:  { name: '水牛',   cost: 5, kind: 'unit',  unit: 'buffalo', count: 1 },
-    boomer:   { name: '鞭炮手', cost: 4, kind: 'unit',  unit: 'boomer',  count: 1 },
-    bees:     { name: '蜂群',   cost: 2, kind: 'unit',  unit: 'bee',     count: 5 },
-    rider:    { name: '骑兵',   cost: 4, kind: 'unit',  unit: 'rider',   count: 1 },
-    doctor:   { name: '医生',   cost: 3, kind: 'unit',  unit: 'doctor',  count: 1 },
-    dummy:    { name: '稻草人', cost: 2, kind: 'unit',  unit: 'dummy',   count: 1 },
-    arrowT:   { name: '箭塔',   cost: 3, kind: 'tower', unit: 'arrowT' },
-    cannonT:  { name: '炮塔',   cost: 4, kind: 'tower', unit: 'cannonT' },
-    fire:     { name: '火雨',   cost: 4, kind: 'spell', radius: 50, dmg: 100, bld: 0.35 },
-    sticky:   { name: '糯米',   cost: 3, kind: 'spell', radius: 56, dmg: 0, hold: 3 },
-    elephant: { name: '象兵',   cost: 8, kind: 'unit',  unit: 'elephant', count: 1, tier: 1 },
-    crossT:   { name: '神弩塔', cost: 7, kind: 'tower', unit: 'crossT', tier: 1 },
-    lantern:  { name: '孔明灯', cost: 6, kind: 'unit',  unit: 'lantern', count: 1, tier: 1 },
-    drummer:  { name: '鼓手',   cost: 5, kind: 'unit',  unit: 'drummer', count: 1, tier: 2 },
-    thunder:  { name: '雷电',   cost: 6, kind: 'spell', radius: 72, dmg: 620, bld: 0.5, hits: 3, tier: 2 },
-    dragon:   { name: '神龙',   cost: 9, kind: 'spell', radius: 44, dmg: 420, bld: 0.4, tier: 2 },
+    spear:    { cost: 3, kind: 'unit',  unit: 'spear',   count: 3 }, // 枪兵
+    archer:   { cost: 3, kind: 'unit',  unit: 'archer',  count: 2 }, // 弓手
+    buffalo:  { cost: 5, kind: 'unit',  unit: 'buffalo', count: 1 }, // 水牛
+    boomer:   { cost: 4, kind: 'unit',  unit: 'boomer',  count: 1 }, // 鞭炮手
+    bees:     { cost: 2, kind: 'unit',  unit: 'bee',     count: 5 }, // 蜂群
+    rider:    { cost: 4, kind: 'unit',  unit: 'rider',   count: 1 }, // 骑兵
+    doctor:   { cost: 2, kind: 'unit',  unit: 'doctor',  count: 1 }, // 医生
+    dummy:    { cost: 1, kind: 'unit',  unit: 'dummy',   count: 1 }, // 稻草人
+    queen:    { cost: 6, kind: 'unit',  unit: 'queen',   count: 1 }, // 女王
+    arrowT:   { cost: 3, kind: 'tower', unit: 'arrowT' }, // 箭塔
+    cannonT:  { cost: 4, kind: 'tower', unit: 'cannonT' }, // 炮塔
+    fire:     { cost: 4, kind: 'spell', radius: 50, dmg: 100, bld: 0.35 }, // 火雨
+    sticky:   { cost: 3, kind: 'spell', radius: 56, dmg: 0, hold: 3 }, // 糯米
+    elephant: { cost: 8, kind: 'unit',  unit: 'elephant', count: 1, tier: 1 }, // 象兵
+    crossT:   { cost: 7, kind: 'tower', unit: 'crossT', tier: 1 }, // 神弩塔
+    lantern:  { cost: 6, kind: 'unit',  unit: 'lantern', count: 1, tier: 1 }, // 孔明灯
+    drummer:  { cost: 5, kind: 'unit',  unit: 'drummer', count: 1, tier: 2 }, // 鼓手
+    thunder:  { cost: 6, kind: 'spell', radius: 72, dmg: 620, bld: 0.5, hits: 3, tier: 2 }, // 雷电
+    dragon:   { cost: 9, kind: 'spell', radius: 44, dmg: 420, bld: 0.4, tier: 2 }, // 神龙
   };
   const FIRE_AT = [0.5, 0.85, 1.2], DRAGON = { from: 990, to: 90, speed: 560 }, RUN = 70;   // 骑兵跑多远算冲起来
   const RAGE = 12;                        // 塔卡放在满级满血的塔上：加速几秒
@@ -294,8 +321,10 @@ const SIM = (() => {
       this.units = []; this.shots = []; this.spells = []; this.events = []; this.queue = [];
       this.nextId = 1; this.bots = [];
       this.stage = 0;                                                  // 高级卡解锁到第几批
+      this.fast = 1;                                                   // 大米现在快几倍
       this.down = [0, 1].map(() => this.map.lanes.map(() => 0));       // 每条路倒了几座塔
       this.order = [0, 1].map(() => this.map.lanes.map(() => []));     // 每条路要按顺序拆的塔
+      this.rally = [0, 1].map(() => this.map.lanes.map(() => 0));      // 每条路还有几个超级兵要来
       this.sides = [this.newSide(o.first), this.newSide(false)];
       this.addMain(0); this.addMain(1);
       this.line = 0; this.lineT = LINE.first;
@@ -306,7 +335,7 @@ const SIM = (() => {
     /* 手上 4 张普通卡，第 5 格是高级卡，解锁以前是空的 */
     newSide(first) {
       let d = Object.keys(CARDS).filter(k => !CARDS[k].tier);
-      if (first) d = ['spear', 'archer', 'arrowT', 'buffalo', 'dummy', 'rider', 'bees', 'doctor', 'boomer', 'sticky', 'cannonT', 'fire'];
+      if (first) d = ['spear', 'archer', 'arrowT', 'buffalo', 'queen', 'dummy', 'rider', 'bees', 'doctor', 'boomer', 'sticky', 'cannonT', 'fire'];
       else do this.shuffle(d); while (d.slice(0, 4).filter(k => CARDS[k].kind === 'unit').length < 2);
       return { rice: RICE.start, hand: d.slice(0, 4).concat(null), queue: d.slice(4), elite: [], regen: 1, score: 0, played: 0, kills: 0, use: {}, dealt: {} };
     }
@@ -341,7 +370,7 @@ const SIM = (() => {
         id: this.nextId++, side, type, d, x, y, r: d.r, hp: d.hp * m, max: d.hp * m, dmg: d.dmg * (o.power || 1), lvl: 1,
         fly: !!d.fly, bld: !!d.bld, main: o.main || null, lane: o.lane == null ? near(this.map.lanes, x) : o.lane,
         tgt: null, cool: 0.2, strike: 0, scan: this.rand() * 0.15, wait: o.wait || 0,
-        swing: 0, hurt: 0, ghost: 0, rage: 0, haste: 0, stun: 0, run: 0, pal: null, walk: this.rand() * 6, fx: 0, fy: side ? 1 : -1, aim: side ? TAU / 4 : -TAU / 4,
+        swing: 0, hurt: 0, ghost: 0, rage: 0, haste: 0, stun: 0, run: 0, pal: null, fix: 0.3, walk: this.rand() * 6, fx: 0, fy: side ? 1 : -1, aim: side ? TAU / 4 : -TAU / 4,
         br: null, mt: 0, lx: x, ly: y, moving: false, dead: false,
       };
       this.units.push(u);
@@ -441,7 +470,8 @@ const SIM = (() => {
       this.time += DT;
       this.lines(DT);
       this.arrive();
-      for (const s of this.sides) s.rice = Math.min(RICE.max, s.rice + DT / RICE.every * s.regen);
+      for (const [at, n] of RICE.boost) if (this.time >= at && this.fast < n) { this.fast = n; this.ev('boost', { n }); }
+      for (const s of this.sides) s.rice = Math.min(RICE.max, s.rice + DT / RICE.every * s.regen * this.fast);
       for (const b of this.bots) b.step(DT);
       for (const u of this.units) this.act(u, DT);
       this.spread();
@@ -459,10 +489,17 @@ const SIM = (() => {
       for (const side of [0, 1]) this.map.camps.forEach(([cx, cy], lane) => {
         const list = ['grunt', 'grunt', 'grunt', 'slinger'];
         if (this.line >= LINE.more) list.push('slinger');
-        if (this.down[1 - side][lane] >= 2) list.unshift('brute');       // 拆了对方高地塔，这条路出超级兵
+        if (this.rally[side][lane] > 0) { this.rally[side][lane]--; list.unshift('brute'); }
         list.forEach((type, i) => this.queue.push({ t: this.time + i * 0.42, side, type, lane, x: cx + (i % 2 ? 7 : -7), y: side ? H - cy : cy, wait: 0.4, mult: m, power: m }));
       });
       this.ev('line', { n: this.line });
+    }
+
+    /* 高地塔丢了：丢塔的一方，这条路马上出一个超级兵，后面几波小兵也各带一个。给他一个反扑的机会 */
+    big(side, lane) {
+      const [x, y] = this.map.camps[lane], m = this.might();
+      this.rally[side][lane] = LINE.rally - 1;
+      this.queue.push({ t: this.time + 0.6, side, type: 'brute', lane, x, y: side ? this.map.H - y : y, wait: 0.4, mult: m, power: m });
     }
 
     arrive() {
@@ -493,6 +530,7 @@ const SIM = (() => {
       if (u.haste > 0) { u.haste -= dt; u.cool -= dt * 0.5; }                                    // 听到鼓声，打得更快
       u.cool -= dt; u.moving = false;
       if (u.d.follow) return this.help(u, dt);
+      if (u.d.mend) { u.fix -= dt; if (u.fix <= 0) { u.fix = 0.5; this.mend(u); } }
       if (u.strike > 0) { u.strike -= dt; if (u.strike <= 0) this.hit(u); }
       if (u.tgt && u.tgt.dead) { u.tgt = null; u.scan = 0; }
       u.scan -= dt;
@@ -511,8 +549,24 @@ const SIM = (() => {
         if (u.bld) { u.tgt = null; return; }
       }
       if (u.bld || u.strike > 0) return;
+      if (!t && u.d.mend) {                                          // 没有敌人的时候，女王先修好旁边的塔再往前走
+        const b = this.broken(u, 150);
+        if (b) { if (hyp(b.x - u.x, b.y - u.y) - b.r > 60) this.move(u, b, dt, null); return; }
+      }
       const goal = t || this.march(u);
       if (goal) this.move(u, goal, dt, !t && goal.main ? u.lane : null);
+    }
+
+    /* 旁边坏得最厉害的塔 */
+    broken(u, far) {
+      let b = null;
+      for (const t of this.units) if (t.side === u.side && t.bld && !t.dead && t.wait <= 0 && !t.d.life && t.hp < t.max && hyp(t.x - u.x, t.y - u.y) - t.r - u.r <= far && (!b || t.hp / t.max < b.hp / b.max)) b = t;
+      return b;
+    }
+    mend(u) {
+      const b = u.pal = this.broken(u, u.d.range), S = this.sides[u.side]; if (!b) return;
+      const n = Math.min(u.d.mend * (u.tgt ? 0.5 : 1) * u.max / u.d.hp, b.max - b.hp); b.hp += n; S.dealt.mend = (S.dealt.mend || 0) + n;
+      this.ev('mend', { u, x: b.x, y: b.y, r: b.r, side: u.side });
     }
 
     /* 稻草人落地：旁边的敌人都转过来打它 */
@@ -676,6 +730,17 @@ const SIM = (() => {
     hit(u) {
       const t = u.tgt, d = q => hyp(q.x - u.x, q.y - u.y);
       if (!t || t.dead) return;
+      if (u.d.beam) {                                               // 激光：一条线上的敌人都打到
+        const L = d(t) || 1, ux = (t.x - u.x) / L, uy = (t.y - u.y) / L, len = u.d.range + u.r + 24, hits = [];
+        for (const q of this.units) {
+          if (!this.canHit(u, q)) continue;
+          const dx = q.x - u.x, dy = q.y - u.y, p = dx * ux + dy * uy;
+          if (p > 0 && p - q.r <= len && Math.abs(dx * uy - dy * ux) <= u.d.beam + q.r * 0.8) hits.push(q);
+        }
+        this.ev('laser', { u, x: u.x, y: u.y, ux, uy, len, side: u.side, hits: hits.map(q => [q.x, q.y, q.fly]) });
+        for (const q of hits) this.damage(q, u.dmg, u.side, u.type);
+        return;
+      }
       if (u.d.shot) {
         const lift = { hall: 42, keep: 42, outer: 34, arrowT: 30, crossT: 36, cannonT: 16 }[u.type] || 10;
         const list = u.d.multi ? this.units.filter(q => this.canHit(u, q) && d(q) - u.r - q.r <= u.d.range).sort((a, b) => d(a) - d(b)).slice(0, u.d.multi) : [t];
@@ -683,7 +748,7 @@ const SIM = (() => {
         this.ev('shoot', { s: u.d.shot, x: u.x, y: u.y, minion: u.d.minion });
       } else if (d(t) - u.r - t.r <= u.d.range + 12) {
         const rush = u.d.charge && u.run > RUN; u.run = 0;
-        if (u.d.splash) { this.ev(u.fly ? 'boom' : 'stomp', { x: t.x, y: t.y, r: u.d.splash }); this.blast(t.x, t.y, u.d.splash, u.dmg, u.side, u.type, false); return; }
+        if (u.d.splash) { this.ev(u.fly ? 'boom' : 'stomp', { x: t.x, y: t.y, r: u.d.splash, minion: u.d.minion }); this.blast(t.x, t.y, u.d.splash, u.dmg, u.side, u.type, false); return; }
         this.ev('stab', { x: t.x - u.fx * t.r * 0.7, y: t.y - u.fy * t.r * 0.7, heavy: u.d.only || rush, fly: t.fly, minion: u.d.minion });
         this.damage(t, u.dmg * (rush ? u.d.charge : 1), u.side, u.type);
       }
@@ -710,7 +775,7 @@ const SIM = (() => {
       this.sides[foe].score++;
       if (t.main === 'base') return this.finish(foe);
       this.down[t.side][t.lane]++;
-      if (t.main === 'outer') this.fallen(t);
+      if (t.main === 'outer') this.fallen(t); else this.big(t.side, t.lane);
     }
 
     fly(dt) {
@@ -759,24 +824,25 @@ const SIM = (() => {
 
   /* 电脑对手。atk：大米到多少开始进攻，save：有时候多攒这么多再打 */
   const SKILL = {
-    easy:   { regen: 0.53, think: 2.7,  err: 1.1, atk: 9.8, save: 3, guard: 4.2, combo: 0.15 },
-    normal: { regen: 0.97, think: 0.95, err: 0.4, atk: 8.8, save: 6, guard: 1.8, combo: 0.7 },
-    hard:   { regen: 1.08, think: 0.6,  err: 0.2, atk: 7.8, save: 7, guard: 0.9, combo: 1 },
+    easy:   { regen: 0.47, think: 2.7,  err: 1.1, atk: 9.8, save: 3, guard: 4.2, combo: 0.15 },
+    normal: { regen: 0.96, think: 0.95, err: 0.4, atk: 8.8, save: 6, guard: 1.8, combo: 0.7 },
+    hard:   { regen: 1.06, think: 0.6,  err: 0.2, atk: 7.8, save: 7, guard: 0.9, combo: 1 },
   };
   /* 用哪张卡防哪种敌人 */
   const COUNTER = {
-    spear:    { spear: 1,   archer: 1.4, buffalo: 1.6, boomer: 0.6, bee: 0,   grunt: 1.1, slinger: 1.3, brute: 1.3, rider: 1.2, doctor: 1.2, elephant: 0.8, lantern: 0,   drummer: 1.2 },
-    archer:   { spear: 0.8, archer: 1,   buffalo: 1,   boomer: 1,   bee: 1.5, grunt: 0.8, slinger: 1,   brute: 1,   rider: 0.8, doctor: 1.1, elephant: 1,   lantern: 1.6, drummer: 1.1 },
-    boomer:   { spear: 1.7, archer: 1.2, buffalo: 0.6, boomer: 0.9, bee: 0,   grunt: 1.6, slinger: 1.3, brute: 0.9, rider: 0.8, doctor: 1.2, elephant: 0.7, lantern: 0,   drummer: 1.2 },
-    bees:     { spear: 1.1, archer: 0.3, buffalo: 1.7, boomer: 1.6, bee: 0.9, grunt: 1.2, slinger: 0.6, brute: 1.6, rider: 1.4, doctor: 1.2, elephant: 1.6, lantern: 1.3, drummer: 1.3 },
-    rider:    { spear: 0.8, archer: 1.7, buffalo: 1.1, boomer: 1.6, bee: 0,   grunt: 1.1, slinger: 1.5, brute: 1.1, rider: 1,   doctor: 1.5, elephant: 0.8, lantern: 0,   drummer: 1.5 },
-    dummy:    { spear: 0.9, archer: 0.8, buffalo: 1.3, boomer: 0.9, bee: 0.6, grunt: 0.8, slinger: 0.7, brute: 1.1, rider: 1.3, doctor: 0,   elephant: 1.2, lantern: 1.1, drummer: 0 },
-    arrowT:   { spear: 0.8, archer: 0.6, buffalo: 1,   boomer: 0.5, bee: 1.4, grunt: 0.9, slinger: 0.8, brute: 0.9, rider: 0.9, doctor: 0.7, elephant: 0.9, lantern: 1.6, drummer: 0.7 },
-    cannonT:  { spear: 1.5, archer: 0.8, buffalo: 1.1, boomer: 0.6, bee: 0,   grunt: 1.4, slinger: 0.9, brute: 1,   rider: 0.9, doctor: 0.9, elephant: 1,   lantern: 0,   drummer: 0.9 },
-    elephant: { spear: 1.8, archer: 1.5, buffalo: 1.5, boomer: 1.4, bee: 0,   grunt: 1.8, slinger: 1.5, brute: 1.7, rider: 1.7, doctor: 1.4, elephant: 1.3, lantern: 0,   drummer: 1.4 },
-    crossT:   { spear: 1.6, archer: 1.4, buffalo: 1.2, boomer: 1.1, bee: 2,   grunt: 1.7, slinger: 1.6, brute: 1.3, rider: 1.3, doctor: 1.2, elephant: 1.2, lantern: 1.9, drummer: 1.2 },
+    spear:    { spear: 1,   archer: 1.4, buffalo: 1.6, boomer: 0.6, bee: 0,   grunt: 1.1, slinger: 1.3, brute: 1.3, rider: 1.2, doctor: 1.2, elephant: 0.8, lantern: 0,   drummer: 1.2, queen: 1.1 },
+    archer:   { spear: 0.8, archer: 1,   buffalo: 1,   boomer: 1,   bee: 1.5, grunt: 0.8, slinger: 1,   brute: 1,   rider: 0.8, doctor: 1.1, elephant: 1,   lantern: 1.6, drummer: 1.1, queen: 1.3 },
+    boomer:   { spear: 1.7, archer: 1.2, buffalo: 0.6, boomer: 0.9, bee: 0,   grunt: 1.6, slinger: 1.3, brute: 0.9, rider: 0.8, doctor: 1.2, elephant: 0.7, lantern: 0,   drummer: 1.2, queen: 1.1 },
+    bees:     { spear: 1.1, archer: 0.3, buffalo: 1.7, boomer: 1.6, bee: 0.9, grunt: 1.2, slinger: 0.6, brute: 1.6, rider: 1.4, doctor: 1.2, elephant: 1.6, lantern: 1.3, drummer: 1.3, queen: 1.5 },
+    rider:    { spear: 0.8, archer: 1.7, buffalo: 1.1, boomer: 1.6, bee: 0,   grunt: 1.1, slinger: 1.5, brute: 1.1, rider: 1,   doctor: 1.5, elephant: 0.8, lantern: 0,   drummer: 1.5, queen: 1.7 },
+    dummy:    { spear: 0.9, archer: 0.8, buffalo: 1.3, boomer: 0.9, bee: 0.6, grunt: 0.8, slinger: 0.7, brute: 1.1, rider: 1.3, doctor: 0,   elephant: 1.2, lantern: 1.1, drummer: 0, queen: 0.8 },
+    arrowT:   { spear: 0.8, archer: 0.6, buffalo: 1,   boomer: 0.5, bee: 1.4, grunt: 0.9, slinger: 0.8, brute: 0.9, rider: 0.9, doctor: 0.7, elephant: 0.9, lantern: 1.6, drummer: 0.7, queen: 0.8 },
+    cannonT:  { spear: 1.5, archer: 0.8, buffalo: 1.1, boomer: 0.6, bee: 0,   grunt: 1.4, slinger: 0.9, brute: 1,   rider: 0.9, doctor: 0.9, elephant: 1,   lantern: 0,   drummer: 0.9, queen: 0.9 },
+    elephant: { spear: 1.8, archer: 1.5, buffalo: 1.5, boomer: 1.4, bee: 0,   grunt: 1.8, slinger: 1.5, brute: 1.7, rider: 1.7, doctor: 1.4, elephant: 1.3, lantern: 0,   drummer: 1.4, queen: 1.4 },
+    queen:    { spear: 1.5, archer: 1.3, buffalo: 1.1, boomer: 1.2, bee: 1.7, grunt: 1.7, slinger: 1.5, brute: 1.1, rider: 0.9, doctor: 1.3, elephant: 1,   lantern: 1.4, drummer: 1.3, queen: 1 },
+    crossT:   { spear: 1.6, archer: 1.4, buffalo: 1.2, boomer: 1.1, bee: 2,   grunt: 1.7, slinger: 1.6, brute: 1.3, rider: 1.3, doctor: 1.2, elephant: 1.2, lantern: 1.9, drummer: 1.2, queen: 1.2 },
   };
-  const TANK = ['elephant', 'buffalo'], FRONT = ['spear', 'boomer', 'archer', 'rider', 'bees', 'lantern'], BACK = ['boomer', 'drummer', 'archer', 'doctor', 'lantern', 'spear', 'rider', 'bees'];
+  const TANK = ['elephant', 'buffalo', 'brute'], FRONT = ['spear', 'boomer', 'archer', 'rider', 'bees', 'lantern', 'queen'], BACK = ['boomer', 'drummer', 'queen', 'archer', 'doctor', 'lantern', 'spear', 'rider', 'bees'];
 
   class Bot {
     constructor(game, side, level) {
@@ -829,12 +895,16 @@ const SIM = (() => {
         if (best) {
           const c = CARDS[best], cx = l.x / l.w, cy = l.y / l.w, lx = M.lanes[li], low = M.H - 60, top = g.top(me, lx);
           if (c.kind === 'tower') this.put(best, lx + side(li) * 40, clamp(cy + 60, top + 45, low - 60));
-          else if (UNITS[c.unit].shot) this.put(best, lx + (rnd() - 0.5) * 44, clamp(cy + 78, top + 10, low));
+          else if (UNITS[c.unit].shot || UNITS[c.unit].beam) this.put(best, lx + (rnd() - 0.5) * 44, clamp(cy + 78, top + 10, low));
           else this.put(best, cx + (rnd() - 0.5) * 14, clamp(cy + (best === 'dummy' ? 40 : 26), top, low));
           return;
         }
       }
-      // 2. 跟着水牛或者大象一起推
+      if (H.includes('queen') && rnd() < k.combo) {                  // 塔坏得厉害，放女王去修
+        const b = g.units.filter(u => u.side === me && u.main && !u.dead && !g.locked(u) && u.hp < u.max * 0.62).sort((a, b) => a.hp / a.max - b.hp / b.max)[0];
+        if (b) { this.put('queen', b.x, clamp(own(b.y) + 46, g.top(me, b.x), M.H - 40)); return; }
+      }
+      // 2. 跟着水牛、大象或者超级兵一起推
       if (tank && S.rice >= 4 && rnd() < k.combo) {
         const close = t => g.units.some(u => u.side === me && u.type === t && !u.dead && hyp(u.x - tank.x, u.y - tank.y) < 170);
         const list = any(BACK).filter(q => (q !== 'doctor' && q !== 'drummer') || !close(q));
@@ -900,6 +970,60 @@ const SIM = (() => {
   const mid = M => M.H / 2;
 
   return { DT, SWING, LEVEL, MAP, RICE, LINE, UNITS, CARDS, FIRE_AT, DRAGON, RAGE, RUN, SKILL, Game, Bot, formation, rng, clamp, near };
+})();
+</script>
+<script>
+/* 文字：中文和越南文。两边的 key 一样，界面和画面都从这里拿文字 */
+const LANG = (() => {
+  'use strict';
+  const zh = {
+    title: '竹桥大战', sub: '放士兵、造塔，拆掉对面的大本营', lv: n => `第 ${n} 关`, lvName: ['竹林', '荷塘', '石城'], lvLock: n => `先打赢第 ${n} 关`, start: n => `开始第 ${n} 关`,
+    rec: (g, w) => `玩了 ${g} 局，赢了 ${w} 局`, look: '看规则和卡片', pause: '暂停', go: '继续', redo: '重新开始', home: '回到菜单', back: '返回', next: '下一关', again: '再打一次',
+    me: '我', foe: '敌', rice: '大米', soon: '下一张', wave: s => `下波小兵 ${s} 秒`, shut: '高级卡<small>外塔倒了<br>解锁</small>', cost: n => `${n} 大米`, need: (k, n) => `${k}，要 ${n} 大米`, colon: '：',
+    aSound: '声音开关', aMe: '我方剩下的塔', aFoe: '敌方剩下的塔', aMini: '小地图，点哪里就看哪里', aLock: '还没解锁',
+    rulesT: '对战规则', normalT: '普通卡', eliteT: '高级卡', tapT: '点一下看说明', whenT: '外塔倒了才有', keys: '按住鼠标拖动地图，或者用滚轮。<br>按 1–5 选卡，按空格暂停。',
+    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方会来 3 个很强的超级兵，帮他反扑。', '同样的塔放在一起就升级。塔想造几座都行。', '5 分钟后大米快 1.5 倍，10 分钟后快 3 倍。', '士兵每分钟都会变强，塔不会。'],
+    names: { spear: '枪兵', archer: '弓手', buffalo: '水牛', boomer: '鞭炮手', bees: '蜂群', rider: '骑兵', doctor: '医生', dummy: '稻草人', queen: '女王', arrowT: '箭塔', cannonT: '炮塔', fire: '火雨', sticky: '糯米', elephant: '象兵', crossT: '神弩塔', lantern: '孔明灯', drummer: '鼓手', thunder: '雷电', dragon: '神龙' },
+    texts: {
+      spear: '近战 3 人，打水牛快，怕鞭炮。', archer: '远程 2 人，天上也能打，血少。', buffalo: '血很多，只打塔。让它走前面。', boomer: '远程，炸一片。打不到天上。', bees: '会飞，跑得快。怕弓手和箭塔。', rider: '跑得快。跑起来以后，第一下很疼。', doctor: '跟着士兵走，给旁边的人加血。',
+      dummy: '假人，敌人会先打它。16 秒后坏掉。', queen: '激光打穿一条线，天上也能打。还会修塔。', arrowT: '地上、天上都能打。可以升级。', cannonT: '炸一片，打不到天上。可以升级。', fire: '放哪里都行，烧士兵。对塔弱。', sticky: '粘住一片士兵，3 秒不能动。',
+      elephant: '血最多，一脚踩一片。', crossT: '一次射 4 支箭，天上也能打。可以升级。', lantern: '会飞，只炸塔。怕弓手和箭塔。', drummer: '旁边的士兵走得更快，打得更快。', thunder: '劈 3 个血最多的敌人，也能劈塔。', dragon: '沿着一条路飞，烧到路上所有的敌人。',
+    },
+    lessons: ['', '先点一张卡', '再点下面的草地，把它放出来', '上下拖动地图，可以看对面'], miniTip: '点右上角的小地图，可以直接跳过去', pick: '先点下面的一张卡', march: '小兵出发了，它们自己会往前走', grow: '每过 1 分钟，两边的士兵都会变强',
+    why: { zone: '只能放在自己这边。拆了外塔，才能往前放', rice: '大米不够，等一下', locked: '一座外塔倒了，才能用高级卡', max: '这座塔正在加速', full: '这里放不下' },
+    goal: '拆掉对面的大本营就赢', outerWon: l => `拆掉${'左右'[l]}路外塔！`, outerLost: l => `${'左右'[l]}路外塔丢了！`, keepWon: l => `攻破${'左右'[l]}路高地！`, keepLost: l => `${'左右'[l]}路高地丢了！`,
+    front: '士兵和塔可以往前放了。', gift: n => `补你 ${n} 大米。`, fresh: '高级卡解锁！', hold: '守住高地塔！', bigFoe: n => `小心，对面来 ${n} 个超级兵反扑`, bigMe: n => `${n} 个超级兵来帮你，快反扑！`, plus: n => `+${n} 大米`, unlock: s => '新的高级卡：' + s, and: '、',
+    fast: { 1.5: ['大米 1.5 倍！', '长得更快了，多放卡！'], 3: ['大米 3 倍！', '放开打，爽就完了！'] },
+    hit: (m, l) => (m === 'base' ? '大本营' : '左右'[l] + '路' + (m === 'keep' ? '高地塔' : '外塔')) + '被打了', lvl: n => `${n} 级！`, rage: '加速！', fixed: '修好了！', toLvl: n => `升到 ${n} 级`, toFix: '修好这座塔', toRage: n => `加速 ${n} 秒`, burn: '烧这条路',
+    pass: n => `第 ${n} 关过了！`, all: '三关全过了！', lose: '输了', winS: '你拆掉了对面的大本营！', allS: '你太厉害了！', rows: ['拆掉的塔', '丢掉的塔', '打倒的敌人', '放了几张卡', '用时'],
+    hints: ['等小兵到了塔下，再放水牛一起进攻。', '多看小地图，红点多的那条路要先守。', '看到蜜蜂和孔明灯，马上放弓手或者箭塔。', '让水牛走前面，弓手和医生跟在后面。', '大米存到 15 以上，再一口气进攻。', '敌人很多的时候，先用糯米粘住，再放火雨。', '丢了外塔别着急，你多 5 大米，还有高级卡。', '高地塔丢了，超级兵会来帮你。跟在它后面反扑。', '女王放在坏掉的塔旁边，会把塔修好。', '拆对面的高地塔以前，先存点大米，好挡住超级兵。'],
+  };
+  const side = l => ['trái', 'phải'][l];
+  const vi = {
+    title: 'Đại Chiến Cầu Tre', sub: 'Thả lính, xây tháp, phá nhà chính của địch', lv: n => `Màn ${n}`, lvName: ['Rừng tre', 'Đầm sen', 'Thành đá'], lvLock: n => `Phải thắng màn ${n} trước`, start: n => `Chơi màn ${n}`,
+    rec: (g, w) => `Đã chơi ${g} trận, thắng ${w} trận`, look: 'Xem luật chơi và thẻ', pause: 'Tạm dừng', go: 'Chơi tiếp', redo: 'Chơi lại từ đầu', home: 'Về menu', back: 'Quay lại', next: 'Màn tiếp theo', again: 'Chơi lại',
+    me: 'Ta', foe: 'Địch', rice: 'Gạo', soon: 'Kế tiếp', wave: s => `Lính ra sau ${s}s`, shut: 'Thẻ<br>cao cấp<small>Trụ ngoài<br>đổ là mở</small>', cost: n => `${n} gạo`, need: (k, n) => `${k}, cần ${n} gạo`, colon: ': ',
+    aSound: 'Bật tắt âm thanh', aMe: 'Trụ còn lại của ta', aFoe: 'Trụ còn lại của địch', aMini: 'Bản đồ nhỏ, chạm vào đâu là xem chỗ đó', aLock: 'chưa mở',
+    rulesT: 'Luật chơi', normalT: 'Thẻ thường', eliteT: 'Thẻ cao cấp', tapT: 'Chạm để xem', whenT: 'Trụ ngoài đổ mới có', keys: 'Giữ chuột để kéo bản đồ, hoặc dùng con lăn.<br>Phím 1–5 chọn thẻ, phím cách để tạm dừng.',
+    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có 3 lính siêu cấp rất mạnh tới giúp phản công.', 'Đặt tháp cùng loại chồng lên nhau là nâng cấp. Xây bao nhiêu tháp cũng được.', 'Sau 5 phút gạo ra nhanh gấp 1,5. Sau 10 phút nhanh gấp 3.', 'Mỗi phút lính lại mạnh thêm, tháp thì không.'],
+    names: { spear: 'Lính giáo', archer: 'Cung thủ', buffalo: 'Trâu', boomer: 'Ném pháo', bees: 'Bầy ong', rider: 'Kỵ binh', doctor: 'Thầy lang', dummy: 'Bù nhìn', queen: 'Nữ hoàng', arrowT: 'Tháp cung', cannonT: 'Tháp pháo', fire: 'Mưa lửa', sticky: 'Bánh chưng', elephant: 'Voi chiến', crossT: 'Nỏ thần', lantern: 'Đèn trời', drummer: 'Tay trống', thunder: 'Sấm sét', dragon: 'Rồng thần' },
+    texts: {
+      spear: '3 lính đánh gần. Hạ trâu nhanh, sợ ném pháo.', archer: '2 người bắn xa, bắn được cả trên trời. Ít máu.', buffalo: 'Rất nhiều máu, chỉ đánh trụ và tháp. Cho đi trước.', boomer: 'Ném xa, nổ cả đám. Không đánh được trên trời.', bees: 'Biết bay, rất nhanh. Sợ cung thủ và tháp cung.', rider: 'Chạy nhanh. Lấy đà xong thì cú đánh đầu rất đau.', doctor: 'Đi theo lính, hồi máu cho người bên cạnh.',
+      dummy: 'Hình nộm, địch sẽ đánh nó trước. 16 giây sau thì hỏng.', queen: 'Bắn laser xuyên cả hàng, cả trên trời. Biết sửa trụ và tháp.', arrowT: 'Bắn được cả dưới đất lẫn trên trời. Nâng cấp được.', cannonT: 'Nổ cả đám, không bắn được trên trời. Nâng cấp được.', fire: 'Thả ở đâu cũng được, đốt lính. Yếu với trụ.', sticky: 'Dính chân cả đám lính, 3 giây không đi được.',
+      elephant: 'Nhiều máu nhất, giẫm một phát trúng cả đám.', crossT: 'Bắn 4 mũi tên một lúc, cả trên trời. Nâng cấp được.', lantern: 'Biết bay, chỉ ném bom vào trụ và tháp. Sợ cung thủ và tháp cung.', drummer: 'Lính bên cạnh đi nhanh hơn, đánh nhanh hơn.', thunder: 'Đánh 3 kẻ địch nhiều máu nhất, trúng cả trụ và tháp.', dragon: 'Bay dọc một đường, đốt hết địch trên đường đó.',
+    },
+    lessons: ['', 'Chạm vào một thẻ trước', 'Rồi chạm vào bãi cỏ bên dưới để thả ra', 'Kéo bản đồ lên xuống để xem phía địch'], miniTip: 'Chạm bản đồ nhỏ ở góc phải để nhảy tới đó', pick: 'Chạm vào một thẻ ở dưới trước', march: 'Lính đã xuất phát, chúng tự đi lên phía trước', grow: 'Cứ mỗi phút, lính hai bên đều mạnh lên',
+    why: { zone: 'Chỉ thả được ở phía mình. Phá trụ ngoài rồi mới thả lên trước được', rice: 'Chưa đủ gạo, chờ chút', locked: 'Có trụ ngoài đổ thì mới dùng được thẻ cao cấp', max: 'Tháp này đang tăng tốc', full: 'Chỗ này không đặt được' },
+    goal: 'Phá nhà chính của địch là thắng', outerWon: l => `Phá trụ ngoài bên ${side(l)}!`, outerLost: l => `Mất trụ ngoài bên ${side(l)}!`, keepWon: l => `Phá trụ trong bên ${side(l)}!`, keepLost: l => `Mất trụ trong bên ${side(l)}!`,
+    front: 'Được thả lính, xây tháp lên trước rồi. ', gift: n => `Bù cho bạn ${n} gạo. `, fresh: 'Mở thẻ cao cấp!', hold: 'Giữ lấy trụ trong!', bigFoe: n => `Coi chừng, địch có ${n} lính siêu cấp phản công`, bigMe: n => `${n} lính siêu cấp tới giúp, phản công đi!`, plus: n => `+${n} gạo`, unlock: s => 'Thẻ cao cấp mới: ' + s, and: ', ',
+    fast: { 1.5: ['Gạo nhanh gấp 1,5!', 'Thả nhiều thẻ vào!'], 3: ['Gạo nhanh gấp 3!', 'Cứ thả ga đi!'] },
+    hit: (m, l) => (m === 'base' ? 'Nhà chính' : (m === 'keep' ? 'Trụ trong ' : 'Trụ ngoài ') + side(l)) + ' bị đánh', lvl: n => `Cấp ${n}!`, rage: 'Tăng tốc!', fixed: 'Sửa xong!', toLvl: n => `Lên cấp ${n}`, toFix: 'Sửa tháp này', toRage: n => `Tăng tốc ${n} giây`, burn: 'Đốt đường này',
+    pass: n => `Qua màn ${n}!`, all: 'Qua cả 3 màn!', lose: 'Thua rồi', winS: 'Bạn đã phá nhà chính của địch!', allS: 'Bạn giỏi quá!', rows: ['Trụ đã phá', 'Trụ bị mất', 'Địch bị hạ', 'Thẻ đã thả', 'Thời gian'],
+    hints: ['Chờ lính tới chân trụ rồi hãy thả trâu cùng tấn công.', 'Để ý bản đồ nhỏ: đường nào nhiều chấm đỏ thì giữ trước.', 'Thấy ong hoặc đèn trời thì thả ngay cung thủ hoặc tháp cung.', 'Cho trâu đi trước, cung thủ và thầy lang theo sau.', 'Để dành hơn 15 gạo rồi tấn công một lượt.', 'Địch đông thì dùng bánh chưng giữ chân, rồi thả mưa lửa.', 'Mất trụ ngoài đừng lo: bạn được thêm 5 gạo và thẻ cao cấp.', 'Mất trụ trong thì có lính siêu cấp tới giúp. Cho quân đi theo nó để phản công.', 'Thả nữ hoàng cạnh trụ bị hỏng để sửa trụ.', 'Trước khi phá trụ trong của địch, để dành ít gạo để chặn lính siêu cấp.'],
+  };
+  const all = { zh, vi }; let now = 'zh';
+  const t = (k, ...a) => { const v = all[now][k]; return typeof v === 'function' ? v(...a) : v; };
+  return { all, t, set(l) { if (all[l]) now = l; }, get now() { return now; } };
 })();
 </script>
 <script>
@@ -1031,7 +1155,7 @@ const ART = (() => {
       }
     },
   };
-  /* 小兵：圆盔、小盾、短刀；弩兵戴头巾；超级兵是金盔大刀 */
+  /* 小兵：圆盔、小盾、短刀；弩兵戴头巾 */
   const GRUNT = {
     top(c, u, p) {
       c.beginPath(); c.moveTo(-7.4, -18.4); c.quadraticCurveTo(-7.6, -26.4, 0, -26.6); c.quadraticCurveTo(7.6, -26.4, 7.4, -18.4); c.quadraticCurveTo(0, -20.6, -7.4, -18.4); c.closePath(); fs(c, p.main, INK);
@@ -1052,23 +1176,89 @@ const ART = (() => {
       c.beginPath(); c.moveTo(5, -6.4); c.quadraticCurveTo(9.4, 0, 5, 6.4); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); c.strokeStyle = '#c98a45'; c.lineWidth = 1.4; c.stroke(); c.restore(); hand(c, f * 4.6, -9);
     },
   };
-  const BRUTE = {
-    w: 1.2,
-    top(c, u, p) {
-      for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 5.6, -22); c.quadraticCurveTo(m * 12.4, -22.6, m * 11.4, -30.4); c.quadraticCurveTo(m * 8.6, -26, m * 4, -25.4); c.closePath(); fs(c, '#efe2c4', INK, 1); }
-      c.beginPath(); c.moveTo(-7.6, -17.8); c.quadraticCurveTo(-7.8, -26.8, 0, -27); c.quadraticCurveTo(7.8, -26.8, 7.6, -17.8); c.quadraticCurveTo(0, -20.4, -7.6, -17.8); c.closePath(); fs(c, GOLD, INK); el(c, 0, -22.4, 1.9, 2.1); fs(c, p.main, INK, 0.8);
-    },
-    hold(c, u, p, f) {
-      c.save(); c.translate(f * 7.4, -8.6); c.rotate(aiming(u) ? u.aim + (kick(u) - 0.6) * 1.7 * f : -TAU / 4 + f * 0.35); pole(c, -9, 0, 10, 0, '#8a5a2e', 2.2);
-      c.beginPath(); c.moveTo(9, -2.4); c.quadraticCurveTo(17, -7.4, 25, -2.6); c.quadraticCurveTo(19, 1.6, 9, 2.6); c.closePath(); fs(c, '#eef3f6', INK); c.restore(); hand(c, f * 7.4, -8.6);
-    },
-  };
   const small = (z, o) => (c, u, t) => { c.save(); c.scale(z, z); man(c, u, t, o); c.restore(); };
   function bomb(c, x, y, t, r) {
     el(c, x, y, r, r); fs(c, '#3b2f38', INK, 1);
     el(c, x - r * 0.3, y - r * 0.35, r * 0.3, r * 0.2, -0.6); c.fillStyle = 'rgba(255,255,255,.55)'; c.fill();
     line(c, x + r * 0.4, y - r * 0.9, x + r * 0.95, y - r * 1.6, '#caa46a', 1.2);
     const s = 1.7 + Math.sin(t * 40) * 0.6; el(c, x + r, y - r * 1.75, s, s); c.fillStyle = '#ffd23e'; c.fill(); el(c, x + r, y - r * 1.75, s * 0.5, s * 0.5); c.fillStyle = '#fff6d0'; c.fill();
+  }
+
+  /* 女王：长裙、披风、金王冠，法杖上的宝石会放激光，也会修塔 */
+  const GEM = ['#58d0ff', '#ff5a6e'], TALL = 1.06, STAFF = [8.6, -19, 18];      // STAFF：手在哪里，宝石离手多远
+  const tilt = u => (aiming(u) ? u.aim : u.pal && !u.pal.dead ? Math.atan2(u.pal.y - u.y + 4, u.pal.x - u.x) : -TAU / 4 + (u.fx < -0.2 ? -1 : 1) * 0.17);
+  const orb = u => { const a = tilt(u); return [u.x + ((u.fx < -0.2 ? -1 : 1) * STAFF[0] + Math.cos(a) * STAFF[2]) * TALL, u.y + (STAFF[1] + Math.sin(a) * STAFF[2]) * TALL]; };   // 宝石在哪里：激光和修塔的光从这里出来
+  function queen(c, u, t) {
+    const p = TEAM[u.side], up = u.fy < -0.25, f = u.fx < -0.2 ? -1 : 1, s = Math.sin(u.moving ? u.walk * 0.8 : t * 1.7 + u.id) * (u.moving ? 1 : 0.5), k = kick(u), HAIR = '#33202a';
+    shade(c, 14, 5.6, 1); c.save(); c.scale(TALL, TALL); c.translate(0, -Math.abs(s) * 1.1);
+    const staff = () => {
+      c.save(); c.translate(f * STAFF[0], STAFF[1]); c.rotate(tilt(u)); c.translate(k * 2.4, 0);
+      pole(c, -13, 0, 14, 0, '#ffd457', 1.9); el(c, -13.4, 0, 1.7, 1.7); fs(c, '#ffd457', INK, 0.9);
+      const q = 8.4 + Math.sin(t * 7 + u.id) * 0.9 + k * 6; el(c, STAFF[2], 0, q, q); c.fillStyle = u.side ? 'rgba(255,90,110,.3)' : 'rgba(88,208,255,.34)'; c.fill();
+      for (const m of [-1, 1]) { c.beginPath(); c.moveTo(12, 0); c.quadraticCurveTo(14, m * 6.4, 21, m * 5.4); c.quadraticCurveTo(16.6, m * 3.6, 16, 0); c.closePath(); fs(c, '#ffd457', INK, 0.9); }
+      el(c, STAFF[2], 0, 4, 4); fs(c, GEM[u.side], INK, 1.1); el(c, STAFF[2] - 1.2, -1.3, 1.4, 1.1, -0.6); c.fillStyle = 'rgba(255,255,255,.85)'; c.fill(); c.restore(); hand(c, f * STAFF[0], STAFF[1]);
+    };
+    const cape = () => {
+      c.beginPath(); c.moveTo(-6, -26); c.bezierCurveTo(-12.6, -20, -14.4 - s, -9, -14 + s * 1.4, -0.6); c.quadraticCurveTo(0, 3.8, 14 + s * 1.4, -0.6); c.bezierCurveTo(14.4 - s, -9, 12.6, -20, 6, -26); c.closePath(); fs(c, up ? p.main : p.deep, INK);
+      for (const [w, col] of [[3.4, INK], [2, '#ffd457']]) { c.beginPath(); c.moveTo(-13.4 + s * 1.3, -2.6); c.quadraticCurveTo(0, 1.6, 13.4 + s * 1.3, -2.6); c.strokeStyle = col; c.lineWidth = w; c.stroke(); }
+      if (up) { for (const x of [-7, 0, 7]) { c.beginPath(); c.moveTo(x * 0.5, -17); c.quadraticCurveTo(x * 0.9, -9, x + s, -3); c.strokeStyle = p.dark; c.lineWidth = 1.5; c.stroke(); } star(c, s * 0.6, -8.4, 3.8); }
+    };
+    const arm = m => { el(c, m * 7, -21.8, 2.9, 4.6, -m * 0.42); fs(c, p.main, INK, 1.1); el(c, m * 6, -25, 3.5, 2.7, -m * 0.3); fs(c, '#fff6e2', INK, 1); };
+    if (up) staff(); else {
+      cape(); c.beginPath(); c.moveTo(-7.2, -33); c.bezierCurveTo(-10.6, -27, -10, -21, -8.4, -16.6); c.quadraticCurveTo(0, -14, 8.4, -16.6); c.bezierCurveTo(10, -21, 10.6, -27, 7.2, -33); c.closePath(); fs(c, HAIR, INK);
+    }
+    arm(-f); if (!up) hand(c, -f * 8.4, -17.2);
+    c.beginPath(); c.moveTo(-5.6, -26); c.quadraticCurveTo(-4.6, -20, -4, -17.4); c.bezierCurveTo(-6, -12, -11, -8, -11.6 + s, -0.6); c.quadraticCurveTo(0, 3.4, 11.6 + s, -0.6); c.bezierCurveTo(11, -8, 6, -12, 4, -17.4); c.quadraticCurveTo(4.6, -20, 5.6, -26); c.quadraticCurveTo(0, -23.6, -5.6, -26); c.closePath(); fs(c, p.main, INK);
+    if (!up) {
+      c.beginPath(); c.moveTo(-1.9, -17); c.quadraticCurveTo(-3.8, -9, -5.2 + s, 0.8); c.quadraticCurveTo(0, 2.2, 5.2 + s, 0.8); c.quadraticCurveTo(3.8, -9, 1.9, -17); c.closePath(); fs(c, '#fff6e2', INK, 0.9);
+      for (const [y, r] of [[-12.4, 1.1], [-8.2, 1.4], [-3.6, 1.7]]) { const x = s * (1 + y / 17); c.beginPath(); c.moveTo(x, y - r * 1.5); c.lineTo(x + r, y); c.lineTo(x, y + r * 1.5); c.lineTo(x - r, y); c.closePath(); c.fillStyle = '#e0a02c'; c.fill(); }
+      for (const [w, col] of [[3.2, INK], [1.9, '#ffd457']]) for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 5.6 + s, -0.6); c.quadraticCurveTo(m * 9 + s, -1, m * 11.1 + s, -2.4); c.strokeStyle = col; c.lineWidth = w; c.stroke(); }
+      c.beginPath(); c.moveTo(-3.6, -25); c.lineTo(0, -20.4); c.lineTo(3.6, -25); c.quadraticCurveTo(0, -23.6, -3.6, -25); c.closePath(); fs(c, SKIN, INK, 0.8); el(c, 0, -21.4, 1.3, 1.5); fs(c, GEM[u.side], INK, 0.7);
+      rr(c, -4.9, -18.8, 9.8, 2.7, 1.1); fs(c, '#ffd457', INK, 0.9);
+    }
+    arm(f); if (up) cape();
+    face(c, -31.4, up, f);
+    if (up) {
+      c.beginPath(); c.arc(0, -31.6, 7.2, Math.PI, TAU); c.bezierCurveTo(9.8, -26, 8.6, -19, 6.6, -14.6); c.quadraticCurveTo(0, -11.4, -6.6, -14.6); c.bezierCurveTo(-8.6, -19, -9.8, -26, -7.2, -31.6); c.closePath(); fs(c, HAIR, INK);
+      for (const x of [-3.4, 0.4, 4]) { c.beginPath(); c.moveTo(x * 0.8, -35); c.quadraticCurveTo(x * 1.4, -26, x * 1.1, -17); c.strokeStyle = 'rgba(255,215,190,.22)'; c.lineWidth = 1.1; c.stroke(); }
+      rr(c, -4, -22.6, 8, 2.8, 1.3); fs(c, '#ffd457', INK, 0.9);
+    } else {
+      c.beginPath(); c.arc(0, -31.7, 6.9, Math.PI * 0.95, TAU * 1.025); c.quadraticCurveTo(5, -35.4, f * 1.6, -35.4); c.quadraticCurveTo(-5, -35.2, -6.7, -30.6); c.closePath(); fs(c, HAIR, INK);
+      c.beginPath(); c.moveTo(-1.5, -27.6); c.quadraticCurveTo(0, -26.6, 1.5, -27.6); c.strokeStyle = '#c8372f'; c.lineWidth = 1.2; c.stroke();
+    }
+    c.beginPath(); c.moveTo(-6.4, -36); c.lineTo(-8.2, -43.6); c.lineTo(-3.8, -40.2); c.lineTo(0, -46.6); c.lineTo(3.8, -40.2); c.lineTo(8.2, -43.6); c.lineTo(6.4, -36); c.quadraticCurveTo(0, -34, -6.4, -36); c.closePath(); fs(c, '#ffd457', INK);
+    c.beginPath(); c.moveTo(-6, -37.6); c.quadraticCurveTo(0, -35.6, 6, -37.6); c.strokeStyle = '#c48a1e'; c.lineWidth = 1; c.stroke();
+    for (const [x, y] of [[-8.2, -44], [8.2, -44], [0, -47]]) { el(c, x, y, 1.4, 1.4); fs(c, '#fff6e2', INK, 0.8); } if (!up) { el(c, 0, -38.8, 1.7, 2.1); fs(c, '#e4382a', INK, 0.8); }
+    if (!up) staff(); c.restore();
+  }
+
+  /* 超级兵：又高又壮，金甲、牛角盔、大刀，脚下有金光 */
+  function brute(c, u, t) {
+    const p = TEAM[u.side], up = u.fy < -0.25, f = u.fx < -0.2 ? -1 : 1, s = u.moving ? Math.sin(u.walk * 0.8) : 0, k = kick(u), q = 0.5 + 0.5 * Math.sin(t * 5 + u.id), AMBER = '#e2a92f';
+    el(c, 0, 0, 25 + q * 3, 12 + q * 1.6); c.fillStyle = `rgba(255,205,70,${(0.22 + q * 0.18).toFixed(2)})`; c.fill(); fs(c, null, `rgba(255,232,150,${(0.4 + q * 0.4).toFixed(2)})`, 1.6); shade(c, 18, 7.4, 1);
+    for (const m of [-1, 1]) { const l = Math.max(0, s * m) * 5; rr(c, m * 6.8 - 4.8, -14 - l, 9.6, 12.5, 3); fs(c, p.dark, INK, 1.4); rr(c, m * 6.8 - 5.6, -5 - l, 11.2, 6.2, 2.2); fs(c, '#4a3527', INK, 1.4); line(c, m * 6.8 - 4.4, -7 - l, m * 6.8 + 4.4, -7 - l, GOLD, 1.8); }
+    c.save(); c.translate(0, u.moving ? -Math.abs(Math.cos(u.walk * 0.8)) * 2.4 : Math.sin(t * 2.4 + u.id) * 0.5); c.rotate(s * 0.045);
+    const blade = () => {
+      c.save(); c.translate(f * 15, -22); c.rotate(aiming(u) ? u.aim + (k - 0.6) * 1.7 * f : -TAU / 4 + f * 0.26); pole(c, -18, 0, 17, 0, '#8a3b22', 3.2); el(c, -18.6, 0, 2.2, 2.2); fs(c, GOLD, INK, 1);
+      c.beginPath(); c.moveTo(15, -3.6); c.lineTo(20, -5); c.quadraticCurveTo(30, -14, 44, -7.4); c.quadraticCurveTo(40, -1, 34, 1.8); c.quadraticCurveTo(26, 4.6, 15, 3.8); c.closePath(); fs(c, '#f1f6f9', INK, 1.5); c.beginPath(); c.moveTo(20, 1.4); c.quadraticCurveTo(31, 1.4, 39, -4.8); c.strokeStyle = '#aab9c4'; c.lineWidth = 1.5; c.stroke();
+      el(c, 15.4, 0, 3, 4.6); fs(c, GOLD, INK, 1.1); c.beginPath(); c.moveTo(13, 2); c.quadraticCurveTo(10, 9 + Math.sin(t * 6) * 1.4, 4, 11); c.quadraticCurveTo(7, 6, 9.4, 2); c.closePath(); fs(c, p.main, INK, 1); c.restore(); el(c, f * 15, -22, 3.3, 3.3); fs(c, SKIN, INK, 1.1);
+    };
+    const cloak = () => { c.beginPath(); c.moveTo(-10, -34); c.bezierCurveTo(-18, -24, -17 - s, -12, -14 + s, -4); c.quadraticCurveTo(0, 0.6, 14 + s, -4); c.bezierCurveTo(17 - s, -12, 18, -24, 10, -34); c.closePath(); fs(c, up ? p.main : p.deep, INK, 1.4); if (up) { for (const x of [-7, 7]) { c.beginPath(); c.moveTo(x * 0.7, -30); c.quadraticCurveTo(x * 1.1, -18, x * 1.2 + s, -8); c.strokeStyle = p.dark; c.lineWidth = 1.8; c.stroke(); } c.beginPath(); c.moveTo(-12.8 + s, -6.6); c.quadraticCurveTo(0, -2.4, 12.8 + s, -6.6); c.strokeStyle = GOLD; c.lineWidth = 2; c.stroke(); star(c, 0, -17, 5.4); } };
+    if (up) blade(); else cloak();
+    c.beginPath(); c.moveTo(-10.4, -34.6); c.quadraticCurveTo(-15.6, -22, -12.4, -9); c.quadraticCurveTo(0, -5, 12.4, -9); c.quadraticCurveTo(15.6, -22, 10.4, -34.6); c.closePath(); fs(c, p.main, INK, 1.4);
+    if (!up) {
+      c.beginPath(); c.moveTo(-9.4, -34); c.quadraticCurveTo(-12.4, -25, -9, -18.8); c.quadraticCurveTo(0, -15.2, 9, -18.8); c.quadraticCurveTo(12.4, -25, 9.4, -34); c.closePath(); fs(c, AMBER, INK, 1.3); c.beginPath(); c.moveTo(-7.6, -31.6); c.quadraticCurveTo(-9.6, -25, -7.4, -20.6); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.7; c.stroke();
+      el(c, 0.4, -25, 4.8, 4.8); fs(c, p.dark, INK, 1.1); star(c, 0.4, -25, 3.5);
+      for (const x of [-7.6, 0, 7.6]) { rr(c, x - 3.5, -12.8, 7, 8.2 - Math.abs(x) * 0.12, 1.4); fs(c, AMBER, INK, 1.1); }
+      rr(c, -12.6, -16.6, 25.2, 4.8, 1.8); fs(c, '#4a2f20', INK, 1.2); rr(c, -3.7, -17.4, 7.4, 6.4, 1.6); fs(c, GOLD, INK, 1.1);
+    } else cloak();
+    for (const m of [-1, 1]) { el(c, m * 13.4, -31.6, 7, 5.8, m * 0.38); fs(c, AMBER, INK, 1.4); el(c, m * 13.6, -32.6, 4, 2.7, m * 0.38); fs(c, '#ffdf80'); c.beginPath(); c.moveTo(m * 15.4, -36.4); c.lineTo(m * 21.4, -40.6); c.lineTo(m * 19.6, -33); c.closePath(); fs(c, '#f4ead2', INK, 1.1); }
+    c.save(); c.translate(0, -41.6); c.scale(1.22, 1.22); face(c, 0, up, f); if (!up) for (const m of [-1, 1]) line(c, m * 0.9 + f * 0.6, -0.9, m * 4 + f * 0.6, -2.2, INK, 1.5); c.restore();
+    if (!up) { c.beginPath(); c.moveTo(-5.4, -38.4); c.quadraticCurveTo(0, -36.6, 5.4, -38.4); c.quadraticCurveTo(3.6, -31, 0, -29.4); c.quadraticCurveTo(-3.6, -31, -5.4, -38.4); c.closePath(); fs(c, '#3a2620', INK, 1); }
+    c.beginPath(); c.moveTo(-1.6, -52); c.quadraticCurveTo(-7 * f, -64, -15 * f, -60 + Math.sin(t * 5 + u.id) * 1.6); c.quadraticCurveTo(-9 * f, -56, 2.4, -51); c.closePath(); fs(c, p.main, INK, 1.2);
+    for (const m of [-1, 1]) { c.beginPath(); c.moveTo(m * 6.6, -46.4); c.bezierCurveTo(m * 14, -46, m * 18.6, -51, m * 16.4, -60.6); c.bezierCurveTo(m * 13.4, -54.6, m * 10, -52.6, m * 4.6, -51.4); c.closePath(); fs(c, '#f4ead2', INK, 1.2); }
+    c.beginPath(); c.moveTo(-9.4, -41); c.quadraticCurveTo(-9.8, -53, 0, -53.4); c.quadraticCurveTo(9.8, -53, 9.4, -41); c.quadraticCurveTo(0, up ? -37 : -45.4, -9.4, -41); c.closePath(); fs(c, AMBER, INK, 1.4); c.beginPath(); c.moveTo(-5.6, -49.4); c.quadraticCurveTo(-3, -51.6, 0, -51.8); c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1.6; c.stroke();
+    if (!up) { el(c, 0, -47.8, 2.5, 2.8); fs(c, p.main, INK, 1); blade(); } c.restore();
   }
 
   function buffalo(c, u, t) {
@@ -1320,7 +1510,7 @@ const ART = (() => {
     spear: (c, u, t) => man(c, u, t, SPEAR), archer: (c, u, t) => man(c, u, t, ARCHER), boomer: (c, u, t) => man(c, u, t, BOOMER),
     doctor: (c, u, t) => man(c, u, t, DOCTOR), drummer: (c, u, t) => man(c, u, t, DRUMMER),
     buffalo, bee, rider, elephant, lantern, dummy, arrowT, cannonT, crossT, outer, keep, hall,
-    grunt: small(0.86, GRUNT), slinger: small(0.86, SLINGER), brute: small(1.28, BRUTE),
+    queen, brute, grunt: small(0.86, GRUNT), slinger: small(0.86, SLINGER),
   };
 
   function unit(c, u, t) {
@@ -1350,7 +1540,7 @@ const ART = (() => {
     if (f > 0) { c.fillStyle = col; c.fillRect(x - w / 2, y, w * clamp(f, 0, 1), h); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x - w / 2, y, w * clamp(f, 0, 1), h * 0.38); }
   }
   function label(c, s, x, y, size, col) {
-    c.font = `800 ${size}px "Avenir Next","PingFang SC","Noto Sans SC",system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `800 ${size}px ${LANG.now === 'vi' && /[^\d+]/.test(s) ? 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' : '"Avenir Next","PingFang SC","Noto Sans SC",system-ui,sans-serif'}`; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.lineJoin = 'round'; c.strokeStyle = 'rgba(35,21,15,.92)'; c.lineWidth = size * 0.32; c.strokeText(s, x, y); c.fillStyle = col || '#fff'; c.fillText(s, x, y);
   }
   function lock(c, x, y) { c.beginPath(); c.arc(x, y - 2.2, 2.3, Math.PI, TAU); c.strokeStyle = INK; c.lineWidth = 2.8; c.stroke(); c.strokeStyle = '#e6edf2'; c.lineWidth = 1.3; c.stroke(); rr(c, x - 3.7, y - 2.4, 7.4, 5.8, 1.2); fs(c, '#e6edf2', INK, 1); }
@@ -1362,17 +1552,32 @@ const ART = (() => {
       return;
     }
     if (u.wait > 0 || (f >= 1 && !u.bld)) return;
-    const top = { spear: 34, archer: 31, boomer: 31, buffalo: 40, bee: 28, rider: 58, doctor: 35, drummer: 33, dummy: 49, elephant: 75, lantern: 61, arrowT: 58, cannonT: 33, crossT: 61, grunt: 28, slinger: 27, brute: 44 }[u.type], w = Math.max(12, u.r * 1.9);
-    bar(c, u.x, u.y - top, w, 3, f, col);
+    const top = { spear: 34, archer: 31, boomer: 31, buffalo: 40, bee: 28, rider: 58, doctor: 35, drummer: 33, dummy: 49, elephant: 75, lantern: 61, arrowT: 58, cannonT: 33, crossT: 61, grunt: 28, slinger: 27, brute: 69, queen: 57 }[u.type], w = Math.max(12, u.r * 1.9), h = u.type === 'brute' ? 4.4 : 3;
+    bar(c, u.x, u.y - top, w, h, f, col);
   }
 
   /* ---------- 地图 ---------- */
-  function field(c, x, y, w, h, r) {
-    rr(c, x, y, w, h, 7); fs(c, '#c3d264', '#8ba544', 2.4);
+  /* 三关：白天的竹林、黄昏的荷塘、晚上的石城。grass：从上到下四块草地，out：场外，tint：最后整张图盖一层颜色，edge：盖完以后场外的颜色 */
+  const THEME = [
+    { grass: ['#cdd58d', '#a9cf6e', '#8fcb68', '#b4db88'], out: '#3a7033', bush: ['#346a2f', '#437f39', '#4c8b41', '#2f622b'], edge: '#3a7033' },
+    { grass: ['#e2dc92', '#cbd97c', '#b3d06e', '#d3de90'], out: '#5f7c36', bush: ['#587030', '#6d8a3c', '#7f9844', '#4e672a'], tint: '#ffd8ae', edge: '#5f6926' },
+    { grass: ['#c3cbb4', '#a4c09a', '#92bb8e', '#b0cba6'], out: '#2f5f4a', bush: ['#2a5542', '#376b52', '#40775a', '#254c3b'], tint: '#8b93dd', edge: '#1a3740' },
+  ];
+  function field(c, x, y, w, h, r, ripe) {
+    rr(c, x, y, w, h, 7); fs(c, ripe ? '#e9c95c' : '#c3d264', ripe ? '#b48c34' : '#8ba544', 2.4);
     for (let j = y + 8, n = 0; j < y + h - 3; j += 8, n++) for (let i = x + 7 + (n % 2) * 3; i < x + w - 4; i += 7) {
-      const s = r() * 1.4; line(c, i, j, i - 2, j - 4 - s, '#8fa93b', 1.1); line(c, i, j, i + 2, j - 4 - s, '#a7bd49', 1.1);
-      if (r() < 0.6) { el(c, i + 2, j - 4.4 - s, 1, 1.5, 0.5); c.fillStyle = '#efd05e'; c.fill(); }
+      const s = r() * 1.4; line(c, i, j, i - 2, j - 4 - s, ripe ? '#bd8f2c' : '#8fa93b', 1.1); line(c, i, j, i + 2, j - 4 - s, ripe ? '#d3a63c' : '#a7bd49', 1.1);
+      if (r() < (ripe ? 0.9 : 0.6)) { el(c, i + 2, j - 4.4 - s, 1, 1.5, 0.5); c.fillStyle = ripe ? '#fff0a4' : '#efd05e'; c.fill(); }
     }
+  }
+  function yard(c, x, y, w, h) {                    // 石板地
+    rr(c, x, y, w, h, 5); fs(c, '#cbc5b6', '#8a8271', 2.4); c.save(); rr(c, x + 1, y + 1, w - 2, h - 2, 4); c.clip(); c.fillStyle = 'rgba(70,60,45,.3)';
+    for (let j = y + 11, k = 0; j < y + h + 11; j += 11, k++) { c.fillRect(x, j, w, 1.1); for (let i = x + (k % 2 ? 8 : 16); i < x + w; i += 16) c.fillRect(i, j - 11, 1.1, 11); } c.restore();
+  }
+  const glow = (c, x, y, r, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,190,95,${a})`); g.addColorStop(0.45, `rgba(255,150,60,${a * 0.42})`); g.addColorStop(1, 'rgba(255,130,40,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); };
+  function lamp(c, x, y) {                          // 红灯笼
+    pole(c, x, y, x, y - 15, '#8a5a2e', 1.8); el(c, x, y - 18, 5.6, 5); fs(c, '#ff5a36', INK, 1); el(c, x, y - 18, 2.5, 3.6); c.fillStyle = '#ffe690'; c.fill();
+    for (const q of [-23.6, -14]) { rr(c, x - 2.5, y + q, 5, 1.9, 0.6); fs(c, GOLD, INK, 0.7); }
   }
   function bamboo(c, x, y, h, r) {
     const w = 4 + r() * 2;
@@ -1438,19 +1643,24 @@ const ART = (() => {
       if (pick < 0.75) { line(c, x, y, x - 1.6, y - 4, '#6aa84a', 1.1); line(c, x, y, x + 1.6, y - 4, '#6aa84a', 1.1); } else { el(c, x, y, 1.7, 1.7); fs(c, tone < 0.5 ? '#fff' : '#ffd0dc'); el(c, x, y, 0.7, 0.7); fs(c, GOLD); }
     }
   }
-  /* 画整张地图（只画一次，存起来用）。m = 场外多画多少 */
-  function ground(c, M, m) {
-    const r = rng(11), { W, H } = M, R = M.walls[M.river], wall = y => M.walls.some(w => y > w.a - 14 && y < w.b + 12);
-    c.fillStyle = '#3a7033'; c.fillRect(-m, -m, W + 2 * m, H + 2 * m);
-    for (let i = 0; i < m * 14; i++) { const x = -m + r() * (W + 2 * m), y = -m + r() * (H + 2 * m); if (x > 12 && x < W - 12 && y > 12 && y < H - 12) continue; el(c, x, y, 9 + r() * 14, 6 + r() * 9); c.fillStyle = ['#346a2f', '#437f39', '#4c8b41', '#2f622b'][(r() * 4) | 0]; c.fill(); }
+  /* 画整张地图（只画一次，存起来用）。m = 场外多画多少，n = 第几关的样子（0、1、2） */
+  function ground(c, M, m, n = 0) {
+    const r = rng(11), K = THEME[n], lights = [], { W, H } = M, R = M.walls[M.river], wall = y => M.walls.some(w => y > w.a - 14 && y < w.b + 12);
+    c.fillStyle = K.out; c.fillRect(-m, -m, W + 2 * m, H + 2 * m);
+    for (let i = 0; i < m * 14; i++) { const x = -m + r() * (W + 2 * m), y = -m + r() * (H + 2 * m); if (x > 12 && x < W - 12 && y > 12 && y < H - 12) continue; el(c, x, y, 9 + r() * 14, 6 + r() * 9); c.fillStyle = K.bush[(r() * 4) | 0]; c.fill(); }
     rr(c, -5, -5, W + 10, H + 10, 15); fs(c, '#7a5530', INK, 1.4);
     c.save(); rr(c, 0, 0, W, H, 11); c.clip();
-    for (const [col, a, b] of [['#cdd58d', 0, M.walls[0].a], ['#a9cf6e', M.walls[0].a, R.a], ['#8fcb68', R.b, M.walls[2].b], ['#b4db88', M.walls[2].b, H]]) { c.fillStyle = col; c.fillRect(0, a, W, b - a); }
+    for (const [col, a, b] of [[K.grass[0], 0, M.walls[0].a], [K.grass[1], M.walls[0].a, R.a], [K.grass[2], R.b, M.walls[2].b], [K.grass[3], M.walls[2].b, H]]) { c.fillStyle = col; c.fillRect(0, a, W, b - a); }
     c.fillStyle = 'rgba(40,90,20,.06)'; for (let y = 0; y < H; y += 24) for (let x = (y / 24) % 2 ? 24 : 0; x < W; x += 48) c.fillRect(x, y, 24, 24);
     const both = f => { f(y => y); f(y => H - y); };
     both(y => {
-      const F = (x, q, w, h) => field(c, x, Math.min(y(q), y(q + h)), w, h, r);
-      F(148, 690, 66, 58); F(226, 690, 66, 58); F(6, 706, 54, 82); F(380, 706, 54, 82); F(152, 884, 136, 50); F(6, 868, 54, 66); F(380, 868, 54, 66);
+      const F = (x, q, w, h, wet) => {
+        const Y = Math.min(y(q), y(q + h));
+        if (n === 1 && wet) pond(c, x + w / 2, Y + h / 2, w * 0.47, h * 0.4, r);
+        else if (n === 2) { yard(c, x, Y, w, h); lights.push([x + w / 2, Y + h / 2 + 8, 62]); }
+        else field(c, x, Y, w, h, r, n === 1);
+      };
+      F(148, 690, 66, 58, 1); F(226, 690, 66, 58, 1); F(6, 706, 54, 82); F(380, 706, 54, 82); F(152, 884, 136, 50); F(6, 868, 54, 66, 1); F(380, 868, 54, 66, 1);
       pond(c, W / 2, y(806), 36, 18, r);
       for (const [x, q, k] of [[214, 858, 0.7], [34, 830, 0.8], [408, 832, 0.8], [220, 1014, 0.9], [28, 1016, 0.7], [414, 1018, 0.7]]) rocks(c, x, y(q), k);
       for (const [x, q] of [[196, 1108], [244, 1114], [34, 1204], [58, 1214], [404, 1206]]) hay(c, x, y(q));
@@ -1467,6 +1677,37 @@ const ART = (() => {
     cliff(c, M, M.walls[0], m, true); cliff(c, M, M.walls[2], m, false); river(c, M, m);
     const list = []; for (let i = 0; i < W / 16; i++) list.push([r() * W, -8 - r() * (m - 8), 34 + r() * 20]);
     list.sort((p, q) => p[1] - q[1]); for (const [x, y, h] of list) bamboo(c, x, y, h, r);
+    if (!K.tint) return;
+    c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = K.tint; c.fillRect(-m, -m, W + 2 * m, H + 2 * m); c.restore();
+    if (n === 1) {                                  // 夕阳照在水上
+      const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(255,150,70,.12)'); g.addColorStop(0.5, 'rgba(255,190,100,.5)'); g.addColorStop(1, 'rgba(255,150,70,.12)'); c.fillStyle = g; c.fillRect(-m, R.a, W + 2 * m, R.b - R.a); for (const bx of R.gates) { c.save(); c.globalAlpha = 1; bridge(c, bx, R.a, R.b, R.hw); c.restore(); }
+      c.fillStyle = 'rgba(255,225,150,.55)'; for (let i = 0; i < 26; i++) { const x = r() * W, y = R.a + 4 + r() * (R.b - R.a - 8); if (R.gates.every(q => Math.abs(x - q) > R.hw + 8)) c.fillRect(x, y, 5 + r() * 12, 1.2); }
+    }
+    if (n === 2) {                                  // 晚上：灯笼照亮路口和石板地
+      for (const w of M.walls) for (const q of w.gates) for (const k of [-1, 1]) for (const y of w.kind === 'river' ? [w.a - 6, w.b + 14] : [w.b + 20]) lights.push([q + k * (w.hw + 13), y, 56]);
+      M.camps.forEach(([x, y]) => { const q = x + (x < W / 2 ? -42 : 42); lights.push([q, y - 22, 50, 1], [q, H - y - 22, 50, 1]); });
+      c.save(); c.globalCompositeOperation = 'screen'; for (const [x, y, z] of lights) glow(c, x, y - 12, z, 0.62); c.restore(); for (const [x, y, , no] of lights.sort((a, b) => a[1] - b[1])) if (!no) lamp(c, x, y);
+    }
+  }
+  /* 菜单上每一关的小图 */
+  function scene(cv, n) {
+    const c = cv.getContext('2d'), k = cv.width / 100, H = cv.height / k, r = rng(8 + n), b = (type, x, y, z, side) => { c.save(); c.translate(x, y); c.scale(z, z); DRAW[type](c, { side, swing: 0 }, 0.6); c.restore(); };
+    const hill = (y, h, col, a) => { c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= 100; x += 4) c.lineTo(x, y - h * (0.5 + 0.5 * Math.sin(x * 0.075 + a)) - h * 0.3 * Math.sin(x * 0.17 + a * 2)); c.lineTo(100, H); c.closePath(); c.fillStyle = col; c.fill(); };
+    c.setTransform(k, 0, 0, k, 0, 0); const g = c.createLinearGradient(0, 0, 0, H * 0.7); [['#7ccbf2', '#e4f7e0'], ['#e8643c', '#ffd987'], ['#141a42', '#5c57a0']][n].forEach((q, i) => g.addColorStop(i, q)); c.fillStyle = g; c.fillRect(0, 0, 100, H);
+    if (n === 0) {
+      el(c, 80, 15, 13, 13); c.fillStyle = 'rgba(255,246,190,.45)'; c.fill(); el(c, 80, 15, 8, 8); c.fillStyle = '#fff3b0'; c.fill(); c.fillStyle = '#fff'; for (const [x, y, z] of [[24, 14, 1], [56, 24, 0.75]]) for (const [a, d, w] of [[-7, 1, 6], [0, -2, 7], [7, 1, 6]]) { el(c, x + a * z, y + d * z, w * z, 4 * z); c.fill(); }
+      hill(H * 0.62, 14, '#9ed07c', 0.4); hill(H * 0.72, 8, '#82c062', 2.6); c.fillStyle = '#46b3cf'; c.fillRect(0, H * 0.84, 100, H * 0.16); c.fillStyle = 'rgba(255,255,255,.4)'; for (let i = 0; i < 7; i++) c.fillRect(r() * 90, H * (0.87 + r() * 0.1), 8, 1);
+      for (const x of [6, 15, 25]) bamboo(c, x, H * 0.84, 52 + r() * 14, r); b('outer', 68, H * 0.8, 0.92, 1);
+    } else if (n === 1) {
+      el(c, 50, H * 0.5, 27, 27); c.fillStyle = 'rgba(255,240,170,.35)'; c.fill(); el(c, 50, H * 0.5, 19, 19); c.fillStyle = '#fff1ac'; c.fill(); hill(H * 0.66, 10, '#b5583c', 1.2); hill(H * 0.7, 5, '#8c4238', 3.4);
+      const w = c.createLinearGradient(0, H * 0.66, 0, H); w.addColorStop(0, '#f7a55e'); w.addColorStop(1, '#7d5686'); c.fillStyle = w; c.fillRect(0, H * 0.66, 100, H * 0.34); c.fillStyle = 'rgba(255,240,180,.75)'; for (let i = 0; i < 9; i++) { const q = 26 - i * 1.6; c.fillRect(50 - q / 2 + (r() - 0.5) * 8, H * 0.69 + i * 3, q, 1.3); }
+      b('outer', 82, H * 0.74, 0.72, 1); for (const [x, y, z, f] of [[15, 0.8, 1.6, 1], [36, 0.93, 1.9, 1], [66, 0.9, 1.5, 0], [88, 0.94, 1.8, 1], [4, 0.95, 1.5, 0]]) lotus(c, x, H * y, z, f);
+    } else {
+      c.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { el(c, r() * 100, r() * H * 0.5, 0.4 + r() * 0.6, 0.4 + r() * 0.6); c.fill(); } el(c, 20, 17, 14, 14); c.fillStyle = 'rgba(255,248,210,.16)'; c.fill(); el(c, 20, 17, 8.5, 8.5); c.fillStyle = '#fff6cf'; c.fill(); el(c, 23.6, 15, 7.2, 7.2); c.fillStyle = '#232957'; c.fill();
+      hill(H * 0.7, 10, '#2b2e63', 2.2); c.fillStyle = '#3d4a63'; c.fillRect(0, H * 0.82, 100, H * 0.18); b('hall', 50, H * 0.76, 0.86, 1); c.fillStyle = '#7b7894'; c.fillRect(0, H * 0.74, 100, H * 0.16); c.fillStyle = INK; c.fillRect(0, H * 0.74 - 1, 100, 1.2); c.fillRect(0, H * 0.9, 100, 1.2);
+      for (let x = 1; x < 100; x += 11) { rr(c, x, H * 0.74 - 6, 7, 7, 1); fs(c, '#918eab', INK, 1); } c.fillStyle = 'rgba(20,18,50,.35)'; for (let y = H * 0.74 + 5, i = 0; y < H * 0.9; y += 5, i++) { c.fillRect(0, y, 100, 0.8); for (let x = i % 2 ? 4 : 10; x < 100; x += 12) c.fillRect(x, y, 0.8, 5); }
+      b('keep', 14, H * 0.93, 0.8, 1); b('keep', 86, H * 0.93, 0.8, 1); c.save(); c.globalCompositeOperation = 'screen'; for (const x of [36, 64]) glow(c, x, H * 0.95 - 18, 26, 0.75); c.restore(); for (const x of [36, 64]) lamp(c, x, H * 0.96);
+    }
   }
 
   function water(c, t, M) {
@@ -1490,8 +1731,8 @@ const ART = (() => {
       else { el(c, s.x, s.y, s.r, s.r); fs(c, 'rgba(255,255,255,.28)', { fire: '#ff8a2a', thunder: '#b79cff', sticky: '#fffbe8' }[s.key], 8); }
     }
     for (const u of g.units) {
-      if (u.main) continue; const z = u.bld ? 13 : u.d.minion ? 8.5 : u.r > 14 ? 17 : 12.5; c.fillStyle = INK; c.strokeStyle = INK;
-      if (u.bld) { c.fillRect(u.x - z - 4, u.y - z - 4, 2 * z + 8, 2 * z + 8); c.fillStyle = TEAM[u.side].bar; c.fillRect(u.x - z, u.y - z, 2 * z, 2 * z); } else { el(c, u.x, u.y, z, z); fs(c, TEAM[u.side].bar, u.d.minion ? null : INK, 5); }
+      if (u.main) continue; const z = u.bld ? 13 : u.type === 'brute' ? 19 : u.d.minion ? 8.5 : u.r > 14 ? 17 : 12.5; c.fillStyle = INK; c.strokeStyle = INK;
+      if (u.bld) { c.fillRect(u.x - z - 4, u.y - z - 4, 2 * z + 8, 2 * z + 8); c.fillStyle = TEAM[u.side].bar; c.fillRect(u.x - z, u.y - z, 2 * z, 2 * z); } else { el(c, u.x, u.y, z, z); fs(c, TEAM[u.side].bar, u.type === 'brute' ? GOLD : u.d.minion ? null : INK, u.type === 'brute' ? 8 : 5); }
     }
     for (const u of g.units) {
       if (!u.main) continue; const z = u.main === 'base' ? 34 : 23, q = hot.get(u.id) > t && Math.sin(t * 16) > 0;
@@ -1600,7 +1841,12 @@ const ART = (() => {
         else if (p.kind === 'ring') { el(c, p.x, p.y, p.s * (0.25 + 0.85 * Math.sqrt(f)), p.s * (0.25 + 0.85 * Math.sqrt(f)) * 0.8); c.strokeStyle = p.col; c.lineWidth = 3.4 * (1 - f) + 0.6; c.stroke(); }
         else if (p.kind === 'chip') { c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.col; c.fillRect(-p.s, -p.s * 0.6, p.s * 2, p.s * 1.2); c.strokeStyle = INK; c.lineWidth = 0.7; c.strokeRect(-p.s, -p.s * 0.6, p.s * 2, p.s * 1.2); }
         else if (p.kind === 'bolt') { const n = p.z.length; for (const [w, col] of [[9, 'rgba(150,120,255,.45)'], [4.4, '#d9ccff'], [1.8, '#fff']]) { c.beginPath(); p.z.forEach((z, i) => c.lineTo(p.x + z * 15, p.y - 170 * (1 - i / (n - 1)))); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = 'round'; c.stroke(); } el(c, p.x, p.y, 16 * (1 - f), 8 * (1 - f)); c.fillStyle = '#fff'; c.fill(); }
-        else if (p.kind === 'text') label(c, p.txt, p.x, p.y, p.s, p.col);
+        else if (p.kind === 'beam') {                // 激光：外面一圈颜色，中间是白的
+          const w = 1 - f * f; c.lineCap = 'round'; for (const [k, col] of [[15, p.col + '40'], [8.5, p.col], [3.6, '#fff']]) line(c, p.x, p.y, p.x2, p.y2, col, k * w + 0.4); c.lineCap = 'butt';
+          for (const [x, y, r] of [[p.x, p.y, 7], [p.x2, p.y2, 5]]) { el(c, x, y, r * w, r * w); c.fillStyle = '#fff'; c.fill(); }
+        } else if (p.kind === 'ray') {               // 修塔：弯弯的绿光
+          c.lineCap = 'round'; for (const [k, col] of [[7, 'rgba(120,255,120,.3)'], [2.6, '#d8ffb0']]) { c.beginPath(); for (let i = 0; i <= 14; i++) { const q = i / 14; c.lineTo(p.x + (p.x2 - p.x) * q, p.y + (p.y2 - p.y) * q + Math.sin(q * 9 - p.t * 22) * 3.4 * Math.sin(q * Math.PI)); } c.strokeStyle = col; c.lineWidth = k; c.stroke(); } c.lineCap = 'butt';
+        } else if (p.kind === 'text') label(c, p.txt, p.x, p.y, p.s, p.col);
         else { el(c, p.x, p.y, p.s * (1 - f * 0.7), p.s * (1 - f * 0.7)); c.fillStyle = p.col; c.fill(); }
         c.restore();
       }
@@ -1621,7 +1867,7 @@ const ART = (() => {
     if (key === 'dragon') {                         // 整条路都会烧到
       const r = k.radius, a = DRAGON.to, b = DRAGON.from; c.fillStyle = 'rgba(255,150,40,.27)'; c.fillRect(at.x - r, a, 2 * r, b - a); c.setLineDash([9, 6]); c.lineDashOffset = t * 26; for (const m of [-r, r]) line(c, at.x + m, b, at.x + m, a, good ? '#ffd36b' : col, 2.2); c.setLineDash([]);
       c.lineCap = c.lineJoin = 'round'; for (let y = b - 20 - (t * 110) % 70; y > a + 20; y -= 70) for (const [w, q] of [[7, INK], [4, good ? '#ffe08a' : col]]) { c.beginPath(); c.moveTo(at.x - 15, y + 9); c.lineTo(at.x, y - 5); c.lineTo(at.x + 15, y + 9); c.strokeStyle = q; c.lineWidth = w; c.stroke(); }
-      label(c, '烧这条路', at.x, at.y - 30, 13, GOLD); c.restore(); return;
+      label(c, LANG.t('burn'), at.x, at.y - 30, 13, GOLD); c.restore(); return;
     }
     if (k.kind === 'spell') {
       const [fill, edge] = { fire: ['rgba(255,120,30,.25)', '#ffb13d'], sticky: ['rgba(255,255,240,.3)', '#fffbe8'], thunder: ['rgba(130,100,240,.32)', '#c4b0ff'] }[key];
@@ -1629,10 +1875,10 @@ const ART = (() => {
     }
     const d = UNITS[k.unit], area = d.taunt || (d.follow && d.range);
     if (area) { el(c, at.x, at.y, area, area); c.fillStyle = d.taunt ? 'rgba(255,110,60,.13)' : 'rgba(150,255,130,.15)'; c.fill(); c.setLineDash([5, 5]); fs(c, null, d.taunt ? '#ffb08a' : '#d8ffb8', 1.6); c.setLineDash([]); }
-    if (k.kind === 'tower' || d.shot) { el(c, at.x, at.y, d.range + d.r, d.range + d.r); c.fillStyle = 'rgba(255,255,255,.1)'; c.fill(); c.setLineDash([5, 5]); fs(c, null, 'rgba(255,255,255,.75)', 1.4); c.setLineDash([]); }
+    if (k.kind === 'tower' || d.shot || d.beam) { el(c, at.x, at.y, d.range + d.r, d.range + d.r); c.fillStyle = 'rgba(255,255,255,.1)'; c.fill(); c.setLineDash([5, 5]); fs(c, null, 'rgba(255,255,255,.75)', 1.4); c.setLineDash([]); }
     el(c, at.x, at.y, k.count > 1 ? 24 : d.r + 6, (k.count > 1 ? 24 : d.r + 6) * 0.7); c.fillStyle = good ? 'rgba(80,190,255,.35)' : 'rgba(255,70,40,.35)'; c.fill(); fs(c, null, col, 2);
     c.globalAlpha = 0.72;
-    if (at.up || at.fix || at.rage) { c.globalAlpha = 1; label(c, at.up ? `升到 ${at.up.lvl + 1} 级` : at.fix ? '修好这座塔' : `加速 ${RAGE} 秒`, clamp(at.x, 34, g.map.W - 34), at.y - 66, 12, GOLD); }
+    if (at.up || at.fix || at.rage) { c.globalAlpha = 1; label(c, at.up ? LANG.t('toLvl', at.up.lvl + 1) : at.fix ? LANG.t('toFix') : LANG.t('toRage', RAGE), clamp(at.x, 34, g.map.W - 34), at.y - 66, 12, GOLD); }
     else if (k.kind === 'tower') unit(c, doll(k.unit, 0, at.x, at.y), t);
     else formation(k.count).slice().sort((a, b) => a[1] - b[1]).forEach(([ox, oy]) => unit(c, doll(k.unit, 0, at.x + ox, at.y + oy), t));
     c.restore();
@@ -1655,6 +1901,7 @@ const ART = (() => {
     else if (key === 'rider') put('rider', 0, 26, 1.03);
     else if (key === 'doctor') put('doctor', -1, 25, 1.75);
     else if (key === 'dummy') put('dummy', 0, 26, 1.17);
+    else if (key === 'queen') put('queen', -3, 27, 1.06);
     else if (key === 'elephant') put('elephant', 0, 26, 0.82, { id: 2 });
     else if (key === 'lantern') put('lantern', 0, 34, 1.06);
     else if (key === 'drummer') put('drummer', 0, 25, 1.75);
@@ -1664,24 +1911,27 @@ const ART = (() => {
     else if (key === 'dragon') { c.save(); c.translate(-3, 7); c.rotate(0.42); c.scale(1.06, 1.06); dragon(c, { side: 0, x: 3, y: 27, still: 1 }, 0.62); c.restore(); }
   }
 
-  return { TEAM, GOLD, INK, unit, health, ground, water, mini, shot, below, spell, Fx, zones, ghost, icon, label, el, bar };
+  return { TEAM, GOLD, INK, GEM, THEME, scene, orb, unit, health, ground, water, mini, shot, below, spell, Fx, zones, ghost, icon, label, el, bar };
 })();
 </script>
 <script>
 /* 操作部分：菜单、拖卡片、拖地图、小地图、声音、主循环 */
 (() => {
   'use strict';
-  const { Game, Bot, CARDS, MAP, LINE, RICE, DT, clamp } = SIM, $ = id => document.getElementById(id);
+  const { Game, Bot, CARDS, MAP, LINE, RICE, DT, clamp } = SIM, T = LANG.t, $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
   const cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage'), mini = $('mini'), mctx = mini.getContext('2d'), fx = new ART.Fx();
   const [bg, tiny] = [0, 0].map(() => document.createElement('canvas'));              // 画好的地图、小地图底图
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, LANE = ['左路', '右路'];
-  const view = { s: 1, ox: 0, oy: 0, dpr: 1, w: 0, h: 0 }, back = { q: 0, p: 0 };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const view = { s: 1, ox: 0, oy: 0, dpr: 1, w: 0, h: 0 }, back = { q: 0, p: 0, n: -1 };
   const store = {
     get(k, d) { try { const v = localStorage.getItem('zhuqiao.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('zhuqiao.' + k, JSON.stringify(v)); } catch (e) { /* 不能保存也能玩 */ } },
   };
-  const stat = Object.assign({ games: 0, wins: 0, again: 0 }, store.get('stat', {}));
-  let g = null, kind = 'demo', diff = store.get('diff', 'easy'), paused = false, sel = -1, drag = null, pan = null, ptr = null;
+  const stat = Object.assign({ games: 0, wins: 0 }, store.get('stat', {}));
+  /* 三关：打赢一关才开下一关。open：开到第几关，stars：每一关最多拿过几颗星 */
+  const LEVELS = ['easy', 'normal', 'hard'], prog = Object.assign({ open: 1, stars: [0, 0, 0] }, store.get('prog', {}));
+  let level = clamp(prog.open | 0, 1, LEVELS.length);
+  let g = null, kind = 'demo', paused = false, sel = -1, drag = null, pan = null, ptr = null;
   let acc = 0, last = 0, clock = 0, endAt = 0, tipEnd = 0, seen = true, lesson = 0;
 
   /* ---------- 声音：用代码合成 ---------- */
@@ -1694,7 +1944,8 @@ const ART = (() => {
       arrow: () => hiss(3800, 1200, 0.07, 0.045, 'highpass'), bomb: () => tone(300, 520, 0.12, 0.05, 'triangle'), ball: () => { tone(120, 45, 0.18, 0.22); hiss(1400, 180, 0.16, 0.13); }, stab: () => hiss(2600, 700, 0.05, 0.06), ram: () => { tone(95, 40, 0.2, 0.3); hiss(700, 120, 0.14, 0.15); },
       boom: () => { hiss(1500, 90, 0.36, 0.22); tone(110, 38, 0.3, 0.25); }, crash: () => { hiss(2200, 60, 0.95, 0.38); tone(130, 28, 0.8, 0.4); tone(70, 24, 1, 0.3, 'triangle', 0.08); }, up: () => [523, 659, 880].forEach((f, i) => tone(f, f, 0.14, 0.09, 'triangle', i * 0.08)),
       gold: () => [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.2, 0.1, 'triangle', i * 0.07)), heal: () => tone(780, 1180, 0.16, 0.03, 'sine'), stomp: () => { tone(85, 32, 0.28, 0.36); hiss(500, 80, 0.2, 0.18); },
-      throw: () => hiss(700, 2200, 0.3, 0.3, 'bandpass'), stick: () => { tone(420, 90, 0.22, 0.16); hiss(1100, 160, 0.2, 0.12); }, bolt: () => { hiss(6000, 300, 0.22, 0.17, 'highpass'); hiss(900, 60, 0.5, 0.3); tone(150, 36, 0.35, 0.28); }, roar: () => { tone(95, 240, 0.35, 0.2, 'sawtooth'); tone(240, 60, 0.8, 0.2, 'sawtooth', 0.32); hiss(1600, 240, 1.1, 0.16); }, burn: () => hiss(1800, 260, 0.26, 0.12),
+      throw: () => hiss(700, 2200, 0.3, 0.3, 'bandpass'), stick: () => { tone(420, 90, 0.22, 0.16); hiss(1100, 160, 0.2, 0.12); }, bolt: () => { hiss(6000, 300, 0.22, 0.17, 'highpass'); hiss(900, 60, 0.5, 0.3); tone(150, 36, 0.35, 0.28); }, laser: () => { tone(1500, 240, 0.22, 0.055, 'sawtooth'); tone(2100, 420, 0.16, 0.035, 'square'); hiss(6000, 1200, 0.16, 0.05, 'highpass'); }, mend: () => tone(660, 990, 0.22, 0.028, 'sine'), horn: () => { tone(147, 147, 0.42, 0.1, 'sawtooth'); tone(196, 196, 0.42, 0.06, 'triangle'); tone(220, 218, 0.95, 0.1, 'sawtooth', 0.36); tone(294, 292, 0.95, 0.07, 'triangle', 0.36); tone(75, 40, 0.5, 0.3); },
+      roar: () => { tone(95, 240, 0.35, 0.2, 'sawtooth'); tone(240, 60, 0.8, 0.2, 'sawtooth', 0.32); hiss(1600, 240, 1.1, 0.16); }, burn: () => hiss(1800, 260, 0.26, 0.12),
       no: () => tone(190, 130, 0.13, 0.08, 'square'), warn: () => { tone(660, 640, 0.12, 0.09, 'triangle'); tone(520, 500, 0.16, 0.09, 'triangle', 0.14); }, drum: () => { tone(125, 55, 0.24, 0.32); tone(125, 55, 0.24, 0.32, 'sine', 0.2); }, win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, f, 0.24, 0.1, 'triangle', i * 0.13)), lose: () => [440, 392, 330, 262].forEach((f, i) => tone(f, f * 0.98, 0.34, 0.1, 'triangle', i * 0.19)),
     };
     const show = () => { $('bSound').classList.toggle('off', !on); $('bSound').setAttribute('aria-pressed', on); }; show();
@@ -1711,9 +1962,9 @@ const ART = (() => {
     const b = stage.getBoundingClientRect(); if (b.width < 20 || b.height < 20) return;
     const d = Math.min(2.5, window.devicePixelRatio || 1), s = b.width / MAP.W, q = s * d, h = clamp(b.height * 0.31, 110, 220), w = h * MAP.W / MAP.H;
     Object.assign(view, { s, dpr: d, w: b.width, h: b.height }); cv.width = Math.round(b.width * d); cv.height = Math.round(b.height * d);
-    if (q !== back.q) {                           // 地图只画一次，存起来，以后直接贴
-      back.q = q; back.p = Math.round(PAD * q); bg.width = Math.ceil(MAP.W * q) + 2 * back.p; bg.height = Math.ceil(MAP.H * q) + 2 * back.p;
-      const c = bg.getContext('2d'); c.setTransform(q, 0, 0, q, back.p, back.p); ART.ground(c, MAP, PAD);
+    if (q !== back.q || back.n !== level) {       // 每一关的地图只画一次，存起来，以后直接贴
+      back.n = level; stage.style.background = ART.THEME[level - 1].edge; back.q = q; back.p = Math.round(PAD * q); bg.width = Math.ceil(MAP.W * q) + 2 * back.p; bg.height = Math.ceil(MAP.H * q) + 2 * back.p;
+      const c = bg.getContext('2d'); c.setTransform(q, 0, 0, q, back.p, back.p); ART.ground(c, MAP, PAD, level - 1);
     }
     mini.style.width = w + 'px'; mini.style.height = h + 'px'; mini.width = tiny.width = Math.round(w * d); mini.height = tiny.height = Math.round(h * d);
     const c = tiny.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(bg, back.p, back.p, MAP.W * q, MAP.H * q, 0, 0, tiny.width, tiny.height);
@@ -1741,42 +1992,45 @@ const ART = (() => {
 
   /* ---------- 开始和结束 ---------- */
   const playing = () => kind !== 'demo' && !paused && !g.over;
-  const sheet = id => { for (const s of ['menu', 'pause', 'end', 'cards']) $(s).hidden = s !== id; };
-  function begin(mode) {                          // 'battle' 开始玩，'demo' 是菜单后面自己打的一局
+  const sheet = id => { for (const s of ['menu', 'pause', 'end', 'cards']) $(s).hidden = s !== id; if (id) $('banner').textContent = ''; };
+  const times = n => '×' + (LANG.now === 'vi' ? String(n).replace('.', ',') : n);      // 越南文小数用逗号
+  function begin(mode, n) {                       // 'battle' 开始玩第 n 关，'demo' 是菜单后面自己打的一局
+    if (n) level = clamp(n, 1, LEVELS.length);
     const intro = !store.get('big', 0);
     kind = mode; paused = false; endAt = 0; acc = 0; drag = pan = null; hot.clear(); warnAt = 0; $('alert').hidden = true;
-    g = new Game({ first: mode !== 'demo' && stat.games === 0 }); new Bot(g, 1, mode === 'demo' ? 'normal' : diff);
+    g = new Game({ first: mode !== 'demo' && stat.games === 0 }); new Bot(g, 1, mode === 'demo' ? 'normal' : LEVELS[level - 1]);
     if (mode === 'demo') { g.unlock(); g.unlock(); new Bot(g, 0, 'normal'); for (let i = 0; i < 1500; i++) g.step(); g.events.length = 0; }
     fx.a = []; fx.marks = []; fx.shake = 0; select(-1); hud = {}; say(''); fit(); cards[4].classList.remove('pop'); $('rice').classList.remove('gain');
-    if (mode === 'demo') { sheet('menu'); $('rec').textContent = stat.games ? `玩了 ${stat.games} 局，赢了 ${stat.wins} 局，点了 ${stat.again} 次“再来一局”` : ''; return; }
-    sheet(null); snd.play('drum'); jump(intro ? 0 : MAP.H); glide(HOME, intro ? 2.6 : 0.8); banner('开始！', '拆掉对面的大本营才算赢');
+    if (mode === 'demo') { sheet('menu'); menu(); return; }
+    sheet(null); snd.play('drum'); jump(intro ? 0 : MAP.H); glide(HOME, intro ? 2.6 : 0.8); banner(T('lv', level), T('goal'));
     teach(stat.games < 2 ? 1 : intro ? 3 : 0);
   }
-  const HINTS = ['等小兵到了塔下，再放水牛一起进攻。', '多看小地图，红点多的那条路要先守。', '看到蜜蜂和孔明灯，马上放弓手或者箭塔。', '让水牛走前面，弓手和医生跟在后面。', '大米存到 15 以上，再一口气进攻。', '敌人很多的时候，先用糯米粘住，再放火雨。', '丢了外塔别着急，你多 5 大米，还有高级卡。'];
   const mmss = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   function finish() {
     const o = g.over, won = o.win === 0, S = g.sides[0], F = g.sides[1], stars = won ? (F.score < 1 ? 3 : F.score < 3 ? 2 : 1) : 0;
     stat.games++; if (won) stat.wins++; store.set('stat', stat);
-    const rows = [['拆掉的塔', S.score + ' / 5'], ['丢掉的塔', F.score + ' / 5'], ['打倒的敌人', S.kills], ['放了几张卡', S.played], ['用时', mmss(o.at)]];
-    $('endT').textContent = won ? '赢了！' : '输了';
-    $('endS').textContent = won ? '你拆掉了对面的大本营！' : HINTS[stat.games % HINTS.length];
-    $('endStars').innerHTML = stars ? '★'.repeat(stars) + '<s>' + '★'.repeat(3 - stars) + '</s>' : '';
-    $('endL').innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
-    sheet('end'); snd.play(won ? 'win' : 'lose');
+    const last = level === LEVELS.length, rows = [S.score + ' / 5', F.score + ' / 5', S.kills, S.played, mmss(o.at)], hints = T('hints');
+    if (won) { prog.stars[level - 1] = Math.max(prog.stars[level - 1] || 0, stars); prog.open = Math.max(prog.open, Math.min(level + 1, LEVELS.length)); store.set('prog', prog); }
+    $('endT').textContent = !won ? T('lose') : last ? T('all') : T('pass', level);
+    $('endS').textContent = won ? T(last ? 'allS' : 'winS') : hints[stat.games % hints.length];
+    $('endStars').innerHTML = starRow(stars);
+    $('endL').innerHTML = rows.map((r, i) => `<dt>${T('rows')[i]}</dt><dd>${r}</dd>`).join('');
+    $('bNext').hidden = !won || last; $('bAgain').classList.toggle('alt', won && !last);
+    lesson = 0; say(''); sheet('end'); snd.play(won ? 'win' : 'lose');
   }
-  function pause(v) { if (kind === 'demo' || g.over) return; paused = v; drag = pan = ptr = null; held.clear(); sheet(v ? 'pause' : null); }
+  function pause(v) { if (kind === 'demo' || g.over) return; paused = v; drag = pan = ptr = null; held.clear(); $('pauseS').textContent = T('lv', level) + ' · ' + T('lvName')[level - 1]; sheet(v ? 'pause' : null); }
 
   /* ---------- 提示文字 ---------- */
   let banT = 0;
   function banner(a, b) { const e = $('banner'); e.innerHTML = a + (b ? `<small>${b}</small>` : ''); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); clearTimeout(banT); banT = setTimeout(() => { e.classList.remove('go'); e.textContent = ''; }, 2600); }
   function say(s, sec, bad) { const e = $('tip'); if (s) e.textContent = s; e.classList.toggle('on', !!s); e.classList.toggle('bad', !!bad); tipEnd = s ? clock + (sec || 1.6) : 0; }
-  const why = r => ({ zone: '只能放在自己这边。拆了外塔，才能往前放', rice: '大米不够，等一下', locked: '一座外塔倒了，才能用高级卡', max: '这座塔正在加速', full: '这里放不下' }[r]);
+  const why = r => T('why')[r];
   /* 教新手：1 选卡，2 放下去，3 拖地图 */
-  function teach(n) { lesson = n; if (n) say(['', '先点一张卡', '再点下面的草地，把它放出来', '上下拖动地图，可以看对面'][n], n === 3 ? 14 : 60); }
-  function moved() { if (!store.get('big', 0)) store.set('big', 1); if (lesson === 3) { lesson = 0; say('点右上角的小地图，可以直接跳过去', 4); } }
+  function teach(n) { lesson = n; if (n) say(T('lessons')[n], n === 3 ? 14 : 60); }
+  function moved() { if (!store.get('big', 0)) store.set('big', 1); if (lesson === 3) { lesson = 0; say(T('miniTip'), 4); } }
 
   /* 看不到的地方，自己的塔被打了：小地图闪，左上角出按钮，点一下就过去 */
-  const hot = new Map(), nameOf = u => (u.main === 'base' ? '大本营' : LANE[u.lane] + (u.main === 'keep' ? '高地塔' : '外塔'));
+  const hot = new Map();
   let warnAt = 0, warnFor = null, warnEnd = 0;
   function watch() {
     for (const u of g.units) {
@@ -1785,7 +2039,7 @@ const ART = (() => {
       hot.set(u.id, clock + 1.2);
       if (u.side || inView(u.y, -10) || clock < warnAt || clock < (u.warn || 0)) continue;
       u.warn = clock + 15; warnAt = clock + 6; warnFor = u; warnEnd = clock + 4.5;
-      const e = $('alert'); e.textContent = (u.y > cam.y ? '▼ ' : '▲ ') + nameOf(u) + '被打了'; e.hidden = true; void e.offsetWidth; e.hidden = false; snd.play('warn');
+      const e = $('alert'); e.textContent = (u.y > cam.y ? '▼ ' : '▲ ') + T('hit', u.main, u.lane); e.hidden = true; void e.offsetWidth; e.hidden = false; snd.play('warn');
     }
     if (!$('alert').hidden && (clock > warnEnd || warnFor.dead || inView(warnFor.y, -30))) $('alert').hidden = true;
   }
@@ -1794,7 +2048,7 @@ const ART = (() => {
 
   /* ---------- 顶部、手牌、大米 ---------- */
   let hud = {};
-  const cards = [...document.querySelectorAll('.card')], teams = ['me', 'foe'].map(k => document.querySelector('.team.' + k));
+  const cards = all('.card'), teams = ['me', 'foe'].map(k => document.querySelector('.team.' + k));
   const cols = teams.map(t => [...t.querySelectorAll('span')].map(q => [...q.children])), hqs = teams.map(t => t.querySelector('.hq'));
   const once = (k, v, f) => { if (hud[k] !== v) { hud[k] = v; f(v); } };
   function drawHud() {
@@ -1803,11 +2057,12 @@ const ART = (() => {
       once('b' + s, !g.units.some(u => u.main === 'base' && u.side === s), v => hqs[s].classList.toggle('gone', v));
       cols[s].forEach((c, lane) => c.forEach((e, i) => once('p' + s + lane + i, g.down[s][lane] > i, v => e.classList.toggle('gone', v))));
     }
-    once('time', mmss(g.time), v => { $('time').textContent = v; }); once('phase', `下波小兵 ${Math.max(1, Math.ceil(g.lineT))} 秒`, v => { $('phase').textContent = v; });
+    once('time', mmss(g.time), v => { $('time').textContent = v; }); once('phase', T('wave', Math.max(1, Math.ceil(g.lineT))), v => { $('phase').textContent = v; });
     once('rice', Math.floor(S.rice + 1e-6), v => { $('riceN').textContent = v; }); $('riceF').style.transform = `scaleX(${(S.rice / RICE.max).toFixed(3)})`;
+    once('fast', kind === 'demo' ? 1 : g.fast, v => { const e = $('fast'); e.hidden = v <= 1; e.textContent = times(v); $('rice').classList.toggle('x2', v > 1 && v < 3); $('rice').classList.toggle('x3', v >= 3); });
     S.hand.forEach((key, i) => {
       const b = cards[i], k = CARDS[key];
-      once('c' + i, key, () => { b.classList.toggle('shut', !key); if (!key) { b.setAttribute('aria-label', why('locked')); return; } ART.icon(b.children[0], key); b.children[1].textContent = k.name; b.children[3].textContent = k.cost; b.dataset.kind = k.kind; b.setAttribute('aria-label', `${k.name}，要 ${k.cost} 大米`); });
+      once('c' + i, key, () => { b.classList.toggle('shut', !key); if (!key) { b.setAttribute('aria-label', why('locked')); return; } ART.icon(b.children[0], key); b.children[1].textContent = T('names')[key]; b.children[3].textContent = k.cost; b.dataset.kind = k.kind; b.setAttribute('aria-label', T('need', T('names')[key], k.cost)); });
       if (k) once('l' + i, Math.round((1 - Math.min(1, S.rice / k.cost)) * 50) / 50, v => { b.children[2].style.transform = `scaleY(${v})`; });
     });
     once('next', S.queue[0], key => ART.icon($('next').lastElementChild, key));
@@ -1818,7 +2073,7 @@ const ART = (() => {
     if (i >= 0 && !g.sides[0].hand[i]) { say(why('locked'), 2, true); snd.play('no'); return; }
     sel = i; cards.forEach((b, j) => b.classList.toggle('sel', j === i)); if (i < 0) ptr = null; if (i < 0 || kind === 'demo') return;
     const key = g.sides[0].hand[i]; snd.play('pick'); info(key);
-    if (lesson === 1) teach(2); else if (!lesson && (known[key] || 0) < 3) { known[key] = (known[key] || 0) + 1; store.set('known', known); say(CARDS[key].name + '：' + TEXT[key], 5); }
+    if (lesson === 1) teach(2); else if (!lesson && (known[key] || 0) < 3) { known[key] = (known[key] || 0) + 1; store.set('known', known); say(T('names')[key] + T('colon') + T('texts')[key], 5); }
   }
 
   /* ---------- 放牌和移动地图 ---------- */
@@ -1866,7 +2121,7 @@ const ART = (() => {
       const p = pan; pan = null; if (!playing()) return;
       if (p.moved) { if (e.timeStamp - p.at > 70) cam.v = 0; moved(); }
       else if (sel >= 0) { if (hit(e, cv)) place(world(e)); }
-      else if (g.sides[0].played < 3 && lesson !== 3) say('先点下面的一张卡', 1.6);
+      else if (g.sides[0].played < 3 && lesson !== 3) say(T('pick'), 1.6);
     }
   });
   addEventListener('pointercancel', () => { drag = pan = ptr = null; });
@@ -1891,49 +2146,72 @@ const ART = (() => {
 
   /* ---------- 按钮 ---------- */
   const tap = (id, f) => $(id).addEventListener('click', () => { snd.wake(); f(); });
-  const segs = [...document.querySelectorAll('.seg button')], mark = () => segs.forEach(b => { b.classList.toggle('on', b.dataset.d === diff); b.setAttribute('aria-pressed', b.dataset.d === diff); });
-  segs.forEach(b => b.addEventListener('click', () => { diff = b.dataset.d; store.set('diff', diff); mark(); })); mark();
-  document.querySelectorAll('[data-sheet]').forEach(b => b.addEventListener('click', () => sheet(b.dataset.sheet)));
+  all('[data-sheet]').forEach(b => b.addEventListener('click', () => sheet(b.dataset.sheet)));
   tap('bPlay', () => begin('battle')); tap('bSound', () => snd.flip()); tap('bPause', () => pause(!paused)); tap('bGo', () => pause(false)); tap('bRe', () => begin('battle')); tap('bHome', () => begin('demo')); tap('bMenu', () => begin('demo'));
-  tap('bAgain', () => { stat.again++; store.set('stat', stat); begin('battle'); }); tap('bBack', () => sheet(kind === 'demo' ? 'menu' : 'pause'));
-  const TEXT = {
-    spear: '近战 3 人，打水牛快，怕鞭炮。', archer: '远程 2 人，天上也能打，血少。', buffalo: '血很多，只打塔。让它走前面。', boomer: '远程，炸一片。打不到天上。', bees: '会飞，跑得快。怕弓手和箭塔。',
-    rider: '跑得快。跑起来以后，第一下很疼。', doctor: '跟着士兵走，给旁边的人加血。', dummy: '假人，敌人会先打它。16 秒后坏掉。', arrowT: '地上、天上都能打。可以升级。', cannonT: '炸一片，打不到天上。可以升级。', fire: '放哪里都行，烧士兵。对塔弱。', sticky: '粘住一片士兵，3 秒不能动。',
-    elephant: '血最多，一脚踩一片。', crossT: '一次射 4 支箭，天上也能打。可以升级。', lantern: '会飞，只炸塔。怕弓手和箭塔。', drummer: '旁边的士兵走得更快，打得更快。', thunder: '劈 3 个血最多的敌人，也能劈塔。', dragon: '沿着一条路飞，烧到路上所有的敌人。',
-  };
-  function info(k) { $('info').innerHTML = `<b>${CARDS[k].name}<em>${CARDS[k].cost} 大米</em></b><p>${TEXT[k]}</p>`; document.querySelectorAll('.grid button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); }
-  document.querySelectorAll('[data-set]').forEach(box => { for (const k in CARDS) {
-    const c = CARDS[k]; if (!!c.tier !== (box.dataset.set === '1')) continue;
-    const e = document.createElement(box.tagName === 'UL' ? 'li' : 'button'); e.innerHTML = '<canvas width="120" height="120"></canvas>' + (box.tagName === 'UL' ? `<div><b>${c.name}<em>${c.cost} 大米</em></b><p>${TEXT[k]}</p></div>` : '');
-    if (box.tagName !== 'UL') { e.dataset.k = k; e.setAttribute('aria-label', c.name); for (const n of ['click', 'pointerenter', 'focus']) e.addEventListener(n, () => info(k)); }
+  tap('bAgain', () => begin('battle')); tap('bNext', () => begin('battle', level + 1)); tap('bBack', () => sheet(kind === 'demo' ? 'menu' : 'pause'));
+
+  /* ---------- 三关：打赢一关才开下一关 ---------- */
+  const starRow = n => (n ? '★'.repeat(n) + '<s>' + '★'.repeat(3 - n) + '</s>' : '');
+  const lvs = LEVELS.map((_, i) => {
+    const b = document.createElement('button'); b.className = 'lv'; b.innerHTML = '<canvas width="252" height="228"></canvas><b></b><span></span><i></i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 9.5V6.6a3.8 3.8 0 0 1 7.6 0v2.9" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3.8" y="9" width="12.4" height="8.6" rx="2"/></svg>';
+    b.addEventListener('click', () => { snd.wake(); if (i >= prog.open) { again(b, 'nope'); snd.play('no'); $('rec').textContent = T('lvLock', i); $('rec').classList.add('bad'); return; } level = i + 1; fit(); menu(); snd.play('pick'); });
+    $('levels').append(b); ART.scene(b.firstChild, i); return b;
+  });
+  function menu() {
+    lvs.forEach((b, i) => { const n = i + 1, shut = n > prog.open; b.classList.toggle('shut', shut); b.classList.toggle('on', n === level); b.setAttribute('aria-pressed', n === level); b.children[1].textContent = T('lv', n); b.children[2].textContent = T('lvName')[i]; b.children[3].innerHTML = shut ? '' : starRow(prog.stars[i]) || '<s>★★★</s>'; b.setAttribute('aria-label', T('lv', n) + ' ' + T('lvName')[i] + (shut ? ' ' + T('aLock') : '')); });
+    $('bPlay').firstChild.textContent = T('start', level); $('rec').classList.remove('bad'); $('rec').textContent = stat.games ? T('rec', stat.games, stat.wins) : '';
+  }
+
+  /* ---------- 中文、越南文。data-t 是文字，data-h 里面有换行，data-a 是读屏用的 ---------- */
+  let shown = 'spear';
+  function info(k) { shown = k; $('info').innerHTML = `<b>${T('names')[k]}<em>${T('cost', CARDS[k].cost)}</em></b><p>${T('texts')[k]}</p>`; all('.grid button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); }
+  all('[data-set]').forEach(box => { for (const k in CARDS) {
+    if (!!CARDS[k].tier !== (box.dataset.set === '1')) continue;
+    const ul = box.tagName === 'UL', e = document.createElement(ul ? 'li' : 'button'); e.innerHTML = '<canvas width="120" height="120"></canvas>' + (ul ? '<div><b></b><p></p></div>' : ''); e.dataset.k = k;
+    if (!ul) for (const n of ['click', 'pointerenter', 'focus']) e.addEventListener(n, () => info(k));
     ART.icon(e.firstChild, k); box.append(e);
-  } }); info('spear');
+  } });
+  function speak(l) {
+    LANG.set(l); document.documentElement.lang = LANG.now === 'zh' ? 'zh-CN' : 'vi'; document.title = T('title');
+    all('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); }); all('[data-h]').forEach(e => { e.innerHTML = T(e.dataset.h); }); all('[data-a]').forEach(e => e.setAttribute('aria-label', T(e.dataset.a)));
+    all('.rules').forEach(e => { e.innerHTML = T('rules').map(r => `<li>${r}</li>`).join(''); });
+    all('.list li').forEach(e => { const k = e.dataset.k; e.querySelector('b').innerHTML = `${T('names')[k]}<em>${T('cost', CARDS[k].cost)}</em>`; e.querySelector('p').textContent = T('texts')[k]; }); all('.grid button').forEach(e => e.setAttribute('aria-label', T('names')[e.dataset.k]));
+    all('#lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === LANG.now); b.setAttribute('aria-pressed', b.dataset.l === LANG.now); });
+    info(shown); menu(); hud = {};
+  }
+  all('#lang button').forEach(b => b.addEventListener('click', () => { snd.wake(); store.set('lang', b.dataset.l); speak(b.dataset.l); snd.play('pick'); }));
 
   /* ---------- 规则里发生的事 → 特效和声音。镜头外面的，不出声也不画 ---------- */
   const again = (e, name) => { e.classList.remove(name); void e.offsetWidth; e.classList.add(name); };
   function react(e) {
-    const loud = kind !== 'demo', S = (n, v) => loud && snd.play(n, v), T = ART.TEAM, lane = LANE[e.lane];
+    const loud = kind !== 'demo', S = (n, v) => loud && snd.play(n, v), C = ART.TEAM;
     switch (e.k) {
-      case 'line': if (loud && !lesson && stat.games < 4) { if (e.n === 1) say('小兵出发了，它们自己会往前走', 2.6); else if (e.n === 1 + Math.ceil((60 - LINE.first) / LINE.every)) say('每过 1 分钟，两边的士兵都会变强', 3.4); } return;
+      case 'line': if (loud && !lesson && stat.games < 4) { if (e.n === 1) say(T('march'), 2.6); else if (e.n === 1 + Math.ceil((60 - LINE.first) / LINE.every)) say(T('grow'), 3.4); } return;
+      case 'boost': if (loud) { banner(...T('fast')[e.n]); again($('rice'), 'gain'); $('rice').dataset.n = times(e.n); S('gold'); } return;
       case 'end': if (loud) { const u = MAP.mains.find(q => q[1] === 'base'); glide(e.win ? u[3] : MAP.H - u[3], 0.7); } return;
       case 'die':
         if (!e.main) break;
         fx.mark({ kind: 'ruin', x: e.x, y: e.y, r: e.r, side: e.side, life: 1e6 }); S('crash'); if (!loud || e.main === 'base') break;
-        if (e.main === 'keep') banner(e.side ? `攻破${lane}高地！` : `${lane}高地丢了！`, e.side ? '这条路出超级兵，快打大本营' : '对面会出超级兵，守住大本营');
+        if (e.main === 'keep') { banner(T(e.side ? 'keepWon' : 'keepLost', e.lane), T(e.side ? 'bigFoe' : 'bigMe', LINE.rally)); S('horn'); }   // 丢塔的一方来超级兵反扑
         break;
       case 'gift':
         if (!loud) return;
-        banner(e.side ? `拆掉${lane}外塔！` : `${lane}外塔丢了！`, (e.side ? '士兵和塔可以往前放了。' : `补你 ${e.n} 大米。`) + (e.fresh ? '高级卡解锁！' : e.side ? '' : '守住高地塔！'));
-        if (!e.side) { $('rice').dataset.n = e.n; again($('rice'), 'gain'); } return;
-      case 'unlock': if (!loud) return; again(cards[4], 'pop'); S('gold'); if (!lesson) say('新的高级卡：' + e.keys.map(k => CARDS[k].name).join('、'), 6); return;
+        banner(T(e.side ? 'outerWon' : 'outerLost', e.lane), T(e.side ? 'front' : 'gift', e.n) + (e.fresh ? T('fresh') : e.side ? '' : T('hold')));
+        if (!e.side) { $('rice').dataset.n = T('plus', e.n); again($('rice'), 'gain'); } return;
+      case 'unlock': if (!loud) return; again(cards[4], 'pop'); S('gold'); if (!lesson) say(T('unlock', e.keys.map(k => T('names')[k]).join(T('and'))), 6); return;
     }
-    if (!inView(e.y, 50)) return;
+    if (!inView(e.y, e.k === 'laser' || e.k === 'mend' ? 130 : 50)) return;
     const lo = e.minion ? 0.35 : 1;
     switch (e.k) {
-      case 'land': if (e.minion) break; if (!e.fly) { fx.burst(e.x, e.y + 2, 7, '#efe0b4', 46, 4, { kind: 'puff' }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r + 9, col: '#fff4da', life: 0.3 }); } if (e.type === 'dummy') fx.add({ kind: 'ring', x: e.x, y: e.y, s: SIM.UNITS.dummy.taunt / 1.1, col: '#ffb08a', life: 0.6 }); if (e.r > 14) fx.shake = Math.max(fx.shake, e.r > 18 ? 6 : 3); S(e.r > 18 && !e.bld ? 'stomp' : e.bld ? 'build' : 'land'); break;
+      case 'laser': {                               // 女王的激光：从宝石出来，一直穿到底
+        const [x, y] = ART.orb(e.u), col = ART.GEM[e.side]; fx.add({ kind: 'beam', x, y, x2: e.x + e.ux * e.len, y2: e.y + e.uy * e.len - 9, col, life: 0.3 });
+        for (const [hx, hy, fly] of e.hits) fx.burst(hx, hy - (fly ? 16 : 10), 5, ['#fff', col], 130, 2.5); S('laser'); break;
+      }
+      case 'mend': { const [x, y] = ART.orb(e.u); fx.add({ kind: 'ray', x, y, x2: e.x, y2: e.y - 18, life: 0.55 }); for (const i of [-1, 1]) fx.add({ kind: 'text', x: e.x + i * e.r * (0.3 + Math.random() * 0.5), y: e.y - 14 - Math.random() * 12, vy: -34, s: 18, txt: '+', col: '#b6ff7a', life: 0.8 }); S('mend'); break; }
+      case 'land': if (e.type === 'brute') { fx.add({ kind: 'ring', x: e.x, y: e.y, s: 62, col: ART.GOLD, life: 0.6 }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: 36, col: '#fff4da', life: 0.4 }); fx.burst(e.x, e.y + 2, 14, ['#efe0b4', '#ffdf80'], 110, 7, { kind: 'puff' }); fx.shake = Math.max(fx.shake, 6); S('stomp'); } if (e.minion) break; if (!e.fly) { fx.burst(e.x, e.y + 2, 7, '#efe0b4', 46, 4, { kind: 'puff' }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r + 9, col: '#fff4da', life: 0.3 }); } if (e.type === 'dummy') fx.add({ kind: 'ring', x: e.x, y: e.y, s: SIM.UNITS.dummy.taunt / 1.1, col: '#ffb08a', life: 0.6 }); if (e.r > 14) fx.shake = Math.max(fx.shake, e.r > 18 ? 6 : 3); S(e.r > 18 && !e.bld ? 'stomp' : e.bld ? 'build' : 'land'); break;
       case 'play': if (CARDS[e.key].kind === 'spell') S({ sticky: 'throw', dragon: 'roar' }[e.key] || 'bomb'); break;
       case 'heal': fx.add({ kind: 'text', x: e.x + (Math.random() - 0.5) * 12, y: e.y - 26, vy: -30, s: 15, txt: '+', col: '#9dff7d', life: 0.7 }); S('heal'); break;
-      case 'stomp': fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r + 8, col: '#fff4da', life: 0.34 }); fx.burst(e.x, e.y + 2, 9, ['#efe0b4', '#cdb98a'], 90, 5, { kind: 'puff' }); fx.shake = Math.max(fx.shake, 3.5); S('stomp'); break;
+      case 'stomp': fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r + 8, col: e.minion ? '#ffdf80' : '#fff4da', life: 0.34 }); fx.burst(e.x, e.y + 2, 9, ['#efe0b4', '#cdb98a'], 90, 5, { kind: 'puff' }); fx.shake = Math.max(fx.shake, e.minion ? 2.4 : 3.5); S('stomp', e.minion ? 0.7 : 1); break;
       case 'stick': fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r, col: '#fffbe8', life: 0.4 }); fx.burst(e.x, e.y - 4, 16, ['#fff', '#fff8df', '#5cab50'], 150, 3.6, { g: 220 }); S('stick'); break;
       case 'bolt': fx.add({ kind: 'bolt', x: e.x, y: e.y - 6, life: 0.3, z: [0, 0, 0, 0, 0, 0].map(() => Math.random() * 2 - 1).concat(0) }); fx.mark({ kind: 'burn', x: e.x, y: e.y, r: 20, life: 3 }); fx.burst(e.x, e.y - 8, 12, ['#fff', '#d9ccff', '#ffe36b'], 150, 3); fx.shake = Math.max(fx.shake, 5); S('bolt'); break;
       case 'scorch': fx.burst(e.x, e.y - 10, 7, ['#ff8a2a', '#ffd23e', '#e8431c'], 110, 3.6); fx.mark({ kind: 'burn', x: e.x, y: e.y, r: 16, life: 3 }); S('burn'); break;
@@ -1943,11 +2221,11 @@ const ART = (() => {
       case 'boom': fx.mark({ kind: 'burn', x: e.x, y: e.y, r: e.r * 0.62, life: 2.6 }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r, col: '#ffe08a', life: 0.32 }); fx.burst(e.x, e.y - 4, 9, ['#ff8a2a', '#ffd23e', '#e8431c'], 120, 3.4); fx.burst(e.x, e.y - 5, 5, '#6a5a50', 40, 5.5, { kind: 'puff' }); S('boom'); break;
       case 'fire': if (e.n === 1) fx.mark({ kind: 'burn', x: e.x, y: e.y, r: e.r, life: 5 }); for (let i = 0; i < 4; i++) { const a = Math.random() * 6.3, d = e.r * 0.62 * Math.random(); fx.burst(e.x + Math.cos(a) * d, e.y + Math.sin(a) * d, 7, ['#ff8a2a', '#ffd23e', '#e8431c'], 110, 3.8); } fx.burst(e.x, e.y, 6, '#5d4d44', 60, 8, { kind: 'puff' }); fx.shake = Math.max(fx.shake, 4); S('boom'); break;
       case 'die':
-        if (e.main) { fx.burst(e.x, e.y - 18, 26, [T[e.side].main, '#dba868', '#c3bba8', '#8a5a2e'], 190, 4.4, { kind: 'chip', g: 260, life: 0.9 }); fx.burst(e.x, e.y - 14, 12, ['#d8cfbb', '#8d8072'], 80, 12, { kind: 'puff', life: 0.9 }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: 74, col: '#fff4da', life: 0.6 }); fx.shake = 11; }
-        else if (e.bld) { fx.mark({ kind: 'ruin', x: e.x, y: e.y, r: e.r * 0.8, side: e.side, life: 5 }); fx.burst(e.x, e.y - 12, 14, [T[e.side].main, '#b98446', '#8fb553'], 150, 3.2, { kind: 'chip', g: 240, life: 0.7 }); fx.burst(e.x, e.y - 8, 6, '#cfc4ae', 60, 8, { kind: 'puff' }); fx.shake = Math.max(fx.shake, 4); S('boom'); }
-        else { const y = e.y - (e.fly ? 16 : 9); fx.burst(e.x, y, e.fly ? 3 : 6, ['#fff', '#e9dfca'], 44, e.r * 0.62, { kind: 'puff' }); fx.burst(e.x, y, 4, T[e.side].main, 100, 2, { kind: 'chip', g: 200 }); }
+        if (e.main) { fx.burst(e.x, e.y - 18, 26, [C[e.side].main, '#dba868', '#c3bba8', '#8a5a2e'], 190, 4.4, { kind: 'chip', g: 260, life: 0.9 }); fx.burst(e.x, e.y - 14, 12, ['#d8cfbb', '#8d8072'], 80, 12, { kind: 'puff', life: 0.9 }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: 74, col: '#fff4da', life: 0.6 }); fx.shake = 11; }
+        else if (e.bld) { fx.mark({ kind: 'ruin', x: e.x, y: e.y, r: e.r * 0.8, side: e.side, life: 5 }); fx.burst(e.x, e.y - 12, 14, [C[e.side].main, '#b98446', '#8fb553'], 150, 3.2, { kind: 'chip', g: 240, life: 0.7 }); fx.burst(e.x, e.y - 8, 6, '#cfc4ae', 60, 8, { kind: 'puff' }); fx.shake = Math.max(fx.shake, 4); S('boom'); }
+        else { const y = e.y - (e.fly ? 16 : 9); fx.burst(e.x, y, e.fly ? 3 : 6, ['#fff', '#e9dfca'], 44, e.r * 0.62, { kind: 'puff' }); fx.burst(e.x, y, 4, C[e.side].main, 100, 2, { kind: 'chip', g: 200 }); }
         break;
-      case 'up': fx.add({ kind: 'ring', x: e.x, y: e.y - 14, s: 40, col: ART.GOLD, life: 0.5 }); fx.burst(e.x, e.y - 20, 16, [ART.GOLD, '#fff4da'], 120, 2.8); fx.add({ kind: 'text', x: e.x, y: e.y - 62, vy: -16, s: 13, txt: e.lvl > 0 ? e.lvl + ' 级！' : e.lvl ? '加速！' : '修好了！', col: ART.GOLD, life: 1.1 }); S('up'); break;
+      case 'up': fx.add({ kind: 'ring', x: e.x, y: e.y - 14, s: 40, col: ART.GOLD, life: 0.5 }); fx.burst(e.x, e.y - 20, 16, [ART.GOLD, '#fff4da'], 120, 2.8); fx.add({ kind: 'text', x: e.x, y: e.y - 62, vy: -16, s: 13, txt: e.lvl > 0 ? T('lvl', e.lvl) : T(e.lvl ? 'rage' : 'fixed'), col: ART.GOLD, life: 1.1 }); S('up'); break;
     }
   }
 
@@ -1987,11 +2265,11 @@ const ART = (() => {
     if (endAt > 0 && clock > endAt) { endAt = -1; if (kind === 'demo') begin('demo'); else finish(); }
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
-  begin('demo');
+  begin('demo'); speak(store.get('lang', 'zh'));
   if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else addEventListener('resize', fit);
   if (window.IntersectionObserver) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe($('game'));
   requestAnimationFrame(frame);
-  window.__game = { get g() { return g; }, begin, view, cam, jump, get kind() { return kind; } };
+  window.__game = { get g() { return g; }, begin, view, cam, jump, speak, prog, get kind() { return kind; }, get level() { return level; } };
 })();
 </script>
 </body>
