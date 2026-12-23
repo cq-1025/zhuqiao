@@ -267,8 +267,8 @@ const SIM = (() => {
     ],
     camps: [[100, 1100], [340, 1100]],
   };
-  /* every：几秒涨 1 个大米，max：最多存多少，gift：丢一座外塔补多少，prize：攻破一座高地塔奖励多少（刚好够放一次神龙），boost：[多少秒以后, 两边的大米快几倍] */
-  const RICE = { start: 5, every: 1.5, max: 20, gift: 5, prize: 9, boost: [[300, 1.5], [600, 3]] };
+  /* every：几秒涨 1 个大米，max：最多存多少，gift：丢一座外塔补多少，prize：攻破一座高地塔奖励多少，boost：[多少秒以后, 两边的大米快几倍] */
+  const RICE = { start: 5, every: 1.5, max: 20, gift: 5, prize: 5, boost: [[300, 1.5], [600, 3]] };
   /* 兵线：第一波几秒后出发，之后每几秒一波，第几波开始多一个弩兵。
      grow：每过一分钟，两边所有士兵和火雨变强多少（塔不变强，所以一定打得完）。
      rally：丢了高地塔的那条路，马上来一个超级兵帮忙反扑，以后每几波小兵再来一个，一直有。
@@ -577,7 +577,7 @@ const SIM = (() => {
       this.queue.push({ t: this.time + 0.6, side, type: 'brute', lane, x, y: side ? this.map.H - y : y, wait: 0.4, mult: m, power: m });
     }
 
-    /* 攻破高地的一方马上拿到神龙和 9 大米，好对付超级兵 */
+    /* 攻破高地的一方马上拿到神龙和几个大米，好对付超级兵 */
     arm(side) {
       while (this.stage < 2) this.unlock();
       const S = this.sides[side], fresh = S.hand[4] !== 'dragon'; S.rice = Math.min(RICE.max, S.rice + RICE.prize);
@@ -1176,7 +1176,7 @@ const LANG = (() => {
     me: '我', foe: '敌', rice: '大米', soon: '下一张', wave: s => `下波小兵 ${s} 秒`, waveBig: s => `超级兵 ${s} 秒`, shut: '高级卡<small>外塔倒了<br>解锁</small>', cost: n => `${n} 大米`, need: (k, n) => `${k}，要 ${n} 大米`, colon: '：',
     aSound: '声音开关', aMe: '我方剩下的塔', aFoe: '敌方剩下的塔', aMini: '小地图，点哪里就看哪里', aLock: '还没解锁',
     rulesT: '对战规则', normalT: '普通卡', eliteT: '高级卡', tapT: '点一下看说明', whenT: '外塔倒了才有', keys: '按住鼠标拖动地图，或者用滚轮。<br>按 1–5 选卡，按空格暂停。',
-    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方马上来 1 个超级兵帮他反扑，以后每 4 波小兵再来 1 个。', '神龙一下打掉超级兵一半血。谁攻破高地，谁马上拿到神龙和 9 大米。', '同样的塔放在一起就升级。塔想造几座都行。', '5 分钟后大米快 1.5 倍，10 分钟后快 3 倍。', '士兵每分钟都会变强，塔不会。', '每打开新的一关，就多一套新卡组。对面用的是那一关的卡组。'],
+    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方马上来 1 个超级兵帮他反扑，以后每 4 波小兵再来 1 个。', '神龙一下打掉超级兵一半血。谁攻破高地，谁马上拿到神龙和 5 大米。', '同样的塔放在一起就升级。塔想造几座都行。', '5 分钟后大米快 1.5 倍，10 分钟后快 3 倍。', '士兵每分钟都会变强，塔不会。', '每打开新的一关，就多一套新卡组。对面用的是那一关的卡组。'],
     names: { spear: '枪兵', archer: '弓手', buffalo: '水牛', boomer: '鞭炮手', bees: '蜂群', rider: '骑兵', doctor: '医生', dummy: '稻草人', queen: '女王', arrowT: '箭塔', cannonT: '炮塔', fire: '火雨', sticky: '糯米', elephant: '象兵', crossT: '神弩塔', lantern: '孔明灯', drummer: '鼓手', thunder: '雷电', dragon: '神龙',
       frog: '青蛙', croc: '鳄鱼', barn: '米仓', wave: '大浪', turtle: '神龟', rocket: '火箭车', keg: '炸药兵', mine: '地雷', flamer: '喷火兵', lion: '石狮子', wolf: '雪狼', mage: '冰法师', iceT: '冰塔', hen: '变小鸡', yeti: '雪怪' },
     texts: {
@@ -1205,7 +1205,7 @@ const LANG = (() => {
     me: 'Ta', foe: 'Địch', rice: 'Gạo', soon: 'Kế tiếp', wave: s => `Lính ra sau ${s}s`, waveBig: s => `Siêu cấp sau ${s}s`, shut: 'Thẻ<br>cao cấp<small>Trụ ngoài<br>đổ là mở</small>', cost: n => `${n} gạo`, need: (k, n) => `${k}, cần ${n} gạo`, colon: ': ',
     aSound: 'Bật tắt âm thanh', aMe: 'Trụ còn lại của ta', aFoe: 'Trụ còn lại của địch', aMini: 'Bản đồ nhỏ, chạm vào đâu là xem chỗ đó', aLock: 'chưa mở',
     rulesT: 'Luật chơi', normalT: 'Thẻ thường', eliteT: 'Thẻ cao cấp', tapT: 'Chạm để xem', whenT: 'Trụ ngoài đổ mới có', keys: 'Giữ chuột để kéo bản đồ, hoặc dùng con lăn.<br>Phím 1–5 chọn thẻ, phím cách để tạm dừng.',
-    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có ngay 1 lính siêu cấp. Sau đó cứ 4 đợt lính có thêm 1.', 'Rồng thần đánh lính siêu cấp mất nửa máu. Ai phá trụ trong được ngay rồng thần và 9 gạo.', 'Đặt tháp cùng loại chồng lên nhau là nâng cấp. Xây bao nhiêu tháp cũng được.', 'Sau 5 phút gạo ra nhanh gấp 1,5. Sau 10 phút nhanh gấp 3.', 'Mỗi phút lính lại mạnh thêm, tháp thì không.', 'Mở màn mới là có thêm một bộ thẻ mới. Địch dùng bộ thẻ của màn đó.'],
+    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có ngay 1 lính siêu cấp. Sau đó cứ 4 đợt lính có thêm 1.', 'Rồng thần đánh lính siêu cấp mất nửa máu. Ai phá trụ trong được ngay rồng thần và 5 gạo.', 'Đặt tháp cùng loại chồng lên nhau là nâng cấp. Xây bao nhiêu tháp cũng được.', 'Sau 5 phút gạo ra nhanh gấp 1,5. Sau 10 phút nhanh gấp 3.', 'Mỗi phút lính lại mạnh thêm, tháp thì không.', 'Mở màn mới là có thêm một bộ thẻ mới. Địch dùng bộ thẻ của màn đó.'],
     names: { spear: 'Lính giáo', archer: 'Cung thủ', buffalo: 'Trâu', boomer: 'Ném pháo', bees: 'Bầy ong', rider: 'Kỵ binh', doctor: 'Thầy lang', dummy: 'Bù nhìn', queen: 'Nữ hoàng', arrowT: 'Tháp cung', cannonT: 'Tháp pháo', fire: 'Mưa lửa', sticky: 'Bánh chưng', elephant: 'Voi chiến', crossT: 'Nỏ thần', lantern: 'Đèn trời', drummer: 'Tay trống', thunder: 'Sấm sét', dragon: 'Rồng thần',
       frog: 'Ếch xanh', croc: 'Cá sấu', barn: 'Kho gạo', wave: 'Sóng lớn', turtle: 'Rùa thần', rocket: 'Xe tên lửa', keg: 'Thùng nổ', mine: 'Bẫy nổ', flamer: 'Phun lửa', lion: 'Sư tử đá', wolf: 'Sói tuyết', mage: 'Pháp sư', iceT: 'Tháp băng', hen: 'Hóa gà', yeti: 'Quái tuyết' },
     texts: {
