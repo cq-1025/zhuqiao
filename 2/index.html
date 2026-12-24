@@ -231,7 +231,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 #cards{justify-content:flex-start;overflow:auto;touch-action:pan-y;background:#2a1410f7}
 #cards h2{font-size:26px}#cards .rules{width:min(400px,100%)}#cards{padding-bottom:12px}#bBack{position:sticky;bottom:0;flex:none;box-shadow:0 4px 0 #7d5313,0 2px 12px 18px #2a1410}
 #guide{display:none;flex:0 1 336px;min-width:0;padding:14px 3px;overflow:auto;color:var(--foreground,var(--cream))}
-#guide h2{font-size:17px;font-weight:700;margin-bottom:10px}#guide h2 small{font-size:12px;font-weight:500;margin-left:8px;color:var(--muted-foreground,var(--dim))}#guide .rules{margin-bottom:12px;font-size:13.5px;gap:2px;line-height:1.42}#guide .grid{margin-bottom:12px}#guide .grid+h2,#guide .rules+h2{margin-bottom:7px}
+#guide h2{font-size:17px;font-weight:700;margin-bottom:10px}#guide h2 small{font-size:12px;font-weight:500;margin-left:8px;color:var(--muted-foreground,var(--dim))}#guide .rules{margin-bottom:9px;font-size:13.5px;gap:2px;line-height:1.42}#guide .grid{margin-bottom:12px}#guide .grid+h2,#guide .rules+h2{margin-bottom:7px}
 #info{min-height:70px;padding:9px 12px;border-radius:10px;background:var(--muted,#ffffff12);color:var(--foreground,var(--cream))}#info b{font-size:15px}#info em{font-style:normal;font-weight:600;font-size:13px;opacity:.75;margin-left:6px}#info p{font-size:13.5px;line-height:1.45;text-wrap:pretty}
 html[data-embed] #guide{padding:0 3px}
 #guide .keys{margin-top:12px;font-size:13px;color:var(--muted-foreground,var(--dim))}
@@ -253,7 +253,7 @@ html[lang=vi] .card .lvn{font-size:10px}html[lang=vi] .dk b{font-size:15px}html[
 /* 矮的手机：挤一点，按钮才都看得到 */
 @media(max-height:700px){#end{gap:8px;padding:10px 14px}#menu h1{margin:4px 0;font-size:28px}html[lang=vi] #menu h1{margin:4px 0;font-size:22px}#pager button{height:31px}.boon{height:75px}.boon canvas{width:52px;height:52px}#menu #bPlay{padding:8px 10px}.foot button{min-height:35px}.node{--z:42px}.node.on{--z:52px}#end h2{font-size:34px}html[lang=vi] #end h2{font-size:28px}#endStars{font-size:28px}#got{padding:7px 12px 9px}#got .minis canvas{width:42px;height:42px}}
 @media(max-height:600px){#menu{padding-top:5px}#menu h1{display:none}#pager{margin-top:6px}.boon{height:67px}.boon canvas{width:44px;height:44px}#about p:not(:has(em)),#about p span{display:none}.sq span,.sq canvas{width:40px;height:40px}.sq span{margin-bottom:2px}.rail{gap:6px}.node{--z:38px}.node.on{--z:46px}.node.on b{font-size:21px}.foot{margin-top:9px}}
-@media(max-width:345px){.pair.trio .big .coin{margin-left:.25em}.tops{gap:4px}.pill{padding:0 4px 0 9px;font-size:14px}.pill .ad{margin-left:5px;padding:3px 6px 3px 5px;font-size:11px;gap:4px}#lang button{min-width:27px;padding:0 4px}.row{gap:6px}.row>small{width:43px;font-size:12.5px;white-space:nowrap}.row>span{gap:7px}#mapC{width:48px;height:40px}#mapN{min-width:0;white-space:nowrap}html[lang=vi] #mapN{font-size:14px}.ar{width:38px;height:40px}#netS{font-size:10px}:is(#bShut,#bOut){padding-right:4px}html[lang=vi] .card .nm{font-size:9px}html[lang=vi] .sq em{font-size:9.5px}html[lang=vi] .node.king span{padding:2px 7px;gap:3px;font-size:11px}html[lang=vi] .node.king span b{font-size:12.5px}html[lang=vi] #self b{white-space:normal;font-size:13px;line-height:1.15}#self.two{gap:5px 5px}#bMeAd{padding:8px 7px}#self{gap:5px 7px}#self b{font-size:15px;white-space:nowrap}#bMe{min-width:0;padding:8px}#self #bMe b{font-size:14px}html[lang=vi] #about .head b{font-size:14px}html[lang=vi] #about .head span{font-size:12px}html[lang=vi] .pair .big b{font-size:14px;white-space:nowrap}}
+@media(max-width:345px){.pair.trio .big .coin{margin-left:.25em}.tops{gap:4px}.pill{padding:0 4px 0 9px;font-size:14px}.pill .ad{margin-left:5px;padding:3px 6px 3px 5px;font-size:11px;gap:4px}#lang button{min-width:27px;padding:0 4px}.row{gap:6px}.row>small{width:43px;font-size:12.5px;white-space:nowrap}.row>span{gap:7px}#mapC{width:48px;height:40px}#mapN{min-width:0;white-space:nowrap}html[lang=vi] #mapN{font-size:14px}.ar{width:38px;height:40px}#netS{font-size:10px}:is(#bShut,#bOut){padding-right:4px}html[lang=vi] .card .nm{font-size:9px}html[lang=vi] .sq em{font-size:9.5px}html[lang=vi] .node.king span{padding:2px 7px;gap:3px;font-size:11px}html[lang=vi] .node.king span b{font-size:12.5px}html[lang=vi] #self b{white-space:normal;font-size:13px;line-height:1.15}#self.two{gap:5px 5px}#bMeAd{padding:10px 7px}#self{gap:5px 7px}#self b{font-size:15px;white-space:nowrap}#bMe{min-width:0;padding:8px}#self #bMe b{font-size:14px}html[lang=vi] #about .head b{font-size:14px}html[lang=vi] #about .head span{font-size:12px}html[lang=vi] .pair .big b{font-size:14px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.card.pop,#rice.gain .bar,#rice.x3 #fast,.nope,.glow,#got,#gain .coin,.node.new:not(.on),.panel,.pop2,.cell.can .im{animation:none}.cell.can .im{box-shadow:0 0 0 3px #a4f05c}#banner.go{animation:fade 2.5s both}@keyframes fade{0%,100%{opacity:0}15%,80%{opacity:1}}}
 </style>
 </head>
@@ -576,82 +576,82 @@ const SIM = (() => {
   const SIX = 6, two = (k, mid) => [[k, 60, 742], [k, 380, 742], ...(mid ? [[mid, 220, 742]] : [])];
   const LEVELS = [
     // 竹林
-    [1,   'rider dummy', 'spear archer buffalo rider dummy arrowT boomer fire',       'elephant crossT lantern drummer'],
-    [1.7, 'cannonT',     'cannonT spear archer bees rider doctor dummy fire',         'elephant crossT lantern drummer'],
-    [2.2, 'rattan',      'rattan spear archer buffalo rider arrowT bees dummy',       'elephant crossT lantern drummer'],
-    [2.4, 'sticky',      'sticky boomer spear archer buffalo cannonT rider rattan',   'elephant crossT lantern drummer', { rule: 'twin' }],
-    [2.8, 'queen',       'queen archer spear rider bees rattan dummy arrowT',         'elephant crossT lantern drummer', { fort: two('arrowT') }],
-    [2.8, 'panda',       'panda archer spear queen sticky cannonT bees rider',        'elephant crossT lantern drummer', { boss: 'panda' }],
+    [1.2,  'rider dummy', 'spear archer buffalo rider dummy arrowT boomer fire',       'elephant crossT lantern drummer'],
+    [2,    'cannonT',     'cannonT spear archer bees rider doctor dummy fire',         'elephant crossT lantern drummer'],
+    [2.3,  'rattan',      'rattan spear archer buffalo rider arrowT bees dummy',       'elephant crossT lantern drummer'],
+    [2.8,  'sticky',      'sticky boomer spear archer buffalo cannonT rider rattan',   'elephant crossT lantern drummer', { rule: 'twin' }],
+    [2.9,  'queen',       'queen archer spear rider bees rattan dummy arrowT',         'elephant crossT lantern drummer', { fort: two('arrowT') }],
+    [3.8,  'panda',       'panda archer spear queen sticky cannonT bees rider',        'elephant crossT lantern drummer', { boss: 'panda' }],
     // 荷塘
-    [3.4, 'frog barn',   'frog barn archer spear buffalo bees arrowT rider',          'elephant crossT lantern drummer'],
-    [3.2, 'whirl',       'whirl boomer frog panda archer spear cannonT bees',         'elephant crossT lantern drummer', { rule: 'iron' }],
-    [4,   'rain',        'rain frog buffalo archer spear barn rattan arrowT',         'elephant crossT lantern drummer'],
-    [4,   'wave',        'wave whirl frog queen archer spear fire cannonT',           'elephant crossT lantern drummer', { rule: 'early' }],
-    [4.4, 'turtle',      'frog rain archer barn rattan boomer spear queen',           'turtle crossT lantern drummer', { fort: two('cannonT') }],
-    [4,   'croc',        'croc wave whirl frog archer spear rain arrowT',             'turtle crossT lantern drummer', { boss: 'croc' }],
+    [3.4,  'frog barn',   'frog barn archer spear buffalo bees arrowT rider',          'elephant crossT lantern drummer'],
+    [4.1,  'whirl',       'whirl boomer frog panda archer spear cannonT bees',         'elephant crossT lantern drummer', { rule: 'iron' }],
+    [3.6,  'rain',        'rain frog buffalo archer spear barn rattan arrowT',         'elephant crossT lantern drummer'],
+    [8.6,  'wave',        'wave frog barn queen archer buffalo arrowT panda',          'elephant crossT lantern drummer', { rule: 'early' }],
+    [2.7,  'turtle',      'frog rain archer doctor rattan boomer spear queen',         'turtle crossT lantern drummer', { fort: two('cannonT') }],
+    [5.6,  'croc',        'croc wave whirl frog archer spear rain arrowT',             'turtle crossT lantern drummer', { boss: 'croc' }],
     // 石城
-    [5.2, 'rocket mine', 'rocket mine panda archer barn cannonT queen spear',         'elephant crossT lantern drummer'],
-    [5.4, 'keg',         'keg rocket buffalo archer rattan mine sticky spear',        'elephant turtle lantern drummer', { rule: 'twin' }],
-    [5.6, 'flamer',      'flamer barn mine queen archer cannonT panda spear',         'elephant crossT turtle drummer', { fort: two('cannonT', 'crossT') }],
-    [6,   'pangolin',    'pangolin flamer rocket archer croc doctor bees cannonT',    'elephant crossT lantern drummer', { rule: 'fall' }],
-    [5.6, 'thunder',     'keg rocket flamer archer panda mine queen arrowT',          'thunder elephant crossT turtle', { rule: 'rich' }],
-    [5.4, 'lion',        'pangolin flamer barn mine queen archer cannonT panda',      'lion thunder crossT elephant', { boss: 'lion' }],
+    [6,    'rocket mine', 'rocket mine panda archer barn cannonT queen spear',         'elephant crossT lantern drummer'],
+    [6.2,  'keg',         'keg rocket buffalo archer arrowT mine sticky spear',        'elephant turtle lantern drummer', { rule: 'twin' }],
+    [6.4,  'flamer',      'flamer barn mine queen archer cannonT panda spear',         'elephant crossT turtle drummer', { fort: two('cannonT', 'crossT') }],
+    [5.6,  'pangolin',    'pangolin flamer rocket archer croc doctor bees cannonT',    'elephant crossT lantern drummer', { rule: 'fall' }],
+    [4.7,  'thunder',     'keg rocket flamer archer panda mine queen arrowT',          'thunder elephant crossT turtle', { rule: 'rich' }],
+    [8.1,  'lion',        'pangolin flamer barn mine queen archer cannonT panda',      'lion thunder crossT elephant', { boss: 'lion' }],
     // 雪山
-    [6.6, 'wolf iceT',   'wolf iceT spear archer buffalo doctor fire boomer',         'elephant lantern drummer lion'],
-    [6.6, 'mage',        'mage wolf archer panda spear iceT rattan bees',             'lion thunder elephant lantern', { rule: 'iron' }],
-    [6.8, 'hen',         'hen wolf mage archer croc sticky iceT rider',               'elephant lantern thunder turtle', { rule: 'early' }],
-    [7,   'ninja',       'ninja wolf mage archer spear iceT hen queen',               'lion drummer lantern thunder', { fort: two('iceT') }],
-    [7.2, 'clone',       'ninja wolf spear archer frog mage doctor whirl',            'clone elephant lion drummer', { rule: 'twin' }],
-    [6.4, 'yeti',        'hen ninja mage iceT archer spear wolf doctor',              'yeti clone thunder lantern', { boss: 'yeti' }],
+    [7.2,  'wolf iceT',   'wolf iceT frog archer buffalo queen fire spear',            'elephant lantern drummer lion'],
+    [6.8,  'mage',        'mage wolf archer panda spear iceT rattan bees',             'lion thunder elephant lantern', { rule: 'iron' }],
+    [4.8,  'hen',         'hen wolf mage archer croc sticky iceT rider',               'elephant lantern thunder turtle', { rule: 'early' }],
+    [6,    'ninja',       'ninja wolf mage archer spear iceT hen queen',               'lion drummer lantern thunder', { fort: two('iceT') }],
+    [5.9,  'clone',       'ninja wolf spear archer hen mage doctor boomer',            'clone elephant lion drummer', { rule: 'twin' }],
+    [8.6,  'yeti',        'hen ninja mage iceT archer spear wolf doctor',              'yeti clone thunder lantern', { boss: 'yeti' }],
     // 火山
-    [7.4, 'flameT',      'flameT flamer archer panda keg rattan boomer spear',        'lion lantern thunder elephant'],
-    [7.4, 'lava',        'lava flameT flamer archer panda barn whirl ninja',          'lion yeti lantern thunder', { rule: 'iron' }],
-    [7,   'meteor',      'flamer mage ninja archer panda fire flameT rocket',         'meteor lion lantern elephant', { rule: 'rich' }],
-    [7.6, 'phoenix',     'lava flamer archer panda keg rattan mage queen',            'phoenix lion thunder turtle', { fort: two('flameT') }],
-    [7.6, 'dragon',      'flameT flamer croc mage ninja barn archer whirl',           'dragon meteor phoenix yeti', { rule: 'early' }],
-    [6.8, 'golem',       'flameT flamer panda mage ninja barn archer lava',           'golem meteor dragon phoenix', { boss: 'golem' }],
+    [7.1,  'flameT',      'flameT flamer archer panda barn rider queen spear',         'yeti drummer thunder elephant'],
+    [5.8,  'lava',        'lava flameT flamer archer panda spear whirl ninja',         'lion yeti lantern thunder', { rule: 'iron' }],
+    [8.6,  'meteor',      'flamer mage ninja archer panda fire flameT rocket',         'meteor lion lantern elephant', { rule: 'rich' }],
+    [7.2,  'phoenix',     'lava flamer archer panda barn frog mage queen',             'phoenix yeti thunder turtle', { fort: two('flameT') }],
+    [8.8,  'dragon',      'flameT flamer croc mage ninja barn archer whirl',           'dragon meteor phoenix yeti', { rule: 'early' }],
+    [8.8,  'golem',       'flameT flamer panda mage ninja barn archer lava',           'golem meteor dragon phoenix', { boss: 'golem' }],
     // 沙漠
-    [7.8, 'dust',        'dust rider croc spear archer flamer cannonT bees',          'crossT elephant lion drummer'],
-    [8,   '',            'dust rattan panda archer spear rocket ninja arrowT',        'yeti lantern golem thunder', { rule: 'twin' }],
-    [8,   'camel',       'camel dust panda ninja spear archer arrowT hen',            'yeti thunder lantern turtle', { rule: 'early' }],
-    [8,   '',            'camel croc dust mage archer spear cannonT keg',             'golem crossT elephant clone', { rule: 'iron' }],
-    [8,   'terra',       'camel dust panda ninja spear archer arrowT wolf',           'terra yeti thunder lantern', { fort: two('arrowT') }],
-    [7.4, 'scorpion',    'scorpion dust camel rider archer flamer spear cannonT',     'terra lion crossT drummer', { boss: 'scorpion' }],
+    [6.2,  'dust',        'dust rider croc frog archer flamer cannonT bees',           'golem elephant yeti drummer'],
+    [8.8,  '',            'dust whirl panda archer spear barn ninja arrowT',           'yeti drummer golem turtle', { rule: 'twin' }],
+    [9.6,  'camel',       'camel dust panda ninja spear archer arrowT frog',           'yeti golem lantern turtle', { rule: 'early' }],
+    [8.2,  '',            'camel croc dust frog archer spear cannonT queen',           'golem yeti elephant drummer', { rule: 'iron' }],
+    [5.9,  'terra',       'camel dust panda queen spear archer arrowT barn',           'terra yeti drummer lantern', { fort: two('arrowT') }],
+    [7.8,  'scorpion',    'scorpion dust camel rider archer flamer spear cannonT',     'terra lion crossT drummer', { boss: 'scorpion' }],
     // 下龙湾
-    [8.2, 'fisher',      'fisher barn croc frog camel mage iceT archer',              'turtle lantern phoenix lion'],
-    [7.8, '',            'fisher frog scorpion archer spear queen wave iceT',         'turtle terra thunder phoenix', { rule: 'rich' }],
-    [8.2, 'puffer',      'fisher puffer barn croc frog camel mage iceT',              'turtle lantern phoenix lion', { fort: two('iceT') }],
-    [8.2, '',            'puffer fisher ninja archer panda whirl cannonT spear',      'terra clone dragon elephant', { rule: 'early' }],
-    [8.4, 'pirate',      'pirate fisher puffer whirl croc archer queen cannonT',      'turtle thunder crossT yeti', { rule: 'twin' }],
-    [7.6, 'octopus',     'pirate fisher puffer wave croc archer queen cannonT',       'octopus turtle thunder crossT', { boss: 'octopus' }],
+    [7.8,  'fisher',      'fisher barn croc frog camel queen iceT archer',             'turtle yeti phoenix drummer'],
+    [4.9,  '',            'fisher frog scorpion archer spear queen barn whirl',        'turtle terra yeti phoenix', { rule: 'rich' }],
+    [5.2,  'puffer',      'fisher puffer archer croc frog camel barn iceT',            'turtle yeti phoenix lion', { fort: two('iceT') }],
+    [8.1,  '',            'puffer fisher frog archer barn whirl cannonT spear',        'terra yeti drummer elephant', { rule: 'early' }],
+    [7.6,  'pirate',      'pirate fisher puffer whirl croc archer queen cannonT',      'turtle thunder crossT yeti', { rule: 'twin' }],
+    [7.7,  'octopus',     'pirate fisher puffer wave croc archer queen cannonT',       'octopus turtle thunder crossT', { boss: 'octopus' }],
     // 灯城
-    [8.6, 'camp',        'camp rider panda queen flamer archer arrowT spear',         'drummer lantern elephant octopus'],
-    [8.4, '',            'camp scorpion pirate archer mage panda rattan barn',        'terra drummer golem lantern', { rule: 'iron' }],
-    [8.6, 'firework',    'firework camp rider panda queen flamer archer arrowT',      'drummer lantern elephant octopus', { fort: two('arrowT') }],
-    [8.4, '',            'firework puffer camel ninja archer spear whirl iceT',       'phoenix clone lion meteor', { rule: 'rich' }],
-    [8.8, 'wealth',      'wealth archer rider firework scorpion mage panda flameT',   'dragon golem lion octopus', { rule: 'fall' }],
-    [8,   'puppet',      'wealth archer rider firework scorpion mage panda flameT',   'puppet elephant dragon drummer', { boss: 'elephant' }],
+    [7,    'camp',        'camp rider panda queen flamer archer arrowT pirate',        'drummer lantern elephant octopus'],
+    [4.2,  '',            'camp bees pirate archer mage panda rattan spear',           'terra drummer golem lantern', { rule: 'iron' }],
+    [4.7,  'firework',    'firework bees doctor panda queen flamer archer arrowT',     'drummer lantern elephant octopus', { fort: two('arrowT') }],
+    [7.5,  '',            'firework puffer camel ninja archer spear whirl iceT',       'phoenix clone lion meteor', { rule: 'rich' }],
+    [8.2,  'wealth',      'wealth archer rider firework scorpion camp panda flameT',   'dragon golem lion octopus', { rule: 'fall' }],
+    [9,    'puppet',      'wealth archer rider firework scorpion mage panda flameT',   'puppet elephant dragon drummer', { boss: 'elephant' }],
     // 鬼城
-    [8.8, 'zombie',      'zombie bees ninja camel hen croc iceT archer',              'terra clone phoenix thunder'],
-    [8.8, '',            'zombie rattan scorpion archer spear dust doctor flameT',    'drummer golem terra meteor', { rule: 'twin' }],
-    [8.6, 'monk',        'zombie monk bees ninja camel hen croc iceT',                'terra clone phoenix thunder', { rule: 'rich' }],
-    [9,   '',            'monk zombie pirate panda archer fire rocket cannonT',       'octopus yeti puppet lantern', { rule: 'iron' }],
-    [9,   'soul',        'zombie monk scorpion rattan dust spear archer flameT',      'soul meteor terra golem', { rule: 'early' }],
-    [8.2, 'yama',        'zombie monk scorpion rattan dust spear archer flameT',      'soul yama meteor terra', { boss: 'yama' }],
+    [4.9,  'zombie',      'zombie bees ninja camel barn croc iceT archer',             'terra clone phoenix puppet'],
+    [8.2,  '',            'zombie rattan scorpion archer spear dust doctor flameT',    'drummer golem terra meteor', { rule: 'twin' }],
+    [4.8,  'monk',        'zombie monk bees ninja camel hen croc iceT',                'terra clone phoenix thunder', { rule: 'rich' }],
+    [7.2,  '',            'monk zombie pirate panda archer fire rocket cannonT',       'octopus yeti puppet lantern', { rule: 'iron' }],
+    [6.6,  'soul',        'zombie monk scorpion rattan dust spear archer flameT',      'soul meteor terra golem', { rule: 'early' }],
+    [5.5,  'yama',        'zombie monk scorpion rattan dust spear archer flameT',      'soul yama meteor terra', { boss: 'yama' }],
     // 天宫
-    [9.2, 'crane',       'crane camel fire panda monk arrowT archer spear',           'octopus thunder drummer puppet'],
-    [9.2, 'skyman',      'crane skyman wealth archer scorpion puffer flameT rain',    'yama terra dragon drummer', { rule: 'twin' }],
-    [9.4, 'houyi',       'crane skyman houyi camel fire panda monk arrowT',           'octopus thunder drummer puppet', { fort: two('arrowT') }],
-    [9.4, 'peach',       'skyman houyi wealth spear archer mage ninja iceT',          'peach octopus phoenix yama', { rule: 'iron' }],
-    [9.4, 'nezha',       'skyman crane houyi wealth spear archer fisher flameT',      'nezha peach dragon puppet', { rule: 'rich' }],
-    [9,   'wukong',      'skyman crane houyi wealth monk archer fisher flameT',       'wukong nezha peach dragon', { boss: 'wukong' }],
+    [9.5,  'crane',       'crane camel frog panda monk arrowT archer camp',            'octopus terra drummer puppet'],
+    [6.8,  'skyman',      'crane skyman wealth archer scorpion puffer flameT rain',    'yama terra dragon drummer', { rule: 'twin' }],
+    [4.6,  'houyi',       'crane skyman houyi doctor fire panda monk arrowT',          'octopus thunder drummer puppet', { fort: two('arrowT') }],
+    [7.8,  'peach',       'skyman houyi wealth spear archer mage ninja iceT',          'peach octopus phoenix yama', { rule: 'iron' }],
+    [6.2,  'nezha',       'skyman crane houyi wealth spear archer fisher flameT',      'nezha peach dragon puppet', { rule: 'rich' }],
+    [5,    'wukong',      'skyman crane houyi wealth monk archer fisher flameT',       'wukong nezha peach dragon', { boss: 'wukong' }],
   ].map(([wit, win, normal, elite, more = {}], i) => { const map = Math.floor(i / SIX) * 2 + (i % SIX > 2 ? 2 : 1), M = MAPS[map - 1]; return { map, scene: M.scene, lv: (i >> 1) + 1, wit, win: win ? win.split(' ') : [], cards: (normal + ' ' + elite).split(' '), fort: more.fort || null, rule: more.rule || (more.fort ? 'fort' : ''), boss: more.boss ? { type: more.boss } : null, rocks: M.rocks, wild: M.wild }; });
   /* 特别规则。iron 铁甲小兵：对面小兵的血是几倍，twin 两边的小兵都多一倍，fall 流星雨：每几秒掉一次石头，rich 对面的大米快几倍，early 高级卡一开始就能用，fort 对面开局就有塔 */
-  const RULE = { iron: 1.8, fall: 15, rich: 1.2 };
-  /* 大王。at：几秒以后出来，gap：每几秒放一次技能，prize：打倒它拿几个大米，size：个子大几倍（最大 fat），slow：走路是平时的几成，burn：神龙烧掉它几成血。
+  const RULE = { iron: 1.25, fall: 15, rich: 1.08 };
+  /* 大王。at：几秒以后出来，gap：每几秒放一次技能，prize：打倒它拿几个大米，size：个子大几倍（最大 fat），pace：走多快，十个都一样，burn：神龙烧掉它几成血。
      who：[多少血, 比同样的士兵疼几倍, 什么技能, 技能多大一片]（1 级的时候。对面几级，就跟着变强几倍） */
-  const BOSS = { at: 60, gap: 9, prize: 8, size: 1.5, fat: 25, slow: 0.72, burn: 0.12, who: {
-    panda: [11000, 1.2, 'whirl', 74], croc: [11000, 1.1, 'wave', 66], lion: [12000, 1.2, 'stomp', 78], yeti: [12000, 1.2, 'frost', 88], golem: [13000, 1.2, 'lava', 62], scorpion: [12000, 1.5, 'dust', 74], octopus: [13000, 1.2, 'sticky', 66], elephant: [14000, 1.3, 'stomp', 84], yama: [13000, 1.2, 'soul', 96], wukong: [13000, 1.3, 'peach', 60] } };
+  const BOSS = { at: 60, gap: 9, prize: 8, size: 1.5, fat: 25, pace: 17, burn: 0.12, who: {
+    panda: [11000, 1.2, 'whirl', 74], croc: [11000, 1.1, 'wave', 66], lion: [13000, 1.3, 'stomp', 78], yeti: [12000, 1.2, 'frost', 88], golem: [13000, 1.2, 'lava', 62], scorpion: [13500, 1.7, 'dust', 74], octopus: [11500, 1.1, 'sticky', 66], elephant: [14000, 1.3, 'stomp', 84], yama: [6500, 0.65, 'soul', 80], wukong: [4500, 0.5, 'peach', 50] } };
   /* 看广告拿的：REVIVE 复活（大本营剩几成血，家门口从哪里算起，多几个大米，几秒打不死），DROPS 空投（几个大米，回几成血），BOON 开局带的（多几个大米） */
   const REVIVE = { hp: 0.35, home: 960, rice: 8, gold: 4 }, DROPS = { rice: 10, heal: 0.5 }, BOON = { rice: 10 };
   /* 新地图自己的事情，两边一样，谁也不吃亏。
@@ -662,7 +662,7 @@ const SIM = (() => {
   /* 铜钱。need：打第 n 关的时候，把 12 张卡和自己都再升一级要多少钱。赢一局给它的一成多，看几颗星；输了也给一点，拆的塔越多越多；
      第一次打赢另外多给，没有新卡的关是宝箱，给得更多。worth：现在赢一局大概值多少，看广告、转盘、签到、金库都按它算 */
   const need = n => { const at = i => UPCOST[i] * DECK.normal + UPCOST[i] * DECK.elite + MECOST[i], q = Math.min(TOPLV - 2, (n - 1) / 2), i = Math.floor(q); return 160 + at(i) + (at(Math.min(TOPLV - 2, i + 1)) - at(i)) * (q - i); }, five = v => Math.max(5, Math.round(v / 5) * 5);
-  const PAY = { win: 0.09, star: 0.02, lose: 0.04, tower: 0.015, first: 0.24, chest: 0.42 };
+  const PAY = { win: 0.09, star: 0.02, lose: 0.04, tower: 0.012, first: 0.24, chest: 0.42 };
   const pay = (n, won, stars, score, first) => five(need(n) * (won ? PAY.win + stars * PAY.star : PAY.lose + score * PAY.tower)) + (first ? five(need(n) * (LEVELS[n - 1].win.length ? PAY.first : PAY.chest)) : 0), worth = n => five(need(n) * (PAY.win + 2 * PAY.star));
   const FIRE_AT = [0.5, 0.85, 1.2], RUN = 70,                                               // 骑兵跑多远算冲起来
     HOP = 0.42, WAVE = { speed: 300, time: 0.66 };                                             // 青蛙一跳几秒；大浪多快、推几秒
@@ -965,8 +965,8 @@ const SIM = (() => {
       if (key === 'stomp') { this.ev('quake', { x: u.x, y: u.y, r }); for (const q of this.blast(u.x, u.y, r, 200 * k, u.side, u.type, false, 0.5)) this.dizzy(q, 1.4); }
       else if (key === 'frost') { this.ev('icy', { x: u.x, y: u.y, r }); for (const q of this.blast(u.x, u.y, r, 130 * k, u.side, u.type, true, 0.5)) this.freeze(q, 4); }
       else if (key === 'wave') put(key, u.x, u.y);
-      else if (key === 'soul') put(key, u.x, u.y, { copy: 0.6 });
-      else if (key === 'peach') put(key, u.x, u.y, { hold: 3 });
+      else if (key === 'soul') put(key, u.x, u.y, { copy: 0.4 });
+      else if (key === 'peach') put(key, u.x, u.y, { hold: 2 });
       else put(key, t.x, t.y);
     }
 
@@ -1032,7 +1032,7 @@ const SIM = (() => {
       }
       if (u.d.hook) { u.fix -= dt; if (u.fix <= 0) u.fix = this.hook(u) ? u.d.hook[1] : 0.2; }
       if (u.d.charm) { u.fix -= dt; if (u.fix <= 0) u.fix = this.charm(u) ? u.d.charm[1] : 0.25; }
-      if (u.d.call) { u.fix -= dt; if (u.fix <= 0 && u.tgt) { u.fix = u.d.call[2]; this.summon(u); } }
+      if (u.d.call) { u.fix -= dt; if (u.fix <= 0 && u.tgt) { u.fix = u.d.call[2] * (u.boss ? 2 : 1); this.summon(u); } }
       if (u.d.trail) { u.fix -= dt; if (u.fix <= 0 && u.run > 12) { const [n, r, hold] = u.d.trail; u.fix = 0.32; this.spells.push({ key: 'trail', side: u.side, x: u.x - u.fx * 6, y: u.y - u.fy * 6, t: 0, n: 0, r, dmg: n * u.dmg / u.d.dmg, hold }); } }      // 哪吒跑过的地方留下火
       if (u.d.guard) { u.fix -= dt; if (u.fix <= 0) { u.fix = 0.3; for (const t of this.units) if (t !== u && t.side === u.side && !t.bld && !t.dead && hyp(t.x - u.x, t.y - u.y) - t.r <= u.d.reach) t.safe = 0.45; } }
       if (u.d.mend) { u.fix -= dt; if (u.fix <= 0) { u.fix = 0.5; this.mend(u); } }
@@ -1224,7 +1224,7 @@ const SIM = (() => {
     }
 
     move(u, goal, dt, lane) {
-      const [wx, wy] = this.way(u, goal, lane), sp = u.hen > 0 ? 17 : u.d.speed * (u.boss ? BOSS.slow : 1) * this.map.pace * (u.haste > 0 ? UNITS.drummer.beat[1] : 1) * (u.chill > 0 ? 0.6 : 1) * (u.d.charge && u.run > RUN ? 1.35 : 1);
+      const [wx, wy] = this.way(u, goal, lane), sp = u.hen > 0 ? 17 : (u.boss ? BOSS.pace : u.d.speed) * this.map.pace * (u.haste > 0 ? UNITS.drummer.beat[1] : 1) * (u.chill > 0 ? 0.6 : 1) * (u.d.charge && u.run > RUN ? 1.35 : 1);
       let dx = wx - u.x, dy = wy - u.y, l = hyp(dx, dy) || 1; if (l < 4 && this.flood && !u.fly) return;
       dx /= l; dy /= l;
       if (!u.fly && u.ghost <= 0) {
@@ -1751,7 +1751,7 @@ const SIM = (() => {
     if (d) {
       if (!d.trap) put('hp', Math.round(d.hp * k));
       if (d.heal) put('heal', Math.round(d.dmg * k)); else if (d.dmg) put('dmg', Math.round(d.dmg * k * (d.ramp ? d.ramp[1] : 1)));
-      if (d.farm) put('rice', +(d.farm * crop(k) * Math.floor(d.life / d.rate)).toFixed(1));
+      if (d.farm) put('rice', +(d.farm * crop(k) * Math.floor(d.life / d.rate)).toFixed(2));
     } else {
       if (c.dmg) put(c.ally ? 'heal' : 'dmg', Math.round(c.dmg * k));
       if (c.hold) put('sec', +(c.hold * last(lv)).toFixed(2)); if (c.most) put('most', c.most); if (c.copy) put(c.span ? 'back' : 'copy', Math.round(share(c, lv) * 100));
@@ -3938,7 +3938,7 @@ const ART = (() => {
    中转是公开的，所以每句话都用链接里的钥匙锁上（AES-GCM），房间的地址也是算出来的乱码。以后有了自己的服务器，只要换 RELAYS。 */
 const NET = (() => {
   'use strict';
-  const VER = 'ce813e6a';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
+  const VER = '5be3a161';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
   const RELAYS = ['wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
   const DEAD = 7000, OLD = -1e9;                                         // 多久没声音，就当对方断线了
   const enc = new TextEncoder(), dec = new TextDecoder(), now = () => performance.now(), G = globalThis;
@@ -4385,7 +4385,7 @@ const ADS = (() => {
 const HOME = (() => {
   'use strict';
   const { LEVELS, SIX, BOON, TOPLV } = SIM, SPOT = [[24, 95], [75, 92], [50, 71], [26, 56], [76, 47], [50, 17]], FOOT = 26;      // 六关站在路上的哪里（百分之几，最下面留 FOOT 像素给星星）
-  const SIDE = ['sign', 'wheel', 'vault', 'tasks'], BOONS = ['towers', 'rice', 'early'], HOURS = 8, RATE = 0.4;            // 金库：最多存几小时，一小时存“赢一局”的几成
+  const SIDE = ['sign', 'wheel', 'vault', 'tasks'], BOONS = ['towers', 'rice', 'early'], HOURS = 8, RATE = 0.25;            // 金库：最多存几小时，一小时存“赢一局”的几成
   const ODDS = [18, 16, 20, 12, 12, 8, 10, 4], GOAL = [['play', 3], ['win', 2], ['up', 5]];
   function boot(ui) {
     const { $, T, num, tap, snd, store, camp, save, stat, again, make, minis, ads, calm, sheet, LOCK, COIN } = ui, areas = LEVELS.length / SIX, tag = s => `<span class="ad">${s == null ? T('adTag') : s}</span>`;
