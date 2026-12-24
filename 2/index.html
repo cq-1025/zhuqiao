@@ -77,6 +77,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 .card.shut .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1.3;color:var(--gold)}
 .card.shut .lk svg{width:24px;height:24px;fill:currentColor;margin-bottom:3px}
 .card.shut .lk small{display:block;font-size:11px;font-weight:500;color:var(--dim)}
+.card.half .ct{background:#e2f7c4;border-color:#5f9a35;color:#2f5a12}.card.half::after{content:attr(data-half);position:absolute;right:-5px;top:-9px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:800;line-height:17px;white-space:nowrap;color:#fff;background:linear-gradient(#7fb83f,#4a8a20);box-shadow:0 1px 0 #2b5510}.card.half .lvn{top:9px}
 .card.pop{animation:gold .6s 3}
 @keyframes gold{0%{transform:none}35%{transform:scale(1.13);box-shadow:0 0 0 4px #fff4da,0 0 30px 8px #ffd257}100%{transform:none}}
 #rice{position:relative;display:flex;align-items:center;gap:7px;margin-top:8px}
@@ -119,6 +120,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 .pill{display:flex;align-items:center;height:36px;padding:0 5px 0 11px;border-radius:18px;font-size:15px;background:#1b0b08e0;box-shadow:inset 0 0 0 1.5px var(--gold)}.pill b{display:block;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}#pMe b::first-letter{text-transform:uppercase}.pill .ad{margin-left:7px}.pill .ad[hidden]+*,.pill:has(.ad[hidden]){padding-right:12px}
 .ad{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:3px 8px 3px 7px;border-radius:10px;font-size:12px;font-weight:800;line-height:1.35;white-space:nowrap;color:#fff;background:linear-gradient(#5aa6ff,#2467dd);box-shadow:0 2px 0 #143f94}
 .ad::before,.adb>b::before{content:"";flex:none;border:solid #0000;border-width:.38em 0 .38em .66em;border-left-color:#fff}
+.ad.off{background:#7d6d60;color:#efe3d0;box-shadow:none}.ad.off::before{display:none}
 .adb{display:block;width:min(300px,100%);padding:10px 14px;border-radius:15px;text-align:center;color:#fff;background:linear-gradient(#5aa6ff,#2467dd);box-shadow:0 4px 0 #143f94}.adb>b{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;font-weight:800;line-height:1.35}.adb small{font-size:13px;font-weight:600;opacity:.85}.adb>small{display:block;line-height:1.25;opacity:1;white-space:nowrap}.adb>small:empty{display:none}.adb:has(>small:not(:empty))>b{line-height:1.25}.adb:active{transform:translateY(3px);box-shadow:none}
 #lang{display:flex;padding:3px;border-radius:12px;background:#160906c0}#lang button{min-width:32px;height:28px;padding:0 6px;border-radius:9px;font:700 13px/1 system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--dim)}#lang button.on{background:var(--cream);color:var(--dark)}
 #menu h1{margin:6px 0 5px;font-size:33px;line-height:1.12;letter-spacing:.06em;color:#ffe08a;text-shadow:0 2px 0 #7d2a12,0 3px 0 #7d2a12,2px 2px 0 #7d2a12,-2px 2px 0 #7d2a12,2px 0 0 #7d2a12,-2px 0 0 #7d2a12,0 -1px 0 #7d2a12,0 0 14px #0009;white-space:nowrap}
@@ -138,7 +140,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 .prize{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:end;gap:2px 7px}.prize small{grid-column:1/-1;font-size:11.5px;line-height:1.2;text-align:right;color:var(--dim)}.prize em{grid-column:2;font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}.prize em:empty{display:none}.prize .minis canvas{width:34px;height:34px}.prize.done .minis{grid-column:1/-1;justify-content:end;opacity:.55}
 #boonT{width:min(480px,100%);margin-top:7px;padding-left:2px;font-size:13.5px;line-height:1.3;text-align:left}#boonT small{margin-left:9px;font-size:12px;color:var(--dim)}
 #boons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(480px,100%);margin:5px 0 13px}
-.boon{position:relative;display:flex;flex-direction:column;align-items:center;height:82px;padding:0 3px;border-radius:14px;color:var(--dark);background:linear-gradient(#fffaf0,#f6e2b6);box-shadow:0 3px 0 #a8741f}.boon canvas{width:58px;height:58px;margin:-4px 0 -5px}.boon b{display:block;font-size:13px;line-height:1.2;white-space:nowrap}.boon span{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%)}
+.boon{position:relative;display:flex;flex-direction:column;align-items:center;height:82px;padding:0 3px;border-radius:14px;color:var(--dark);background:linear-gradient(#fffaf0,#f6e2b6);box-shadow:0 3px 0 #a8741f}.boon canvas{width:52px;height:52px;margin:-1px 0 -1px}.boon b{display:block;position:relative;font-size:13px;line-height:1.2;white-space:nowrap;text-shadow:0 0 3px #fff6e0,0 0 3px #fff6e0,0 0 3px #fff6e0}.boon span{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%)}
 .boon.on{background:linear-gradient(#f0ffd9,#bfe58c);box-shadow:0 3px 0 #4e7a2b,0 0 0 2.5px #a4f05c}.boon .ok{padding:3px 9px;border-radius:10px;font-size:12px;font-weight:800;line-height:1.35;white-space:nowrap;color:#fff;background:linear-gradient(#6fb33c,#4e8a24);box-shadow:0 2px 0 #2f5a12}
 #menu #bPlay{width:min(480px,100%);padding:11px 10px;border-radius:18px;background:linear-gradient(#ffe07a,#f0a52a);box-shadow:0 5px 0 #a35a12,0 0 0 2px #fff3}#menu #bPlay b{font-size:24px;font-weight:900}#menu #bPlay:active{box-shadow:0 0 0 2px #fff3}#menu #bPlay.off{background:#5b4037;box-shadow:0 0 0 2px #0000}#menu #bPlay.off b{font-size:18px}
 .foot{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:8px;width:min(480px,100%);margin-top:11px}.foot button{position:relative;min-height:38px;padding:0 15px;border-radius:12px;font-size:14px;font-weight:700;white-space:nowrap;background:#45221a;box-shadow:inset 0 0 0 1.5px #8a5f24}.foot button:active{transform:translateY(2px)}
@@ -158,9 +160,20 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 #toast{position:absolute;z-index:8;left:50%;top:17%;transform:translateX(-50%);width:max-content;max-width:88%;padding:9px 18px;border-radius:16px;font-size:17px;font-weight:800;line-height:1.35;text-align:center;color:var(--dark);background:linear-gradient(#ffefb4,#f0c04a);box-shadow:0 0 0 3px #7d5313,0 8px 22px #000a;pointer-events:none}
 .pop2{animation:pop2 .4s both}@keyframes pop2{0%{opacity:0;scale:.6}60%{scale:1.08}100%{opacity:1;scale:1}}
 /* 广告：盖住整个游戏 */
-#ad{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));text-align:center;background:#120705}.adtop{display:flex;align-items:center;gap:9px}.adtop small{flex:1;font-size:13px;text-align:left;color:var(--dim)}.adtop b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;background:#ffffff1f}#adX{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffffff1f}
-.tag{padding:2px 10px;border-radius:9px;font-size:13px;font-weight:700;background:#2467dd}.adin{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;color:var(--dark);background:#fff6dc}#adC{flex:1;min-height:0;width:100%}.adin h3{padding-top:12px;font-size:27px;line-height:1.3}.adin p{padding-bottom:14px;font-size:17px}#adBar{width:calc(100% - 4px);transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(#7cc0ff,#2f77e6)}#adFor{font-size:18px;font-weight:800;line-height:1.35;color:var(--gold)}#ad.done #adFor{color:#b6ff7a}#ad.done .adtop b{background:#4e8a24}
+#ad{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));text-align:center;background:#120705}.cliptop{display:flex;align-items:center;gap:9px}.cliptop small{flex:1;font-size:13px;text-align:left;color:var(--dim)}.cliptop b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;background:#ffffff1f}#adX{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffffff1f}
+.tag{padding:2px 10px;border-radius:9px;font-size:13px;font-weight:700;background:#2467dd}.adin{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;color:var(--dark);background:#fff6dc}#adC{flex:1;min-height:0;width:100%}.adin h3{padding-top:12px;font-size:27px;line-height:1.3}.adin p{padding-bottom:14px;font-size:17px}#clipBar{width:calc(100% - 4px);transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(#7cc0ff,#2f77e6)}#adFor{font-size:18px;font-weight:800;line-height:1.35;color:var(--gold)}#ad.done #adFor{color:#b6ff7a}#ad.done .cliptop b{background:#4e8a24}
 #adQuit{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#120705cc}#adQuit .panel{display:flex;flex-direction:column;align-items:center;gap:12px}#adQuit p{font-size:18px;font-weight:700;line-height:1.4}
+/* 新手教学：全部变暗，只亮一个地方，一只大手教他点。lite：只有手和圈，不变暗 */
+#coach{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}#coach .wall{position:absolute;pointer-events:auto;touch-action:none}#coach .spot{position:absolute;box-shadow:0 0 0 4px #ffe27a,0 0 0 3000px #120705bd}#coach.lite .spot{box-shadow:0 0 0 4px #ffe27a}
+#coach .spot::after{content:"";position:absolute;inset:-4px;border:4px solid #ffe27a;border-radius:inherit;animation:halo 1.15s infinite ease-out}#coach.wide .spot::after{display:none}@keyframes halo{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.25)}}
+#coach .hand{position:absolute;width:84px;height:82px;filter:drop-shadow(0 4px 3px #0009)}#coach .hand svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:20px 4px;animation:press 1.15s infinite}#coach .hand.big{animation:big .5s}#coach .hand.swipe svg{animation:swipe 2s infinite}
+@keyframes press{0%,100%{transform:translate(13px,15px)}40%,62%{transform:none}50%{transform:scale(.92)}}@keyframes swipe{0%{opacity:0;transform:translateY(90px)}15%{opacity:1;transform:translateY(90px)}65%{opacity:1;transform:translateY(-100px)}80%,100%{opacity:0;transform:translateY(-100px)}}@keyframes big{40%{scale:1.35}}
+#coach .num{position:absolute;display:grid;place-items:center;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;font:900 23px/1 system-ui,-apple-system,sans-serif;color:#fff;background:#e2371c;box-shadow:0 0 0 3px #fff,0 3px 8px #000a;animation:pop2 .45s .5s both}#coach .num+.num{animation-delay:1s}#coach .num+.num+.num{animation-delay:1.5s}
+#coach .bub{position:absolute;left:50%;display:grid;grid-template:auto 1fr/62px minmax(0,1fr);column-gap:12px;width:min(350px,calc(100% - 20px));padding:12px 14px 9px;border-radius:20px;transform:translateX(-50%);pointer-events:auto;text-align:left;color:var(--dark);background:linear-gradient(#fffaf0,#f8e6bd);box-shadow:0 0 0 3px #e7b84f,0 8px 24px #000b}#coach .bub canvas{grid-row:1/3;width:62px;height:62px;border-radius:16px;background:radial-gradient(#fff,#ecd39a)}
+#coach .bub b{display:block;font-size:21px;font-weight:900;line-height:1.28;text-wrap:balance}#coach .bub p{margin-top:3px;font-size:15.5px;font-weight:600;line-height:1.4;color:#6b4526;text-wrap:pretty}#coach .go{grid-column:1/3;padding-top:6px;font-style:normal;font-size:16px;font-weight:800;text-align:center;color:#2467dd;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.35}}
+#coach .feet{grid-column:1/3;display:flex;align-items:center;justify-content:space-between;padding-top:7px}#coach .pips{display:flex;gap:6px}#coach .pips i{width:10px;height:10px;border-radius:50%;background:#d9c08d}#coach .pips i.ok{background:#6fb33c}#coach .pips i.on{background:#ff8a2a;box-shadow:0 0 0 3px #ff8a2a55}#bSkip{min-height:34px;margin:-4px -6px -4px 0;padding:0 8px;font-size:14px;font-weight:700;color:#8a5f24;text-decoration:underline}
+#coach.lite .bub{display:block;width:max-content;max-width:calc(100% - 20px);padding:9px 17px 10px;pointer-events:none;text-align:center}#coach.lite .bub b{font-size:18px}#coach.lite .bub p{font-size:15px}#coach.lite .bub canvas{display:none}
+@media (prefers-reduced-motion:reduce){#coach *,#coach .spot::after{animation:none!important}}
 /* 打仗的时候：空投、大王的血 */
 #air{position:absolute;left:6px;top:7px;display:flex;flex-direction:column;align-items:center;width:66px;padding:0 2px 9px;border-radius:14px;color:var(--dark);background:linear-gradient(#fffaf0,#f6e2b6);box-shadow:0 0 0 2px #2467dd,0 3px 10px #0008}#air canvas{width:44px;height:44px}#air b{font-size:11.5px;line-height:1.15}#air .ad{position:absolute;bottom:-11px;padding:2px 7px 2px 6px;font-size:11.5px}.aim #air{opacity:.25;pointer-events:none}#boss:not([hidden])~#alert{top:46px}#air:not([hidden])~#alert{top:98px}
 #boss{position:absolute;left:50%;top:7px;width:max-content;padding:1px 11px;border-radius:12px;transform:translateX(-50%);background:#2a1410c8;pointer-events:none}#boss b{display:block;font-size:13px;line-height:1.6;white-space:nowrap;color:var(--gold)}#boss div{display:none}#boss.on{width:min(200px,46%);padding:2px 9px 7px;background:#4a120be0;box-shadow:0 0 0 2px #e7b84f}#boss.on b{color:#ffd9b0;text-align:center}#boss.on div{display:block;position:relative;height:9px;border-radius:5px;background:#160906;overflow:hidden}#boss i{position:absolute;inset:1.5px;border-radius:4px;background:linear-gradient(#ff8a5c,#e2371c);transform-origin:0 50%}
@@ -231,7 +244,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 .grid button.on{box-shadow:0 0 0 2.5px var(--foreground,var(--cream))}
 .grid canvas{display:block;width:100%;height:100%}
 #cards{justify-content:flex-start;overflow:auto;touch-action:pan-y;background:#2a1410f7}
-#cards h2{font-size:26px}#cards .rules{width:min(400px,100%)}#cards{padding-bottom:12px}#bBack{position:sticky;bottom:0;flex:none;box-shadow:0 4px 0 #7d5313,0 2px 12px 18px #2a1410}
+#cards h2{font-size:26px}#bTeach{flex:none;width:auto;padding:8px 24px;border-radius:14px}#bTeach b{font-size:17px}#cards .rules{width:min(400px,100%)}#cards{padding-bottom:12px}#bBack{position:sticky;bottom:0;flex:none;box-shadow:0 4px 0 #7d5313,0 2px 12px 18px #2a1410}
 #guide{display:none;flex:0 1 336px;min-width:0;padding:14px 3px;overflow:auto;color:var(--foreground,var(--cream))}
 #guide h2{font-size:17px;font-weight:700;margin-bottom:10px}#guide h2 small{font-size:12px;font-weight:500;margin-left:8px;color:var(--muted-foreground,var(--dim))}#guide .rules{margin-bottom:9px;font-size:13.5px;gap:2px;line-height:1.42}#guide .grid{margin-bottom:12px}#guide .grid+h2,#guide .rules+h2{margin-bottom:7px}
 #info{min-height:70px;padding:9px 12px;border-radius:10px;background:var(--muted,#ffffff12);color:var(--foreground,var(--cream))}#info b{font-size:15px}#info em{font-style:normal;font-weight:600;font-size:13px;opacity:.75;margin-left:6px}#info p{font-size:13.5px;line-height:1.45;text-wrap:pretty}
@@ -253,8 +266,8 @@ html[lang=vi] .card .lvn{font-size:10px}html[lang=vi] .dk b{font-size:15px}html[
 @media(max-width:860px) and (max-height:790px){html[lang=vi] #guide .keys{display:none}}
 @media(max-width:385px){.w{display:none}html[lang=vi] .sq em{font-size:9.5px}html[lang=vi] .node.king span{padding:2px 8px;gap:4px;font-size:11.5px}html[lang=vi] .card .nm{font-size:10px;letter-spacing:-.03em}html[lang=vi] .card.elite .nm{letter-spacing:-.05em}html[lang=vi] :is(#bShut,#bOut) span{font-size:0}.dk{gap:8px;padding:7px 11px}.dk .minis,.prize .minis{gap:3px}.dk .minis{height:31px}.dk .minis canvas,.prize .minis canvas{width:31px;height:31px}}
 /* 矮的手机：挤一点，按钮才都看得到 */
-@media(max-height:700px){#end{gap:8px;padding:10px 14px}#menu h1{margin:4px 0;font-size:28px}html[lang=vi] #menu h1{margin:4px 0;font-size:22px}#pager button{height:31px}.boon{height:75px}.boon canvas{width:52px;height:52px}#menu #bPlay{padding:8px 10px}.foot button{min-height:35px}.node{--z:42px}.node.on{--z:52px}#end h2{font-size:34px}html[lang=vi] #end h2{font-size:28px}#endStars{font-size:28px}#got{padding:7px 12px 9px}#got .minis canvas{width:42px;height:42px}}
-@media(max-height:600px){#menu{padding-top:5px}#menu h1{display:none}#pager{margin-top:6px}.boon{height:67px}.boon canvas{width:44px;height:44px}#about p:not(:has(em)),#about p span{display:none}.sq span,.sq canvas{width:40px;height:40px}.sq span{margin-bottom:2px}.rail{gap:6px}.node{--z:38px}.node.on{--z:46px}.node.on b{font-size:21px}.foot{margin-top:9px}}
+@media(max-height:700px){#end{gap:8px;padding:10px 14px}#menu h1{margin:4px 0;font-size:28px}html[lang=vi] #menu h1{margin:4px 0;font-size:22px}#pager button{height:31px}.boon{height:75px}.boon canvas{width:46px;height:46px}#menu #bPlay{padding:8px 10px}.foot button{min-height:35px}.node{--z:42px}.node.on{--z:52px}#end h2{font-size:34px}html[lang=vi] #end h2{font-size:28px}#endStars{font-size:28px}#got{padding:7px 12px 9px}#got .minis canvas{width:42px;height:42px}}
+@media(max-height:600px){#menu{padding-top:5px}#menu h1{display:none}#pager{margin-top:6px}.boon{height:67px}.boon canvas{width:39px;height:39px}#about p:not(:has(em)),#about p span{display:none}.sq span,.sq canvas{width:40px;height:40px}.sq span{margin-bottom:2px}.rail{gap:6px}.node{--z:38px}.node.on{--z:46px}.node.on b{font-size:21px}.foot{margin-top:9px}}
 @media(max-width:345px){.pair.trio .big .coin{margin-left:.25em}.tops{gap:4px}.pill{padding:0 4px 0 9px;font-size:14px}.pill .ad{margin-left:5px;padding:3px 6px 3px 5px;font-size:11px;gap:4px}#lang button{min-width:27px;padding:0 4px}.row{gap:6px}.row>small{width:43px;font-size:12.5px;white-space:nowrap}.row>span{gap:7px}#mapC{width:48px;height:40px}#mapN{min-width:0;white-space:nowrap}html[lang=vi] #mapN{font-size:14px}.ar{width:38px;height:40px}#netS{font-size:10px}:is(#bShut,#bOut){padding-right:4px}html[lang=vi] .card .nm{font-size:9px}html[lang=vi] .sq em{font-size:9.5px}html[lang=vi] .node.king span{padding:2px 7px;gap:3px;font-size:11px}html[lang=vi] .node.king span b{font-size:12.5px}html[lang=vi] #self b{white-space:normal;font-size:13px;line-height:1.15}#self.two{gap:5px 5px}#bMeAd{padding:10px 7px}#self{gap:5px 7px}#self b{font-size:15px;white-space:nowrap}#bMe{min-width:0;padding:8px}#self #bMe b{font-size:14px}html[lang=vi] #about .head b{font-size:14px}html[lang=vi] #about .head span{font-size:12px}html[lang=vi] .pair .big b{font-size:14px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.card.pop,#rice.gain .bar,#rice.x3 #fast,.nope,.glow,#got,#gain .coin,.node.new:not(.on),.panel,.pop2,.cell.can .im{animation:none}.cell.can .im{box-shadow:0 0 0 3px #a4f05c}#banner.go{animation:fade 2.5s both}@keyframes fade{0%,100%{opacity:0}15%,80%{opacity:1}}}
 </style>
@@ -338,14 +351,15 @@ html[lang=vi] .card .lvn{font-size:10px}html[lang=vi] .dk b{font-size:15px}html[
       <button class="big" id="bReady"><b></b></button><button class="big" id="bFresh" hidden><b data-t="refresh"></b></button>
     </section>
     <section class="sheet" id="cards" hidden>
-      <h2 data-t="rulesT"></h2><ol class="rules"></ol>
+      <h2 data-t="rulesT"></h2><button class="big alt" id="bTeach"><b data-t="teach"></b></button><ol class="rules"></ol>
       <button class="big" id="bBack"><b data-t="back"></b></button>
     </section>
+    <section id="coach" hidden><i class="spot"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="num">1</i><i class="num">2</i><i class="num">3</i><div class="bub" aria-live="polite"><canvas width="128" height="128"></canvas><b></b><p></p><em class="go"></em><div class="feet"><span class="pips"></span><button id="bSkip" data-t="skip"></button></div></div><div class="hand"></div></section>
     <div id="toast" aria-live="polite" hidden></div>
     <section id="ad" role="dialog" hidden>
-      <div class="adtop"><span class="tag" data-t="adFake"></span><small data-t="adNote"></small><b id="adN"></b><button id="adX" data-a="adShut"><i></i></button></div>
+      <div class="cliptop"><span class="tag" data-t="adFake"></span><small data-t="adNote"></small><b id="adN"></b><button id="adX" data-a="adShut"><i></i></button></div>
       <div class="adin"><canvas id="adC"></canvas><h3 data-t="adBrand"></h3><p data-t="adLine"></p></div>
-      <div class="gauge"><i id="adBar"></i></div><p id="adFor"></p>
+      <div class="gauge"><i id="clipBar"></i></div><p id="adFor"></p>
       <div id="adQuit" hidden><div class="panel"><p data-t="adQuit"></p><button class="adb" id="adStay"><b data-t="adStay"></b></button><button class="link" id="adLeave" data-t="adLeave"></button></div></div>
     </section>
   </main>
@@ -401,7 +415,7 @@ const SIM = (() => {
     camps: [[100, 1100], [340, 1100]],
   };
   /* every：几秒涨 1 个大米，max：最多存多少，gift：丢一座外塔补多少，prize：攻破一座高地塔奖励多少，boost：[多少秒以后, 两边的大米快几倍] */
-  const RICE = { start: 5, every: 1.5, max: 20, gift: 5, prize: 5, boost: [[300, 1.5], [600, 3]] };
+  const RICE = { start: 5, every: 1.5, max: 20, gift: 5, prize: 5, boost: [[240, 2], [480, 3]] };
   /* 兵线：第一波几秒后出发，之后每几秒一波，第几波开始多一个弩兵。
      grow：每过一分钟，两边所有士兵和火雨变强多少（塔不变强，所以一定打得完）。
      rally：丢了高地塔的那条路，马上来一个超级兵帮忙反扑，以后每几波小兵再来一个，一直有。
@@ -573,90 +587,96 @@ const SIM = (() => {
   const DECK = { normal: 8, elite: 4 }, START = ['spear', 'archer', 'arrowT', 'buffalo', 'doctor', 'boomer', 'bees', 'fire', 'elephant', 'crossT', 'lantern', 'drummer'];
   /* 二十张战场：十个场景，每个场景两种样子（白天和晚上那种）。rocks：火山每几秒喷一次石头，两边都会被砸，wild：这张地图自己的事情 [什么, 每几秒一次]，看 WILD */
   const MAPS = Array.from({ length: 20 }, (_, i) => { const scene = i >> 1, v = i % 2, w = { 5: ['sand', [32, 24]], 6: ['tide', [36, 28]], 7: ['luck', [26, 20]], 8: ['ghost', [0, 0]], 9: ['glow', [26, 20]] }[scene]; return { scene, v, rocks: scene === 4 ? [24, 18][v] : 0, wild: w ? [w[0], w[1][v]] : null }; });
-  /* 六十关：十张地图，每张 SIX 关，最后一关是大王。对面每四关高一级，最后四关 15 级。
-     每一行：[对面的电脑多聪明（1 到 13，看 brain）, 第一次打赢拿到的新卡（没有就是宝箱）, 对面的 8 张普通卡, 4 张高级卡, 别的]
+  /* 六十关：十张地图，每张 SIX 关，最后一关是大王。
+     对面几级（FOE）：第 1–5 关都是 1 级。以后每四关高一级，最后四关 15 级。从第二张地图开始，大王再高一级：这里要卡关，先升级或者看广告再来。
+     每一行：[对面的电脑多聪明（0 到 13，看 brain）, 第一次打赢拿到的新卡（没有就是宝箱）, 对面的 8 张普通卡, 4 张高级卡, 别的]
      别的：rule 特别规则（看 RULE），fort 对面一开始就有的塔 [什么, x, y]（从他那边看），boss 大王是谁 */
   const SIX = 6, two = (k, mid) => [[k, 60, 742], [k, 380, 742], ...(mid ? [[mid, 220, 742]] : [])];
+  /* WEAK：第一张地图前五关，对面的塔、大本营和小兵只有平常的几成（2026-12-25：“第一个地图再简单点”，“特别第一关一定要简单”） */
+  const WEAK = [0.5, 0.65, 0.75, 0.8, 0.85], FOE = i => (i < 5 ? 1 : Math.min(TOPLV, (i >> 2) + 1 + (i > SIX && i % SIX === 5 ? 1 : 0)));
   const LEVELS = [
     // 竹林
-    [1.5,  'rider dummy', 'spear archer buffalo rider dummy arrowT boomer fire',       'elephant crossT lantern drummer'],
-    [2.2,  'cannonT',     'cannonT spear archer bees rider doctor dummy fire',         'elephant crossT lantern drummer'],
-    [3,    'rattan',      'rattan spear archer buffalo rider arrowT bees dummy',       'elephant crossT lantern drummer'],
-    [3.4,  'sticky',      'sticky boomer spear archer buffalo cannonT rider rattan',   'elephant crossT lantern drummer', { rule: 'twin' }],
-    [4.5,  'queen',       'queen archer spear rider bees rattan dummy arrowT',         'elephant crossT lantern drummer', { fort: two('arrowT') }],
-    [5.1,  'panda',       'panda archer spear queen sticky cannonT bees rider',        'elephant crossT lantern drummer', { boss: 'panda' }],
+    [0.3,   'rider dummy', 'spear archer buffalo rider dummy arrowT boomer fire',       'elephant crossT lantern drummer'],
+    [1,     'cannonT',     'cannonT spear archer bees rider doctor dummy fire',         'elephant crossT lantern drummer'],
+    [1.4,   'rattan',      'rattan spear archer buffalo rider arrowT bees dummy',       'elephant crossT lantern drummer'],
+    [1.8,   'sticky',      'sticky boomer spear archer buffalo cannonT rider rattan',   'elephant crossT lantern drummer', { rule: 'twin' }],
+    [1.8,   'queen',       'queen archer spear rider bees rattan dummy arrowT',         'elephant crossT lantern drummer', { fort: two('arrowT') }],
+    [4,     'panda',       'panda archer spear queen sticky cannonT bees rider',        'elephant crossT lantern drummer', { boss: 'panda' }],
     // 荷塘
-    [5.3,  'frog barn',   'frog barn archer spear buffalo bees arrowT rider',          'elephant crossT lantern drummer'],
-    [5.3,  'whirl',       'whirl boomer frog panda archer spear cannonT bees',         'elephant crossT lantern drummer', { rule: 'iron' }],
-    [6.7,  'rain',        'rain frog buffalo archer spear barn rattan arrowT',         'elephant crossT lantern drummer'],
-    [10.2, 'wave',        'wave frog barn queen archer buffalo arrowT panda',          'elephant crossT lantern drummer', { rule: 'early' }],
-    [3.1,  'turtle',      'frog rain archer doctor rattan boomer spear queen',         'turtle crossT lantern drummer', { fort: two('cannonT') }],
-    [8.6,  'croc',        'croc wave whirl frog archer spear rain arrowT',             'turtle crossT lantern drummer', { boss: 'croc' }],
+    [4.2,   'frog barn',   'frog barn archer spear buffalo bees arrowT rider',          'elephant crossT lantern drummer'],
+    [5.5,   'whirl',       'whirl boomer frog panda archer spear cannonT bees',         'elephant crossT lantern drummer', { rule: 'iron' }],
+    [5.2,   'rain',        'rain frog buffalo archer spear barn rattan arrowT',         'elephant crossT lantern drummer'],
+    [10.3,  'wave',        'wave frog barn queen archer buffalo arrowT panda',          'elephant crossT lantern drummer', { rule: 'early' }],
+    [3.5,   'turtle',      'frog rain archer doctor rattan boomer spear queen',         'turtle crossT lantern drummer', { fort: two('cannonT') }],
+    [4.9,   'croc',        'croc wave whirl frog archer spear rain arrowT',             'turtle crossT lantern drummer', { boss: 'croc' }],
     // 石城
-    [8.5,  'rocket mine', 'rocket mine panda archer barn cannonT queen spear',         'elephant crossT lantern drummer'],
-    [8.9,  'keg',         'keg rocket panda archer arrowT mine queen spear',           'elephant turtle lantern drummer', { rule: 'twin' }],
-    [9.4,  'flamer',      'flamer barn mine queen archer cannonT panda spear',         'elephant crossT turtle drummer', { fort: two('cannonT', 'crossT') }],
-    [9.8,  'pangolin',    'pangolin flamer rocket archer croc doctor bees cannonT',    'elephant crossT lantern drummer', { rule: 'fall' }],
-    [6.7,  'thunder',     'keg rocket flamer archer panda mine queen arrowT',          'thunder elephant crossT turtle', { rule: 'rich' }],
-    [11.5, 'lion',        'pangolin flamer barn mine queen archer cannonT panda',      'lion thunder crossT elephant', { boss: 'lion' }],
+    [7.3,   'rocket mine', 'rocket mine panda archer barn cannonT queen spear',         'elephant crossT lantern drummer'],
+    [8.9,   'keg',         'keg rocket panda archer arrowT mine queen spear',           'elephant turtle lantern drummer', { rule: 'twin' }],
+    [11.4,  'flamer',      'flamer barn mine queen archer cannonT panda spear',         'elephant crossT turtle drummer', { fort: two('cannonT', 'crossT') }],
+    [9.2,   'pangolin',    'pangolin flamer rocket archer croc doctor bees cannonT',    'elephant crossT lantern drummer', { rule: 'fall' }],
+    [7.1,   'thunder',     'keg rocket flamer archer panda mine queen arrowT',          'thunder elephant crossT turtle', { rule: 'rich' }],
+    [7,     'lion',        'pangolin flamer barn mine queen archer cannonT panda',      'lion thunder crossT elephant', { boss: 'lion' }],
     // 雪山
-    [10.1, 'wolf iceT',   'wolf iceT frog archer buffalo queen fire spear',            'elephant lantern drummer lion'],
-    [9.2,  'mage',        'mage wolf archer panda spear iceT rattan queen',            'lion thunder elephant lantern', { rule: 'iron' }],
-    [6.6,  'hen',         'hen wolf mage archer croc sticky iceT rider',               'elephant lantern thunder turtle', { rule: 'early' }],
-    [10.6, 'ninja',       'ninja wolf mage archer spear iceT hen queen',               'lion drummer lantern thunder', { fort: two('iceT') }],
-    [8,    'clone',       'ninja wolf spear archer hen mage doctor boomer',            'clone elephant lion drummer', { rule: 'twin' }],
-    [12.1, 'yeti',        'hen ninja mage iceT archer spear wolf doctor',              'yeti clone thunder lantern', { boss: 'yeti' }],
+    [7,     'wolf iceT',   'wolf iceT frog archer buffalo queen fire spear',            'elephant lantern drummer lion'],
+    [10.1,  'mage',        'mage wolf archer panda spear iceT rattan queen',            'lion thunder elephant lantern', { rule: 'iron' }],
+    [5,     'hen',         'hen wolf mage archer croc sticky iceT rider',               'elephant lantern thunder turtle', { rule: 'early' }],
+    [9.9,   'ninja',       'ninja wolf mage archer spear iceT hen queen',               'lion drummer lantern thunder', { fort: two('iceT') }],
+    [10.9,  'clone',       'ninja wolf spear archer hen mage doctor boomer',            'clone elephant lion drummer', { rule: 'twin' }],
+    [8.8,   'yeti',        'hen ninja mage iceT archer spear wolf doctor',              'yeti clone thunder lantern', { boss: 'yeti' }],
     // 火山
-    [9.3,  'flameT',      'flameT flamer archer panda barn rider queen spear',         'yeti drummer thunder elephant'],
-    [7,    'lava',        'lava flameT flamer archer panda spear whirl ninja',         'lion yeti lantern thunder', { rule: 'iron' }],
-    [9.4,  'meteor',      'flamer mage ninja archer panda fire flameT rocket',         'meteor lion lantern elephant', { rule: 'rich' }],
-    [10.1, 'phoenix',     'lava flamer archer panda barn frog mage queen',             'phoenix yeti thunder turtle', { fort: two('flameT') }],
-    [11.4, 'dragon',      'flameT flamer croc mage ninja barn archer whirl',           'dragon meteor phoenix yeti', { rule: 'early' }],
-    [9.4,  'golem',       'flameT flamer panda mage ninja barn archer lava',           'golem meteor dragon phoenix', { boss: 'golem' }],
+    [9.4,   'flameT',      'flameT flamer archer panda barn rider queen spear',         'yeti drummer thunder elephant'],
+    [6.5,   'lava',        'lava flamer rider archer panda spear keg ninja',            'lion elephant lantern thunder', { rule: 'iron' }],
+    [10.3,  'meteor',      'flamer mage ninja archer panda fire rider keg',             'meteor lion lantern elephant', { rule: 'rich' }],
+    [12.2,  'phoenix',     'lava flamer archer panda rider mage keg queen',             'phoenix lantern thunder elephant', { fort: two('arrowT') }],
+    [13,    'dragon',      'rider flamer croc mage ninja keg archer whirl',             'dragon meteor phoenix elephant', { rule: 'early' }],
+    [6.5,   'golem',       'flameT flamer panda mage ninja barn archer lava',           'golem meteor dragon phoenix', { boss: 'golem' }],
     // 沙漠
-    [7.8,  'dust',        'dust rider croc frog archer flamer cannonT bees',           'golem elephant yeti drummer'],
-    [9.9,  '',            'dust whirl panda archer spear barn ninja arrowT',           'yeti drummer golem turtle', { rule: 'twin' }],
-    [11.5, 'camel',       'camel dust panda ninja spear archer arrowT frog',           'yeti golem lantern turtle', { rule: 'early' }],
-    [10,   '',            'camel croc dust frog archer spear cannonT queen',           'golem yeti elephant drummer', { rule: 'iron' }],
-    [7.1,  'terra',       'camel dust panda queen spear archer arrowT barn',           'terra yeti drummer lantern', { fort: two('arrowT') }],
-    [11.3, 'scorpion',    'scorpion dust camel rider archer flamer spear cannonT',     'terra lion crossT drummer', { boss: 'scorpion' }],
+    [9.9,   'dust',        'dust rider croc frog archer flamer cannonT bees',           'golem elephant yeti drummer'],
+    [10.7,  '',            'dust whirl panda archer spear barn ninja arrowT',           'yeti drummer golem turtle', { rule: 'twin' }],
+    [12.3,  'camel',       'camel dust panda ninja spear archer arrowT frog',           'yeti golem lantern turtle', { rule: 'early' }],
+    [11.2,  '',            'camel croc dust frog archer spear cannonT queen',           'golem yeti elephant drummer', { rule: 'iron' }],
+    [8.8,   'terra',       'camel dust panda queen spear archer arrowT barn',           'terra yeti drummer lantern', { fort: two('arrowT') }],
+    [11,    'scorpion',    'scorpion dust camel rider archer flamer spear cannonT',     'terra lion crossT drummer', { boss: 'scorpion' }],
     // 下龙湾
-    [8.9,  'fisher',      'fisher barn croc frog camel queen iceT archer',             'turtle yeti phoenix drummer'],
-    [6.8,  '',            'fisher frog scorpion archer spear queen barn whirl',        'turtle terra yeti phoenix', { rule: 'rich' }],
-    [6.8,  'puffer',      'fisher puffer archer croc frog camel barn iceT',            'turtle yeti phoenix lion', { fort: two('iceT') }],
-    [11.4, '',            'puffer fisher frog archer barn whirl cannonT spear',        'terra yeti drummer elephant', { rule: 'early' }],
-    [10.1, 'pirate',      'pirate fisher puffer whirl croc archer queen cannonT',      'turtle thunder crossT yeti', { rule: 'twin' }],
-    [9.4,  'octopus',     'pirate fisher puffer wave croc archer queen cannonT',       'octopus turtle thunder crossT', { boss: 'octopus' }],
+    [9.8,   'fisher',      'fisher barn croc frog camel queen iceT archer',             'turtle yeti phoenix drummer'],
+    [7,     '',            'fisher frog scorpion archer spear queen barn whirl',        'turtle terra yeti phoenix', { rule: 'rich' }],
+    [10.6,  'puffer',      'fisher puffer archer croc frog camel barn iceT',            'turtle yeti phoenix lion', { fort: two('iceT') }],
+    [12,    '',            'puffer fisher frog archer barn whirl cannonT spear',        'terra yeti drummer elephant', { rule: 'early' }],
+    [11.9,  'pirate',      'pirate fisher puffer whirl croc archer queen cannonT',      'turtle thunder crossT yeti', { rule: 'twin' }],
+    [3.8,   'octopus',     'pirate fisher puffer wave croc archer queen cannonT',       'octopus turtle thunder crossT', { boss: 'octopus' }],
     // 灯城
-    [8,    'camp',        'camp rider panda queen flamer archer arrowT pirate',        'drummer lantern elephant octopus'],
-    [4.8,  '',            'camp bees pirate archer mage panda rattan spear',           'terra drummer golem lantern', { rule: 'iron' }],
-    [6.1,  'firework',    'firework bees doctor panda queen flamer archer arrowT',     'drummer lantern elephant octopus', { fort: two('arrowT') }],
-    [8.2,  '',            'firework puffer camel ninja archer spear whirl iceT',       'phoenix clone lion meteor', { rule: 'rich' }],
-    [7.7,  'wealth',      'wealth archer rider firework scorpion camp panda flameT',   'dragon golem lion octopus', { rule: 'fall' }],
-    [8.9,  'puppet',      'wealth archer rider firework scorpion mage panda flameT',   'puppet elephant dragon drummer', { boss: 'elephant' }],
+    [5.9,   'camp',        'camp rider panda queen flamer archer arrowT pirate',        'drummer lantern elephant octopus'],
+    [4.6,   '',            'camp bees pirate archer mage panda rattan spear',           'terra drummer golem lantern', { rule: 'iron' }],
+    [6.5,   'firework',    'firework bees doctor panda queen flamer archer arrowT',     'drummer lantern elephant octopus', { fort: two('arrowT') }],
+    [6.8,   '',            'firework puffer camel ninja archer spear whirl iceT',       'phoenix clone lion meteor', { rule: 'rich' }],
+    [8.6,   'wealth',      'wealth archer rider firework scorpion camp panda flameT',   'dragon golem lion octopus', { rule: 'fall' }],
+    [9,     'puppet',      'wealth archer rider firework scorpion mage panda flameT',   'puppet elephant dragon drummer', { boss: 'elephant' }],
     // 鬼城
-    [9.2,  'zombie',      'zombie bees ninja camel barn croc iceT archer',             'terra clone phoenix puppet'],
-    [6.1,  '',            'zombie rattan scorpion archer spear dust doctor flameT',    'drummer golem terra meteor', { rule: 'twin' }],
-    [4.9,  'monk',        'zombie monk bees ninja camel hen croc iceT',                'terra clone phoenix thunder', { rule: 'rich' }],
-    [8.8,  '',            'monk zombie pirate panda archer fire rocket cannonT',       'octopus yeti puppet lantern', { rule: 'iron' }],
-    [7.3,  'soul',        'zombie monk scorpion rattan dust spear archer flameT',      'soul meteor terra golem', { rule: 'early' }],
-    [6.4,  'yama',        'zombie monk scorpion rattan dust spear archer flameT',      'soul yama meteor terra', { boss: 'yama' }],
+    [10,    'zombie',      'zombie bees ninja camel barn croc iceT archer',             'terra clone phoenix puppet'],
+    [6.5,   '',            'zombie rattan scorpion archer spear dust doctor flameT',    'drummer golem terra meteor', { rule: 'twin' }],
+    [4.8,   'monk',        'zombie monk bees ninja camel hen croc iceT',                'terra clone phoenix thunder', { rule: 'rich' }],
+    [9.4,   '',            'monk zombie pirate panda archer fire rocket cannonT',       'octopus yeti puppet lantern', { rule: 'iron' }],
+    [8.3,   'soul',        'zombie monk scorpion rattan dust spear archer flameT',      'soul meteor terra golem', { rule: 'early' }],
+    [5.4,   'yama',        'zombie monk scorpion rattan dust spear archer flameT',      'soul yama meteor terra', { boss: 'yama' }],
     // 天宫
-    [10.6, 'crane',       'crane camel frog panda monk arrowT archer camp',            'octopus terra drummer puppet'],
-    [7.5,  'skyman',      'crane skyman wealth archer scorpion puffer flameT rain',    'yama terra dragon drummer', { rule: 'twin' }],
-    [5.4,  'houyi',       'crane skyman houyi doctor fire panda monk arrowT',          'octopus thunder drummer puppet', { fort: two('arrowT') }],
-    [10.8, 'peach',       'skyman houyi wealth spear archer mage ninja iceT',          'peach octopus phoenix yama', { rule: 'iron' }],
-    [9.8,  'nezha',       'skyman crane houyi wealth spear archer fisher flameT',      'nezha peach dragon puppet', { rule: 'rich' }],
-    [7.5,  'wukong',      'skyman crane houyi wealth monk archer fisher flameT',       'wukong nezha peach dragon', { boss: 'wukong' }],
-  ].map(([wit, win, normal, elite, more = {}], i) => { const map = Math.floor(i / SIX) * 2 + (i % SIX > 2 ? 2 : 1), M = MAPS[map - 1]; return { map, scene: M.scene, lv: (i >> 2) + 1, wit, win: win ? win.split(' ') : [], cards: (normal + ' ' + elite).split(' '), fort: more.fort || null, rule: more.rule || (more.fort ? 'fort' : ''), boss: more.boss ? { type: more.boss } : null, rocks: M.rocks, wild: M.wild }; });
+    [9.6,   'crane',       'crane camel frog panda monk arrowT archer camp',            'octopus terra drummer puppet'],
+    [5.9,   'skyman',      'crane skyman wealth archer scorpion puffer flameT rain',    'yama terra dragon drummer', { rule: 'twin' }],
+    [6.2,   'houyi',       'crane skyman houyi doctor fire panda monk arrowT',          'octopus thunder drummer puppet', { fort: two('arrowT') }],
+    [11.1,  'peach',       'skyman houyi wealth spear archer mage ninja iceT',          'peach octopus phoenix yama', { rule: 'iron' }],
+    [11,    'nezha',       'skyman crane houyi wealth spear archer fisher flameT',      'nezha peach dragon puppet', { rule: 'rich' }],
+    [10.5,  'wukong',      'skyman crane houyi wealth monk archer fisher flameT',       'wukong nezha peach dragon', { boss: 'wukong' }],
+  ].map(([wit, win, normal, elite, more = {}], i) => { const map = Math.floor(i / SIX) * 2 + (i % SIX > 2 ? 2 : 1), M = MAPS[map - 1]; return { map, scene: M.scene, lv: FOE(i), weak: WEAK[i] || 1, wit, win: win ? win.split(' ') : [], cards: (normal + ' ' + elite).split(' '), fort: more.fort || null, rule: more.rule || (more.fort ? 'fort' : ''), boss: more.boss ? { type: more.boss } : null, rocks: M.rocks, wild: M.wild }; });
   /* 特别规则。iron 铁甲小兵：对面小兵的血是几倍，twin 两边的小兵都多一倍，fall 流星雨：每几秒掉一次石头，rich 对面的大米快几倍，early 高级卡一开始就能用，fort 对面开局就有塔 */
   const RULE = { iron: 1.25, fall: 15, rich: 1.08 };
   /* 大王。at：几秒以后出来，gap：每几秒放一次技能，prize：打倒它拿几个大米，size：个子大几倍（最大 fat），pace：走多快，十个都一样，burn：神龙烧掉它几成血。
      who：[多少血, 比同样的士兵疼几倍, 什么技能, 技能多大一片]（1 级的时候。对面几级，就跟着变强几倍） */
-  const BOSS = { at: 60, gap: 9, prize: 8, size: 1.5, fat: 25, pace: 17, burn: 0.12, who: {
-    panda: [11000, 1.2, 'whirl', 74], croc: [11000, 1.1, 'wave', 66], lion: [13000, 1.3, 'stomp', 78], yeti: [12000, 1.2, 'frost', 88], golem: [13000, 1.2, 'lava', 62], scorpion: [13500, 1.7, 'dust', 74], octopus: [11500, 1.1, 'sticky', 66], elephant: [14000, 1.3, 'stomp', 84], yama: [6500, 0.65, 'soul', 80], wukong: [4500, 0.5, 'peach', 50] } };
-  /* 看广告拿的：REVIVE 复活（大本营剩几成血，家门口从哪里算起，多几个大米，几秒打不死），DROPS 空投（几个大米，回几成血），BOON 开局带的（多几个大米） */
-  const REVIVE = { hp: 0.35, home: 960, rice: 8, gold: 4 }, DROPS = { rice: 10, heal: 0.5 }, BOON = { rice: 10 };
+  const BOSS = { at: 120, soon: 1.5, gap: 9, prize: 8, size: 1.5, fat: 25, pace: 17, burn: 0.12, who: {
+    panda: [9000, 1, 'whirl', 74], croc: [11000, 1.1, 'wave', 66], lion: [13000, 1.3, 'stomp', 78], yeti: [12000, 1.2, 'frost', 88], golem: [13000, 1.2, 'lava', 62], scorpion: [13500, 1.7, 'dust', 74], octopus: [11500, 1.1, 'sticky', 66], elephant: [14000, 1.3, 'stomp', 84], yama: [6500, 0.65, 'soul', 80], wukong: [4500, 0.5, 'peach', 50] } };
+  /* 看广告拿的：REVIVE 复活（大本营剩几成血，家门口从哪里算起，多几个大米，几秒打不死），DROPS 空投（几个大米，回几成血），BOON 开局带的（多几个大米，两座箭塔几颗星，那张高级卡打几折）。
+     2026-12-25 用户说：开局箭塔都是一星，大米只加 5，高级卡随机只给一张，这张半价，用完以后还是要推了外塔才解锁 */
+  const REVIVE = { hp: 0.35, home: 960, rice: 8, gold: 4 }, DROPS = { rice: 10, heal: 0.5 }, BOON = { rice: 5, star: 1, half: 0.5 };
+  /* 第 slot 格的卡现在要几个大米。S.half：开局送的那张高级卡，半价（单数的进一个） */
+  const price = (S, slot) => { const k = S.hand[slot]; return k ? Math.ceil(CARDS[k].cost * (slot === 4 && S.half === k ? BOON.half : 1)) : 0; };
   /* 新地图自己的事情，两边一样，谁也不吃亏。
      sand 沙漠：起风沙 last 秒，打得远的士兵和塔只能看到几成远（dim）。tide 下龙湾：涨潮 last 秒，桥在水下面，走路的士兵过不了河。
      luck 灯城：桥上出现一个红包，谁的士兵先碰到，就拿 n 个大米。ghost 鬼城：士兵倒下以后变成小鬼，再打一会儿。
@@ -705,16 +725,16 @@ const SIM = (() => {
       this.down = [0, 1].map(() => this.map.lanes.map(() => 0));       // 每条路倒了几座塔
       this.order = [0, 1].map(() => this.map.lanes.map(() => []));     // 每条路要按顺序拆的塔
       this.rally = [0, 1].map(() => this.map.lanes.map(() => -1));     // 每条路的高地塔丢了以后，过了几波小兵（-1：还没丢）
-      const [a, b] = o.sides || []; this.sides = [this.newSide(a, o.first), this.newSide(b)];
+      const [a, b] = o.sides || []; this.sides = [this.newSide(a, o.first), this.newSide(b)]; this.sides[1].base *= o.weak || 1;
       this.addMain(0); this.addMain(1);
       for (const [k, x, y] of o.fort || []) this.make(1, k, x, this.map.H - y, { mult: this.map.tough * this.sides[1].base, power: this.map.tough * this.sides[1].base, k: this.sides[1].base });
       this.rocks = o.rocks || 0; this.rockT = this.rocks;
       const [wild, every] = o.wild || [];                              // 这张地图自己的事情。blow：现在还有几秒，spot：在哪里，packs：地上的红包，graves：刚刚倒下的士兵（招魂用）
       this.wild = wild || null; this.every = every || 0; this.wildT = this.every * 0.8; this.blow = 0; this.tick = 0; this.spot = null; this.packs = []; this.graves = [];
       this.line = 0; this.lineT = LINE.first;
-      this.rule = o.rule || ''; this.boss = o.boss || null; this.king = null; this.saved = [0, 0];      // king：正在打的大王，saved：两边复活了几次
+      this.rule = o.rule || ''; this.boss = o.boss || null; this.king = null; this.due = BOSS.at; this.gate = -1; this.saved = [0, 0];      // king：正在打的大王，due：大王几秒的时候出来，gate：从哪条路出来（-1 随机），saved：两边复活了几次
       if (this.rule === 'fall') { this.rocks = RULE.fall; this.rockT = this.rocks; } if (this.rule === 'rich') this.sides[1].rich = RULE.rich; if (this.rule === 'early') this.unlock();
-      const b1 = o.boost || {}; if (b1.towers) for (const x of [60, this.map.W - 60]) this.stars(this.make(0, 'arrowT', x, 742, { k: this.sides[0].base }), 3); if (b1.rice) this.sides[0].rice = Math.min(RICE.max, this.sides[0].rice + b1.rice); if (b1.early) { this.open(0); if (!this.stage) this.ev('unlock', { keys: this.elites(0), all: [this.elites(0), []], only: true }); }
+      const b1 = o.boost || {}; if (b1.towers) for (const x of [60, this.map.W - 60]) this.stars(this.make(0, 'arrowT', x, 742, { k: this.sides[0].base }), BOON.star); if (b1.rice) this.sides[0].rice = Math.min(RICE.max, this.sides[0].rice + b1.rice); if (b1.early) this.treat(0);
     }
 
     shuffle(d) { for (let i = d.length - 1; i > 0; i--) { const j = (this.rand() * (i + 1)) | 0; [d[i], d[j]] = [d[j], d[i]]; } return d; }
@@ -725,7 +745,7 @@ const SIM = (() => {
       const at = {}, man = k => CARDS[k].kind === 'unit' && !UNITS[CARDS[k].unit].bld; for (const k of cards) at[k] = typeof lv === 'number' ? lv : lv[k] || 1;
       const own = me || (typeof lv === 'number' ? lv : Math.max(...cards.map(k => at[k]))), d = cards.filter(k => !CARDS[k].tier);
       if (!first) do this.shuffle(d); while (d.slice(0, 4).filter(man).length < Math.min(2, d.filter(man).length));
-      return { cards, lv: at, me: own, base: grow(own), rice: RICE.start, rich: 1, ready: false, hand: d.slice(0, 4).concat(null), queue: d.slice(4), elite: [], loan: false, regen: 1, score: 0, played: 0, kills: 0, use: {}, dealt: {} };
+      return { cards, lv: at, me: own, base: grow(own), rice: RICE.start, rich: 1, ready: false, hand: d.slice(0, 4).concat(null), queue: d.slice(4), elite: [], loan: false, half: null, regen: 1, score: 0, played: 0, kills: 0, use: {}, dealt: {} };
     }
     lvOf(side, key) { const S = this.sides[side]; return S.lv[key] || S.me; }
 
@@ -736,11 +756,13 @@ const SIM = (() => {
     }
     elites(i) { return this.sides[i].cards.filter(k => CARDS[k].tier); }
     /* 这一边的高级卡能用了 */
-    open(i) { const S = this.sides[i]; if (S.ready) return; S.ready = true; S.elite = this.shuffle(this.elites(i)); S.hand[4] = S.elite.shift() || null; }
+    open(i) { const S = this.sides[i]; if (S.ready) return; S.ready = true; S.elite = this.shuffle(this.elites(i)).filter(k => k !== S.half); if (!S.half) S.hand[4] = S.elite.shift() || null; }
+    /* 开局看广告拿的：随机一张高级卡，半价，用一次就没有了。别的高级卡还是要等外塔倒了（“高级卡先开”的关已经开着，就把手上那一张变成半价） */
+    treat(i) { const S = this.sides[i]; if (!S.ready) S.hand[4] = this.shuffle(this.elites(i))[0]; S.half = S.hand[4]; this.ev('treat', { side: i, key: S.half }); }
     unlock() {
       if (this.stage) return;
-      this.stage = 1; const old = this.sides[0].ready; this.open(0); this.open(1);
-      this.ev('unlock', { keys: this.elites(0), all: [this.elites(0), this.elites(1)], old });
+      this.stage = 1; this.open(0); this.open(1);
+      this.ev('unlock', { keys: this.elites(0), all: [this.elites(0), this.elites(1)] });
     }
 
     addMain(s) {
@@ -835,10 +857,10 @@ const SIM = (() => {
       if (!c) return 'locked';
       const at = this.resolve(side, key, x, y);
       if (!at.ok) return at.why;
-      if (S.rice < c.cost) return 'rice';
-      S.rice -= c.cost; S.played++; S.use[key] = (S.use[key] || 0) + 1;
+      const cost = price(S, slot); if (S.rice < cost) return 'rice';
+      S.rice -= cost; S.played++; S.use[key] = (S.use[key] || 0) + 1;
       const q = slot === 4 ? S.elite : S.queue;
-      S.hand[slot] = q.shift() || null; if (key === 'dragon' && S.loan) S.loan = false; else q.push(key);      // 破高地送的神龙，只能用一次
+      S.hand[slot] = q.shift() || null; if (key === 'dragon' && S.loan) S.loan = false; else if (slot < 4 || S.ready) q.push(key); if (slot === 4 && S.half === key) S.half = null;      // 破高地送的神龙、开局送的半价卡，只能用一次
       if (c.kind === 'spell') this.spells.push({ key, side, lane: at.x, x: key === 'dragon' ? M.W / 2 : at.x, y: key === 'dragon' ? (side ? M.H - DRAGON.from : DRAGON.from) : at.y, t: lead(key, early), n: 0, r: c.radius, dmg: c.dmg * m, hold: (c.hold || 0) * last(lv), copy: share(c, lv), done: new Set() });
       else if (at.up) this.upgrade(at.up);
       else if (at.fix) { at.fix.hp = at.fix.max; this.ev('up', { x: at.x, y: at.y, lvl: 0, side }); }
@@ -948,13 +970,13 @@ const SIM = (() => {
       });
     }
 
-    /* 大王：到了时间从对面的营地出来，选一条路一直往前走。每隔几秒，旁边有我们的人就放一次技能 */
+    /* 大王：2 分钟以后从对面的营地出来，选一条路一直往前走。先推倒对面的高地，它就马上从那条路出来。每隔几秒，旁边有我们的人就放一次技能 */
     court(dt) {
       const M = this.map, u = this.king;
       if (!u) {
-        if (this.crowned || this.time < BOSS.at) return; this.crowned = true;
-        const { type, hp = 1, dmg = 1 } = this.boss, [life, hurt] = BOSS.who[type], lane = (this.rand() * M.lanes.length) | 0, [x, y] = M.camps[lane], b = this.sides[1].base;
-        const q = this.king = this.make(1, type, x, M.H - y, { wait: 1.5, lane, mult: b * life * hp / UNITS[type].hp, power: b * hurt * dmg, k: b }); Object.assign(q, { boss: true, kin: b, spell: 4, r: Math.min(BOSS.fat, q.d.r * BOSS.size) }); this.ev('king', { x: q.x, y: q.y, type, lane }); return;
+        if (this.crowned || this.time < this.due) return; this.crowned = true;
+        const { type, hp = 1, dmg = 1 } = this.boss, [life, hurt] = BOSS.who[type], lane = this.gate < 0 ? (this.rand() * M.lanes.length) | 0 : this.gate, [x, y] = M.camps[lane], b = this.sides[1].base;
+        const q = this.king = this.make(1, type, x, M.H - y, { wait: 1.5, lane, mult: b * life * hp / UNITS[type].hp, power: b * hurt * dmg, k: b }); Object.assign(q, { boss: true, kin: b, spell: 4, r: Math.min(BOSS.fat, q.d.r * BOSS.size) }); this.ev('king', { x: q.x, y: q.y, type, lane, mad: this.gate >= 0 }); return;
       }
       if (u.wait > 0 || u.hen > 0 || u.stun > 0 || u.daze > 0 || u.blind > 0) return;
       u.spell -= dt; if (u.spell > 0) return; u.spell = 0.5;
@@ -1385,7 +1407,7 @@ const SIM = (() => {
       this.sides[foe].score++;
       if (t.main === 'base') return this.finish(foe);
       this.down[t.side][t.lane]++;
-      if (t.main === 'outer') this.fallen(t); else { this.big(t.side, t.lane); this.arm(foe); }
+      if (t.main === 'outer') this.fallen(t); else { this.big(t.side, t.lane); this.arm(foe); if (this.boss && t.side && !this.crowned && this.time + BOSS.soon < this.due) { this.due = this.time + BOSS.soon; this.gate = t.lane; } }      // 对面的高地倒了：大王马上来
     }
 
     fly(dt) {
@@ -1504,6 +1526,7 @@ const SIM = (() => {
 
   /* 电脑对手。atk：大米到多少开始进攻，save：有时候多攒这么多再打 */
   const SKILL = {
+    baby:   { regen: 0.25, think: 4,    err: 1.6, atk: 10,  save: 3, guard: 6,   combo: 0 },
     easy:   { regen: 0.47, think: 2.7,  err: 1.1, atk: 9.8, save: 3, guard: 4.2, combo: 0.15 },
     normal: { regen: 0.96, think: 0.95, err: 0.4, atk: 8.8, save: 6, guard: 1.8, combo: 0.7 },
     hard:   { regen: 1.06, think: 0.6,  err: 0.2, atk: 7.8, save: 7, guard: 0.9, combo: 1 },
@@ -1511,7 +1534,7 @@ const SIM = (() => {
     master: { regen: 1.22, think: 0.4,  err: 0.08, atk: 7.4, save: 7, guard: 0.7, combo: 1 },
   };
   /* 第几关的电脑有多聪明：从最简单慢慢变到最难 */
-  const brain = n => { const K = [[1, SKILL.easy], [4, SKILL.normal], [7, SKILL.hard], [10, SKILL.expert], [13, SKILL.master]], i = clamp(K.findIndex(q => q[0] >= n), 1, 4), [a, p] = K[i - 1], [b, q] = K[i], f = clamp((n - a) / (b - a), 0, 1), o = {}; for (const k in p) o[k] = p[k] + (q[k] - p[k]) * f; return o; };
+  const brain = n => { const K = [[0, SKILL.baby], [1, SKILL.easy], [4, SKILL.normal], [7, SKILL.hard], [10, SKILL.expert], [13, SKILL.master]], i = clamp(K.findIndex(q => q[0] >= n), 1, 5), [a, p] = K[i - 1], [b, q] = K[i], f = clamp((n - a) / (b - a), 0, 1), o = {}; for (const k in p) o[k] = p[k] + (q[k] - p[k]) * f; return o; };
   /* 用哪张卡防哪种敌人 */
   const COUNTER = {
     spear:    { spear: 1,   archer: 1.4, buffalo: 1.6, boomer: 0.6, bee: 0,   grunt: 1.1, slinger: 1.3, brute: 1.3, rider: 1.2, doctor: 1.2, elephant: 0.8, lantern: 0,   drummer: 1.2, queen: 1.1 },
@@ -1584,7 +1607,7 @@ const SIM = (() => {
       if (this.t > 0) return;
       const g = this.g, k = this.k, me = this.side, S = g.sides[me], rnd = g.rand, M = g.map, mid = M.H / 2;
       this.t = k.think * (0.7 + rnd() * 0.6);
-      const own = y => (me ? M.H - y : y), side = i => (i * 2 < M.lanes.length - 1 ? 1 : -1), H = S.hand.filter(q => q && CARDS[q].cost <= S.rice), any = list => list.filter(q => H.includes(q));
+      const own = y => (me ? M.H - y : y), side = i => (i * 2 < M.lanes.length - 1 ? 1 : -1), H = S.hand.filter((q, i) => q && price(S, i) <= S.rice), any = list => list.filter(q => H.includes(q));
       const L = M.lanes.map(() => ({ threat: 0, def: 0, n: {}, x: 0, y: 0, w: 0, mine: 0, foe: 0, front: 1e9 }));
       let tank = null;
       for (const u of g.units) {
@@ -1675,7 +1698,7 @@ const SIM = (() => {
 
     /* 法术：算一算放在哪里最值 */
     cast(S, L) {
-      const g = this.g, me = this.side, M = g.map, has = q => S.hand.includes(q) && S.rice >= CARDS[q].cost, err = this.k.err;
+      const g = this.g, me = this.side, M = g.map, has = q => S.hand.includes(q) && S.rice >= price(S, S.hand.indexOf(q)), err = this.k.err;
       if (!['fire', 'sticky', 'thunder', 'dragon', 'wave', 'hen', 'lion', 'whirl', 'rain', 'lava', 'meteor', 'clone', 'dust', 'firework', 'soul', 'peach'].some(has)) return false;
       const foes = g.units.filter(u => u.side !== me && !u.dead && u.wait <= 0 && !u.d.life && !(u.d.hide && !(u.seen > 0))), men = foes.filter(u => !u.bld), pow = q => g.might() * grow(g.lvOf(me, q)), army = g.units.filter(u => u.side === me && !u.dead && u.wait <= 0);
       const at = (key, u) => { const f = u.moving && !u.stun ? u.d.speed * 0.8 : 0, y = u.y + u.fy * f; return this.put(key, u.x + u.fx * f, me ? M.H - y : y); };
@@ -1773,7 +1796,7 @@ const SIM = (() => {
     return back;
   };
 
-  return { before, between, fall, lead, DROP, DT, SWING, LEVEL, TOPLV, UPCOST, MECOST, grow, last, MAP, RICE, LINE, UNITS, CARDS, DECK, START, LEVELS, MAPS, SIX, RULE, BOSS, REVIVE, DROPS, BOON, pay, worth, stats, FIRE_AT, DRAGON, flight, RAGE, ROCK, WILD, RUN, HOP, WAVE, SKILL, brain, Game, Bot, formation, rng, clamp, near };
+  return { before, between, fall, lead, DROP, DT, SWING, LEVEL, TOPLV, UPCOST, MECOST, grow, last, MAP, RICE, LINE, UNITS, CARDS, DECK, START, LEVELS, MAPS, SIX, RULE, BOSS, REVIVE, DROPS, BOON, price, pay, worth, stats, FIRE_AT, DRAGON, flight, RAGE, ROCK, WILD, RUN, HOP, WAVE, SKILL, brain, Game, Bot, formation, rng, clamp, near };
 })();
 </script>
 <script>
@@ -1784,8 +1807,8 @@ const LANG = (() => {
     title: '竹桥大战 2', lv: n => `第 ${n} 关`, place: ['竹林', '荷塘', '石城', '雪山', '火山', '沙漠', '下龙湾', '灯城', '鬼城', '天宫'], lvLock: n => `先打赢第 ${n} 关`, start: n => `开始第 ${n} 关`, foeLv: n => `对面 ${n} 级`, myLv: n => `我 ${n} 级`,
     span: (p, a, b) => `${p} · ${a}–${b} 关`, sceneTxt: ['拆掉对面的大本营就赢。', '青蛙会跳过河，大浪会推人。', '全是火药，别让士兵挤在一起。', '雪狼和冰塔，会让你变慢。', '火山会喷石头，两边都会被砸。', '沙尘暴一来，弓手和塔都看不远。', '涨潮的时候，走路的士兵过不了桥。', '桥上会有红包，谁先拿到，谁多 3 大米。', '倒下的士兵会变成小鬼，再打一会儿。', '桥上有金光，站进去回血，还打得快。'],
     rule: { iron: '铁甲小兵', twin: '双倍小兵', fall: '流星雨', rich: '对面大米快', early: '高级卡先开', fort: '对面有塔' }, ruleTxt: { iron: '对面的小兵穿了铁甲，血多很多。', twin: '两边的小兵都多一倍。', fall: '天上会掉石头，两边都会被砸。', rich: '对面的大米长得更快。', early: '高级卡一开始就能用，两边都一样。', fort: '对面一开始就有塔，小心。' },
-    king: { panda: '熊猫王', croc: '鳄鱼王', lion: '石狮王', yeti: '雪怪王', golem: '火石王', scorpion: '蝎子王', octopus: '章鱼王', elephant: '大象王', yama: '阎王', wukong: '孙悟空' }, kingLv: '大王', kingTxt: { panda: '会把你的士兵吸到一起打。', croc: '会推来大浪，还会一口吞人。', lion: '一声大吼，旁边的人都晕了。', yeti: '一口寒气，旁边的人都变慢。', golem: '会喷岩浆，别站在里面。', scorpion: '扬起沙子，里面的人打不到它。', octopus: '喷出墨汁，粘住你的士兵。', elephant: '一脚踩下去，旁边的人都晕了。', yama: '会叫倒下的敌人站起来。', wukong: '会变金身，几秒里打不疼。' }, kingWhen: k => `1 分钟后${k}出来，`,
-    kingIn: k => `${k}来了！`, kingS: n => `大家一起打它！打倒多 ${n} 大米`, kingDown: k => `打倒${k}了！`, kingSoon: (k, s) => `${k} ${s} 秒`,
+    king: { panda: '熊猫王', croc: '鳄鱼王', lion: '石狮王', yeti: '雪怪王', golem: '火石王', scorpion: '蝎子王', octopus: '章鱼王', elephant: '大象王', yama: '阎王', wukong: '孙悟空' }, kingLv: '大王', kingTxt: { panda: '会把你的士兵吸到一起打。', croc: '会推来大浪，还会一口吞人。', lion: '一声大吼，旁边的人都晕了。', yeti: '一口寒气，旁边的人都变慢。', golem: '会喷岩浆，别站在里面。', scorpion: '扬起沙子，里面的人打不到它。', octopus: '喷出墨汁，粘住你的士兵。', elephant: '一脚踩下去，旁边的人都晕了。', yama: '会叫倒下的敌人站起来。', wukong: '会变金身，几秒里打不疼。' }, kingWhen: k => `2 分钟后${k}出来，推倒高地它马上来。它`,
+    kingIn: k => `${k}来了！`, kingS: n => `大家一起打它！打倒多 ${n} 大米`, kingMad: n => `高地倒了，它生气了！打倒多 ${n} 大米`, kingDown: k => `打倒${k}了！`, kingSoon: (k, s) => `${k} ${s}`,
     prize: '第一次打赢：', prizeDone: '已经拿过了', chest: '宝箱', coin: n => `${n} 铜钱`, short: n => (Math.floor(n / 1000) / 10).toLocaleString('en-US') + '万', look: '看规则', pause: '暂停', go: '继续', redo: '重新开始', home: '回到首页', back: '返回', next: '下一关', again: '再打一次', toCards: '去升级',
     deck: '我的卡组', deckT: '升级和换卡', change: '升级', avg: n => `平均 ${n} 级`, tab: n => `卡组 ${n}`, restT: '其他的卡', lockT: '还没有的卡', at: n => `第 ${n} 关`, upAll: '一键升级',
     up: '升级', less: n => `还差 ${n}`, full: '满级了', put: '放进卡组', out: '换掉', lvn: n => `${n} 级`, lvs: n => `${n}级`, pickIn: k => `点一张卡，换成${k}`, pickOut: k => `点一张卡，把${k}换下来`, none: '没有别的卡可以换', locked: n => `打赢第 ${n} 关就有`,
@@ -1795,7 +1818,7 @@ const LANG = (() => {
     me: '我', foe: '敌', rice: '大米', soon: '下一张', wave: s => `下波小兵 ${s} 秒`, waveBig: s => `超级兵 ${s} 秒`, shut: '高级卡<small>外塔倒了<br>解锁</small>', cost: n => `${n} 大米`, need: (k, n) => `${k}，要 ${n} 大米`, colon: '：',
     aSound: '声音开关', aMe: '我方剩下的塔', aFoe: '敌方剩下的塔', aMini: '小地图，点哪里就看哪里', aLock: '还没解锁',
     rulesT: '对战规则', tapT: '点一下看说明', keys: '按住鼠标拖动地图，或者用滚轮。<br>按 1–5 选卡，按空格暂停。',
-    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方马上来 1 个超级兵，以后每 4 波小兵再来 1 个。', '谁攻破高地，谁马上拿到神龙和 5 大米。神龙一下打掉超级兵一半血。', '每张地图第 6 关有大王：1 分钟后出来，打倒它多 8 大米。', '同样的塔放在一起就加星，最多 3 星。塔想造几座都行。', '5 分钟后大米快 1.5 倍，10 分钟后快 3 倍。士兵每分钟都会变强，塔不会。', '输赢都有铜钱，可以升级自己和卡片。卡片每升 1 级，血和伤害多一成。', '你的等级越高，你的塔、大本营和小兵越强。卡片最多和你一样高，最高 15 级。', '蓝色按钮是广告：看完马上拿到东西，中途关掉就没有。不看也能通关。'],
+    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方马上来 1 个超级兵，以后每 4 波小兵再来 1 个。', '谁攻破高地，谁马上拿到神龙和 5 大米。神龙一下打掉超级兵一半血。', '每张地图第 6 关有大王：2 分钟后出来，推倒对面的高地它马上来。打倒它多 8 大米。', '同样的塔放在一起就加星，最多 3 星。塔想造几座都行。', '4 分钟后大米快 2 倍，8 分钟后快 3 倍。士兵每分钟都会变强，塔不会。', '输赢都有铜钱，可以升级自己和卡片。卡片每升 1 级，血和伤害多一成。', '你的等级越高，你的塔、大本营和小兵越强。卡片最多和你一样高，最高 15 级。', '蓝色按钮是广告：看完马上拿到东西，中途关掉就没有。不看也能通关。'],
     names: { spear: '枪兵', archer: '弓手', buffalo: '水牛', boomer: '鞭炮手', bees: '蜂群', rider: '骑兵', doctor: '医生', dummy: '稻草人', queen: '女王', arrowT: '箭塔', cannonT: '炮塔', fire: '火雨', sticky: '糯米', elephant: '象兵', crossT: '神弩塔', lantern: '孔明灯', drummer: '鼓手', thunder: '雷电', dragon: '神龙',
       frog: '青蛙', croc: '鳄鱼', barn: '米仓', wave: '大浪', turtle: '神龟', rocket: '火箭车', keg: '炸药兵', mine: '地雷', flamer: '喷火兵', lion: '石狮子', wolf: '雪狼', mage: '冰法师', iceT: '冰塔', hen: '变小鸡', yeti: '雪怪',
       rattan: '藤甲兵', panda: '熊猫', whirl: '旋风', rain: '春雨', pangolin: '穿山甲', ninja: '忍者', flameT: '火塔', lava: '岩浆', phoenix: '凤凰', golem: '火石怪', clone: '分身', meteor: '陨石',
@@ -1813,19 +1836,23 @@ const LANG = (() => {
       camp: '放在后面，过一会儿就走出 2 个枪兵。', firework: '连着炸 10 下，打天上的疼一倍。对塔弱。', wealth: '扔金元宝。旁边有敌人倒下，你就多一点大米。', puppet: '把敌人变成自己人，每 6 秒一个。血太多的不行。', zombie: '2 人。被它打倒的敌人，变成小僵尸帮你。', monk: '远程，天上也能打。每 5 秒叫出 2 个纸人。', soul: '刚才倒在这里的自己人，又站起来打，最多 8 个。', yama: '血多。血不到 4 成的敌人，他一笔就收走。',
       crane: '会飞，背上一个弓手。怕弓手和箭塔。', skyman: '2 人。外面有金罩，前 4 下打不疼。', houyi: '很远就能打，一箭穿过一条线，天上也能打。', wukong: '很厉害。每 6 秒拔毛，变出 2 只小猴。', nezha: '跑得快，跑过的地方留下火。', peach: '圈里自己的士兵，几秒里打不死。',
     },
+    skip: '跳过教学', teach: '新手教学', coach: {
+      tap: '点一下，继续', pick: ['点这张卡', n => `左上角的 ${n}，就是要 ${n} 个大米`], put: ['再点这里，放出来！', '他们自己会走，自己会打'], goal: ['拆掉红塔：1 → 2 → 3', '3 是大本营。它倒了，你就赢！'], drag: ['手指往上滑，回到自己家', '上下滑，就能看整张地图'],
+      rice: ['大米自己会长', (n, k) => `够 ${n} 个，就能放${k}`], pick2: [(n, k) => `大米够了！点${k}`, '塔不会走。敌人走近了，它就射'], put2: ['放在路旁边', '敌人会从这条路走过来'], end: ['学会了！', '大米够了就放卡，去拆红色的塔！'],
+      more: '大米够了，再放一张卡', here: '点这里，放出来', gold: '金色的卡很厉害，点它！', grow: '点这里，自己升一级' },
     lessons: ['', '先点一张卡', '再点下面的草地，把它放出来', '上下拖动地图，可以看对面'], miniTip: '点右上角的小地图，可以直接跳过去', pick: '先点下面的一张卡', march: '小兵出发了，它们自己会往前走', grow: '每过 1 分钟，两边的士兵都会变强',
     why: { zone: '只能放在自己这边。拆了外塔，才能往前放', rice: '大米不够，等一下', locked: '一座外塔倒了，才能用高级卡', max: '这座塔正在加速', full: '这里放不下' },
     goal: '拆掉对面的大本营就赢', outerWon: l => `拆掉${'左右'[l]}路外塔！`, outerLost: l => `${'左右'[l]}路外塔丢了！`, keepWon: l => `攻破${'左右'[l]}路高地！`, keepLost: l => `${'左右'[l]}路高地丢了！`,
     front: '士兵和塔可以往前放了。', gift: n => `补你 ${n} 大米。`, fresh: '高级卡解锁！', hold: '守住高地塔！', bigFoe: n => `神龙到手，多 ${n} 大米。小心超级兵！`, bigMe: '超级兵来帮你了，快反扑！', bigWave: ['你的超级兵出发了，跟着它进攻！', '小心，对面的超级兵来了！', '两边的超级兵都出发了！'], plus: n => `+${n} 大米`, unlock: s => '高级卡来了：' + s, and: '、', erupt: '火山喷石头了！两边都会被砸', fort: '对面早就造好了塔，小心！',
     wildTip: { sand: '这里有沙尘暴：来的时候，弓手和塔都看不远。', tide: '这里会涨潮：水上来的时候，走路的过不了桥。', luck: '桥上会有红包：谁先拿到，谁多 3 大米。', ghost: '这里倒下的士兵，会变成小鬼再打一会儿。', glow: '桥上会有金光：站进去回血，还打得快。' }, wildNow: { sand: '沙尘暴来了！弓手和塔看不远了', tide: '涨潮了！等水退了再过桥', luck: '桥上有红包，快去拿！', glow: '金光来了，快站进去！' },
-    fast: { 1.5: ['大米 1.5 倍！', '长得更快了，多放卡！'], 3: ['大米 3 倍！', '放开打，爽就完了！'] },
+    fast: { 2: ['大米 2 倍！', '长得更快了，多放卡！'], 3: ['大米 3 倍！', '放开打，爽就完了！'] },
     hit: (m, l) => (m === 'base' ? '大本营' : '左右'[l] + '路' + (m === 'keep' ? '高地塔' : '外塔')) + '被打了', lvl: n => `${n} 星！`, rage: '加速！', fixed: '修好了！', toLvl: n => `加到 ${n} 星`, toFix: '修好这座塔', toRage: n => `加速 ${n} 秒`, burn: '烧这条路',
     pass: n => `第 ${n} 关过了！`, all: '六十关全过了！', lose: '输了', winS: '你拆掉了对面的大本营！', allS: '你太厉害了！', rows: ['拆掉的塔', '丢掉的塔', '打倒的敌人', '用时'],
     hints: ['等小兵到了塔下，再放水牛一起进攻。', '多看小地图，红点多的那条路要先守。', '看到蜜蜂和孔明灯，马上放弓手或者箭塔。', '让水牛走前面，弓手和医生跟在后面。', '大米存到 15 以上，再一口气进攻。', '敌人很多的时候，先用糯米粘住，再放火雨。', '丢了外塔别着急，你多 5 大米，还有高级卡。', '高地塔丢了，每 4 波小兵就来 1 个超级兵帮你。跟在它后面反扑。', '士兵多的时候放鼓手，大家打得快一倍。', '对面没有弓手的时候，放孔明灯去炸塔。', '超级兵来了，就用神龙：一下少一半血。', '卡片升不上去了？先升自己的等级。', '高级卡能带 4 张，拿到新的记得换上。', '大王来了，用塔和士兵一起打它。'],
     tryUp: '打不过？先升级自己和卡片，或者换几张卡。', lowLv: (n, m) => `对面的卡 ${n} 级，你的卡平均 ${m} 级。先升级再打！`, retry: '两座箭塔，马上再打',
-    adTag: '看广告', adUp: '升级', adCoin: '+钱', adFake: '模拟广告', adNote: '这里以后放真的广告', adBrand: '竹桥牌大米', adLine: '越吃越有力！', adFor: s => `看完拿：${s}`, adDone: '看完了！', adQuit: '现在关掉，就拿不到了', adStay: '接着看', adLeave: '关掉', adNone: '今天的次数用完了，明天再来', adLeft: n => `今天还有 ${n} 次`, adShut: '关掉广告',
-    boonT: '开局带什么？', boonS: '每样看一个广告', boon: { towers: '两座箭塔', rice: '大米 +10', early: '高级卡先用' }, boonOn: n => (n > 1 ? `带上了 ×${n}` : '带上了'), boonUse: s => `开局带了：${s}。`,
-    air: { rice: '大米 +10', dragon: '神龙', brute: '两个超级兵', heal: '全体回血' }, airT: '空投', airGot: s => `空投到了：${s}！`, old: '对面也能用高级卡了',
+    adTag: '看广告', adUp: '升级', adCoin: '+钱', adFake: '模拟广告', adNote: '这里以后放真的广告', adBrand: '竹桥牌大米', adLine: '越吃越有力！', adFor: s => `看完拿：${s}`, adDone: '看完了！', adQuit: '现在关掉，就拿不到了', adStay: '接着看', adLeave: '关掉', adNone: '今天的次数用完了，明天再来', adLater: '明天', adLeft: n => `今天还有 ${n} 次`, adShut: '关掉广告',
+    boonT: '开局带什么？', boonS: '每样看一个广告', boon: { towers: '两座箭塔', rice: '大米 +5', early: '半价高级卡' }, half: '半价', halfTip: '半价，只能用一次。', boonOn: n => (n > 1 ? `带上了 ×${n}` : '带上了'), boonUse: s => `开局带了：${s}。`,
+    air: { rice: '大米 +10', dragon: '神龙', brute: '两个超级兵', heal: '全体回血' }, airT: '空投', airGot: s => `空投到了：${s}！`,
     saveT: '大本营倒了！', saveS: '复活：大本营站起来，家门口的敌人清掉，再给你 8 大米。', saveGo: '看广告复活', saveNo: '不用了', saveW: '复活', saved: ['复活了！', '快守住大本营！'], triple: n => `铜钱 ×3 = ${n}`, tripled: '已经 ×3 了',
     signT: '每天签到', signDay: n => `第 ${n} 天`, signGet: '只领一份', sign2: '领两份', signDone: '今天领过了，明天再来', wheelT: '大转盘', wheelFree: '免费转一次', wheelAd: '再转一次', wheelEnd: '今天转完了，明天再来', wheelS: '每天免费转 1 次，看广告再转 5 次',
     vaultT: '金库', vaultS: '你不玩的时候，金库自己长钱。最多存 8 小时。', vaultGet: '直接拿', vault3: '拿 3 倍', vaultNo: '钱还在长，过一会儿再来', tasksT: '今天的任务', tasks: ['打 3 局', '打赢 2 局', '升级 5 次'], claim: '领', claimed: '领过了', ticket: '升级券', tickets: n => `升级券 ×${n}`, useTicket: n => `升级券（${n}）`, freeUp: '免费升级', gotIt: s => `拿到：${s}`, coins: n => `${n} 铜钱`,
@@ -1841,8 +1868,8 @@ const LANG = (() => {
     title: 'Đại Chiến Cầu Tre 2', lv: n => `Màn ${n}`, place: ['Rừng tre', 'Đầm sen', 'Thành đá', 'Núi tuyết', 'Núi lửa', 'Sa mạc', 'Hạ Long', 'Phố đèn', 'Thành ma', 'Thiên cung'], lvLock: n => `Phải thắng màn ${n} trước`, start: n => `Chơi màn ${n}`, foeLv: n => `Địch cấp ${n}`, myLv: n => `Ta cấp ${n}`,
     span: (p, a, b) => `${p} · Màn ${a}–${b}`, sceneTxt: ['Phá nhà chính của địch là thắng.', 'Ếch nhảy qua sông, sóng lớn đẩy lùi lính.', 'Toàn thuốc nổ, đừng để lính đứng sát nhau.', 'Sói tuyết và tháp băng làm bạn chậm lại.', 'Núi lửa phun đá, hai bên đều bị trúng.', 'Bão cát tới thì cung thủ và tháp không nhìn được xa.', 'Lúc nước lên, lính đi bộ không qua cầu được.', 'Trên cầu có bao lì xì, ai lấy trước được thêm 3 gạo.', 'Lính ngã xuống hóa thành ma nhỏ, đánh thêm một lúc.', 'Trên cầu có ánh sáng vàng, đứng vào thì hồi máu, đánh nhanh.'],
     rule: { iron: 'Lính giáp sắt', twin: 'Lính gấp đôi', fall: 'Mưa sao băng', rich: 'Địch nhiều gạo', early: 'Mở sẵn thẻ cao cấp', fort: 'Địch có tháp' }, ruleTxt: { iron: 'Lính thường của địch mặc giáp sắt, nhiều máu hơn hẳn.', twin: 'Lính thường hai bên đều đông gấp đôi.', fall: 'Đá từ trên trời rơi xuống, hai bên đều bị trúng.', rich: 'Gạo của địch ra nhanh hơn.', early: 'Dùng được thẻ cao cấp ngay từ đầu, hai bên như nhau.', fort: 'Địch có sẵn tháp từ đầu, coi chừng.' },
-    king: { panda: 'Vua Gấu Trúc', croc: 'Vua Cá Sấu', lion: 'Vua Sư Tử Đá', yeti: 'Vua Quái Tuyết', golem: 'Vua Đá Lửa', scorpion: 'Vua Bọ Cạp', octopus: 'Vua Bạch Tuộc', elephant: 'Vua Voi', yama: 'Diêm Vương', wukong: 'Ngộ Không' }, kingLv: 'Trùm', kingTxt: { panda: 'biết hút lính của bạn lại một chỗ để đánh.', croc: 'biết tạo sóng lớn, còn nuốt chửng lính.', lion: 'gầm một tiếng là lính xung quanh bị choáng.', yeti: 'thổi hơi lạnh làm lính xung quanh chậm lại.', golem: 'biết phun dung nham, đừng đứng trong đó.', scorpion: 'tung cát, lính ở trong không đánh trúng nó.', octopus: 'phun mực dính chân lính của bạn.', elephant: 'giẫm một phát là lính xung quanh bị choáng.', yama: 'biết gọi lính địch đã ngã đứng dậy.', wukong: 'biết hóa mình vàng, vài giây đánh không đau.' }, kingWhen: k => `Sau 1 phút ${k} xuất hiện, `,
-    kingIn: k => `${k} tới!`, kingS: n => `Cùng đánh nó! Hạ được thêm ${n} gạo`, kingDown: k => `Đã hạ ${k}!`, kingSoon: (k, s) => `${k} ${s}s`,
+    king: { panda: 'Vua Gấu Trúc', croc: 'Vua Cá Sấu', lion: 'Vua Sư Tử Đá', yeti: 'Vua Quái Tuyết', golem: 'Vua Đá Lửa', scorpion: 'Vua Bọ Cạp', octopus: 'Vua Bạch Tuộc', elephant: 'Vua Voi', yama: 'Diêm Vương', wukong: 'Ngộ Không' }, kingLv: 'Trùm', kingTxt: { panda: 'biết hút lính của bạn lại một chỗ để đánh.', croc: 'biết tạo sóng lớn, còn nuốt chửng lính.', lion: 'gầm một tiếng là lính xung quanh bị choáng.', yeti: 'thổi hơi lạnh làm lính xung quanh chậm lại.', golem: 'biết phun dung nham, đừng đứng trong đó.', scorpion: 'tung cát, lính ở trong không đánh trúng nó.', octopus: 'phun mực dính chân lính của bạn.', elephant: 'giẫm một phát là lính xung quanh bị choáng.', yama: 'biết gọi lính địch đã ngã đứng dậy.', wukong: 'biết hóa mình vàng, vài giây đánh không đau.' }, kingWhen: k => `Sau 2 phút ${k} xuất hiện, phá trụ trong thì nó tới ngay. Nó `,
+    kingIn: k => `${k} tới!`, kingS: n => `Cùng đánh nó! Hạ được thêm ${n} gạo`, kingMad: n => `Trụ trong đổ, nó nổi giận! Hạ được thêm ${n} gạo`, kingDown: k => `Đã hạ ${k}!`, kingSoon: (k, s) => `${k} ${s}`,
     prize: 'Thắng lần đầu:', prizeDone: 'Đã nhận rồi', chest: 'Rương xu', coin: n => `${n} xu`, short: n => Math.floor(n / 1000).toLocaleString('de-DE') + 'K', look: 'Xem luật chơi', pause: 'Tạm dừng', go: 'Chơi tiếp', redo: 'Chơi lại từ đầu', home: 'Về trang chính', back: 'Quay lại', next: 'Màn tiếp theo', again: 'Chơi lại', toCards: 'Đi nâng cấp',
     deck: 'Bộ thẻ của tôi', deckT: 'Nâng cấp thẻ', change: 'Nâng cấp', avg: n => `Cấp TB: ${n}`, tab: n => `Bộ ${n}`, restT: 'Các thẻ khác', lockT: 'Thẻ chưa có', at: n => `Màn ${n}`, upAll: 'Nâng hết',
     up: 'Nâng<span class="w"> cấp</span>', less: n => `Thiếu ${n}`, full: 'Tối đa rồi', put: 'Cho vào bộ', out: 'Đổi ra', lvn: n => `cấp ${n}`, lvs: n => `C.${n}`, pickIn: k => `Chạm vào thẻ muốn đổi lấy ${k}`, pickOut: k => `Chạm vào thẻ sẽ thay ${k}`, none: 'Không có thẻ khác để đổi', locked: n => `Thắng màn ${n} là có`,
@@ -1852,7 +1879,7 @@ const LANG = (() => {
     me: 'Ta', foe: 'Địch', rice: 'Gạo', soon: 'Kế tiếp', wave: s => `Lính ra sau ${s}s`, waveBig: s => `Siêu cấp sau ${s}s`, shut: 'Thẻ<br>cao cấp<small>Trụ ngoài<br>đổ là mở</small>', cost: n => `${n} gạo`, need: (k, n) => `${k}, cần ${n} gạo`, colon: ': ',
     aSound: 'Bật tắt âm thanh', aMe: 'Trụ còn lại của ta', aFoe: 'Trụ còn lại của địch', aMini: 'Bản đồ nhỏ, chạm vào đâu là xem chỗ đó', aLock: 'chưa mở',
     rulesT: 'Luật chơi', tapT: 'Chạm để xem', keys: 'Giữ chuột để kéo bản đồ, hoặc dùng con lăn.<br>Phím 1–5 chọn thẻ, phím cách để tạm dừng.',
-    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có ngay 1 lính siêu cấp. Sau đó cứ 4 đợt lính có thêm 1.', 'Ai phá trụ trong được ngay rồng thần và 5 gạo. Rồng thần đánh lính siêu cấp mất nửa máu.', 'Màn thứ 6 của mỗi bản đồ có trùm: sau 1 phút nó xuất hiện, hạ được thêm 8 gạo.', 'Đặt tháp cùng loại chồng lên nhau là thêm sao, tối đa 3 sao. Xây bao nhiêu tháp cũng được.', 'Sau 5 phút gạo ra nhanh gấp 1,5, sau 10 phút gấp 3. Mỗi phút lính mạnh thêm, tháp thì không.', 'Thắng hay thua đều có xu để nâng cấp mình và thẻ. Mỗi cấp thẻ thêm 10% máu và sát thương.', 'Cấp của bạn càng cao thì trụ, nhà chính và lính thường càng mạnh. Thẻ không cao hơn cấp của bạn, tối đa cấp 15.', 'Nút xanh dương là quảng cáo: xem hết là có quà ngay, tắt giữa chừng thì không. Không xem vẫn qua hết màn được.'],
+    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có ngay 1 lính siêu cấp. Sau đó cứ 4 đợt lính có thêm 1.', 'Ai phá trụ trong được ngay rồng thần và 5 gạo. Rồng thần đánh lính siêu cấp mất nửa máu.', 'Màn thứ 6 của mỗi bản đồ có trùm: sau 2 phút nó xuất hiện, phá trụ trong của đối thủ thì nó tới ngay. Hạ được thêm 8 gạo.', 'Đặt tháp cùng loại chồng lên nhau là thêm sao, tối đa 3 sao. Xây bao nhiêu tháp cũng được.', 'Sau 4 phút gạo ra nhanh gấp 2, sau 8 phút gấp 3. Mỗi phút lính mạnh thêm, tháp thì không.', 'Thắng hay thua đều có xu để nâng cấp mình và thẻ. Mỗi cấp thẻ thêm 10% máu và sát thương.', 'Cấp của bạn càng cao thì trụ, nhà chính và lính thường càng mạnh. Thẻ không cao hơn cấp của bạn, tối đa cấp 15.', 'Nút xanh dương là quảng cáo: xem hết là có quà ngay, tắt giữa chừng thì không. Không xem vẫn qua hết màn được.'],
     names: { spear: 'Lính giáo', archer: 'Cung thủ', buffalo: 'Trâu', boomer: 'Ném pháo', bees: 'Bầy ong', rider: 'Kỵ binh', doctor: 'Thầy lang', dummy: 'Bù nhìn', queen: 'Nữ hoàng', arrowT: 'Tháp cung', cannonT: 'Tháp pháo', fire: 'Mưa lửa', sticky: 'Bánh chưng', elephant: 'Voi chiến', crossT: 'Nỏ thần', lantern: 'Đèn trời', drummer: 'Tay trống', thunder: 'Sấm sét', dragon: 'Rồng thần',
       frog: 'Ếch xanh', croc: 'Cá sấu', barn: 'Kho gạo', wave: 'Sóng lớn', turtle: 'Rùa thần', rocket: 'Xe tên lửa', keg: 'Thùng nổ', mine: 'Bẫy nổ', flamer: 'Phun lửa', lion: 'Sư tử đá', wolf: 'Sói tuyết', mage: 'Pháp sư', iceT: 'Tháp băng', hen: 'Hóa gà', yeti: 'Quái tuyết',
       rattan: 'Giáp mây', panda: 'Gấu trúc', whirl: 'Lốc xoáy', rain: 'Mưa xuân', pangolin: 'Tê tê', ninja: 'Ninja', flameT: 'Tháp lửa', lava: 'Dung nham', phoenix: 'Phượng lửa', golem: 'Quái lửa', clone: 'Phân thân', meteor: 'Thiên thạch',
@@ -1870,19 +1897,23 @@ const LANG = (() => {
       camp: 'Đặt ở phía sau, một lúc lại ra 2 lính giáo.', firework: 'Nổ liền 10 phát, trúng con biết bay thì đau gấp đôi. Yếu với trụ.', wealth: 'Ném thỏi vàng. Địch ngã ở gần thì bạn được thêm gạo.', puppet: 'Biến địch thành quân mình, 6 giây một tên. Nhiều máu quá thì không được.', zombie: '2 con. Địch bị nó hạ sẽ thành cương thi nhỏ giúp bạn.', monk: 'Đánh xa, cả trên trời. Cứ 5 giây gọi ra 2 hình nhân giấy.', soul: 'Lính mình vừa ngã ở đây đứng dậy đánh tiếp, tối đa 8.', yama: 'Nhiều máu. Địch còn dưới 40% máu là bị bắt ngay.',
       crane: 'Biết bay, trên lưng có một cung thủ. Sợ cung thủ, tháp cung.', skyman: '2 người. Có khiên vàng, 4 cú đầu không đau.', houyi: 'Bắn rất xa, một mũi tên xuyên cả hàng, cả trên trời.', wukong: 'Rất mạnh. Cứ 6 giây lại hóa ra 2 con khỉ nhỏ.', nezha: 'Chạy rất nhanh, chạy tới đâu để lại lửa tới đó.', peach: 'Lính mình trong vòng không thể bị đánh chết trong vài giây.',
     },
+    skip: 'Bỏ qua', teach: 'Hướng dẫn người mới', coach: {
+      tap: 'Chạm để tiếp tục', pick: ['Chạm vào thẻ này', n => `Số ${n} ở góc trái là giá: ${n} gạo`], put: ['Rồi chạm vào đây để thả ra!', 'Lính tự đi, tự đánh'], goal: ['Phá trụ đỏ: 1 → 2 → 3', 'Số 3 là nhà chính. Nó đổ là bạn thắng!'], drag: ['Vuốt lên để về nhà mình', 'Vuốt lên xuống là xem được cả bản đồ'],
+      rice: ['Gạo tự tăng lên', (n, k) => `Đủ ${n} gạo là đặt được ${k.toLowerCase()}`], pick2: [(n, k) => `Đủ gạo rồi! Chạm ${k.toLowerCase()}`, 'Tháp đứng yên, địch tới gần là bắn'], put2: ['Đặt cạnh đường đi', 'Địch sẽ đi tới theo đường này'], end: ['Bạn biết chơi rồi!', 'Đủ gạo thì thả thẻ, phá hết trụ đỏ nhé!'],
+      more: 'Đủ gạo rồi, thả thêm thẻ đi', here: 'Chạm vào đây để thả', gold: 'Thẻ vàng rất mạnh, chạm đi!', grow: 'Chạm đây để lên một cấp' },
     lessons: ['', 'Chạm vào một thẻ trước', 'Rồi chạm vào bãi cỏ bên dưới để thả ra', 'Kéo bản đồ lên xuống để xem phía địch'], miniTip: 'Chạm bản đồ nhỏ ở góc phải để nhảy tới đó', pick: 'Chạm vào một thẻ ở dưới trước', march: 'Lính đã xuất phát, chúng tự đi lên phía trước', grow: 'Cứ mỗi phút, lính hai bên đều mạnh lên',
     why: { zone: 'Chỉ thả được ở phía mình. Phá trụ ngoài rồi mới thả lên trước được', rice: 'Chưa đủ gạo, chờ chút', locked: 'Có trụ ngoài đổ thì mới dùng được thẻ cao cấp', max: 'Tháp này đang tăng tốc', full: 'Chỗ này không đặt được' },
     goal: 'Phá nhà chính của địch là thắng', outerWon: l => `Phá trụ ngoài bên ${side(l)}!`, outerLost: l => `Mất trụ ngoài bên ${side(l)}!`, keepWon: l => `Phá trụ trong bên ${side(l)}!`, keepLost: l => `Mất trụ trong bên ${side(l)}!`,
     front: 'Được thả lính, xây tháp lên trước rồi. ', gift: n => `Bù cho bạn ${n} gạo. `, fresh: 'Mở thẻ cao cấp!', hold: 'Giữ lấy trụ trong!', bigFoe: n => `Có ngay rồng thần và ${n} gạo. Coi chừng lính siêu cấp!`, bigMe: 'Lính siêu cấp tới giúp rồi, phản công đi!', bigWave: ['Lính siêu cấp của bạn xuất phát, đánh theo nó!', 'Coi chừng, lính siêu cấp của địch tới!', 'Lính siêu cấp hai bên đều xuất phát!'], plus: n => `+${n} gạo`, unlock: s => 'Có thẻ cao cấp: ' + s, and: ', ', erupt: 'Núi lửa phun đá! Hai bên đều bị trúng', fort: 'Địch đã xây sẵn tháp, coi chừng!',
     wildTip: { sand: 'Ở đây có bão cát: lúc đó cung thủ và tháp không nhìn được xa.', tide: 'Ở đây nước sẽ lên: lúc đó lính đi bộ không qua cầu được.', luck: 'Trên cầu sẽ có bao lì xì: ai lấy trước được thêm 3 gạo.', ghost: 'Ở đây lính ngã xuống sẽ hóa thành ma, đánh thêm một lúc.', glow: 'Trên cầu sẽ có ánh sáng vàng: đứng vào thì hồi máu, đánh nhanh.' }, wildNow: { sand: 'Bão cát tới! Cung thủ và tháp không nhìn được xa', tide: 'Nước lên rồi! Chờ nước rút hãy qua cầu', luck: 'Có bao lì xì trên cầu, lấy mau!', glow: 'Ánh sáng vàng tới rồi, đứng vào mau!' },
-    fast: { 1.5: ['Gạo nhanh gấp 1,5!', 'Thả nhiều thẻ vào!'], 3: ['Gạo nhanh gấp 3!', 'Cứ thả ga đi!'] },
+    fast: { 2: ['Gạo nhanh gấp 2!', 'Thả nhiều thẻ vào!'], 3: ['Gạo nhanh gấp 3!', 'Cứ thả ga đi!'] },
     hit: (m, l) => (m === 'base' ? 'Nhà chính' : (m === 'keep' ? 'Trụ trong ' : 'Trụ ngoài ') + side(l)) + ' bị đánh', lvl: n => `${n} sao!`, rage: 'Tăng tốc!', fixed: 'Sửa xong!', toLvl: n => `Lên ${n} sao`, toFix: 'Sửa tháp này', toRage: n => `Tăng tốc ${n} giây`, burn: 'Đốt đường này',
     pass: n => `Qua màn ${n}!`, all: 'Qua hết 60 màn!', lose: 'Thua rồi', winS: 'Bạn đã phá nhà chính của địch!', allS: 'Bạn giỏi quá!', rows: ['Trụ đã phá', 'Trụ bị mất', 'Địch bị hạ', 'Thời gian'],
     hints: ['Chờ lính tới chân trụ rồi hãy thả trâu cùng tấn công.', 'Để ý bản đồ nhỏ: đường nào nhiều chấm đỏ thì giữ trước.', 'Thấy ong hoặc đèn trời thì thả ngay cung thủ hoặc tháp cung.', 'Cho trâu đi trước, cung thủ và thầy lang theo sau.', 'Để dành hơn 15 gạo rồi tấn công một lượt.', 'Địch đông thì dùng bánh chưng giữ chân, rồi thả mưa lửa.', 'Mất trụ ngoài đừng lo: bạn được thêm 5 gạo và thẻ cao cấp.', 'Mất trụ trong thì cứ 4 đợt lính có 1 lính siêu cấp. Cho quân đi theo nó để phản công.', 'Lúc đông quân thì thả tay trống, cả đám đánh nhanh gấp đôi.', 'Địch không có cung thủ thì thả đèn trời đi phá trụ.', 'Lính siêu cấp tới thì dùng rồng thần: mất luôn nửa máu.', 'Thẻ không nâng được nữa? Nâng cấp mình trước.', 'Mang được 4 thẻ cao cấp, có thẻ mới thì nhớ đổi vào.', 'Trùm tới thì cho tháp và lính cùng đánh nó.'],
     tryUp: 'Đánh không lại? Nâng cấp mình và thẻ trước, hoặc đổi vài thẻ khác.', lowLv: (n, m) => `Thẻ địch cấp ${n}, thẻ bạn trung bình cấp ${m}. Nâng cấp rồi đánh lại!`, retry: 'Hai tháp cung, đánh lại',
-    adTag: 'Xem QC', adUp: '+1', adCoin: '+Xu', adFake: 'Quảng cáo thử', adNote: 'Sau này đặt quảng cáo thật ở đây', adBrand: 'Gạo Cầu Tre', adLine: 'Càng ăn càng khỏe!', adFor: s => `Xem hết được: ${s}`, adDone: 'Xem xong rồi!', adQuit: 'Tắt bây giờ là không có quà', adStay: 'Xem tiếp', adLeave: 'Tắt', adNone: 'Hôm nay hết lượt rồi, mai quay lại nhé', adLeft: n => `Hôm nay còn ${n} lượt`, adShut: 'Tắt quảng cáo',
-    boonT: 'Vào trận mang gì?', boonS: 'mỗi thứ xem 1 quảng cáo', boon: { towers: 'Hai tháp cung', rice: 'Gạo +10', early: 'Thẻ cao cấp' }, boonOn: n => (n > 1 ? `Đã mang ×${n}` : 'Đã mang'), boonUse: s => `Mang vào trận: ${s}.`,
-    air: { rice: 'Gạo +10', dragon: 'Rồng thần', brute: '2 siêu cấp', heal: 'Hồi máu hết' }, airT: 'Thả dù', airGot: s => `Quà thả dù: ${s}!`, old: 'Địch cũng dùng được thẻ cao cấp rồi',
+    adTag: 'Xem QC', adUp: '+1', adCoin: '+Xu', adFake: 'Quảng cáo thử', adNote: 'Sau này đặt quảng cáo thật ở đây', adBrand: 'Gạo Cầu Tre', adLine: 'Càng ăn càng khỏe!', adFor: s => `Xem hết được: ${s}`, adDone: 'Xem xong rồi!', adQuit: 'Tắt bây giờ là không có quà', adStay: 'Xem tiếp', adLeave: 'Tắt', adNone: 'Hôm nay hết lượt rồi, mai quay lại nhé', adLeft: n => `Hôm nay còn ${n} lượt`, adLater: 'Mai', adShut: 'Tắt quảng cáo',
+    boonT: 'Vào trận mang gì?', boonS: 'mỗi thứ xem 1 quảng cáo', boon: { towers: 'Hai tháp cung', rice: 'Gạo +5', early: 'Thẻ nửa giá' }, half: '-50%', halfTip: 'Nửa giá, chỉ dùng 1 lần. ', boonOn: n => (n > 1 ? `Đã mang ×${n}` : 'Đã mang'), boonUse: s => `Mang vào trận: ${s}.`,
+    air: { rice: 'Gạo +10', dragon: 'Rồng thần', brute: '2 siêu cấp', heal: 'Hồi máu hết' }, airT: 'Thả dù', airGot: s => `Quà thả dù: ${s}!`,
     saveT: 'Nhà chính đổ rồi!', saveS: 'Hồi sinh: nhà chính dựng lại, địch trước cửa nhà bị dọn sạch, thêm 8 gạo.', saveGo: 'Xem QC để hồi sinh', saveNo: 'Thôi khỏi', saveW: 'Hồi sinh', saved: ['Hồi sinh rồi!', 'Giữ lấy nhà chính!'], triple: n => `Xu ×3 = ${n}`, tripled: 'Đã ×3 rồi',
     signT: 'Điểm danh', signDay: n => `Ngày ${n}`, signGet: 'Nhận 1 phần', sign2: 'Nhận 2 phần', signDone: 'Hôm nay nhận rồi, mai quay lại nhé', wheelT: 'Vòng quay', wheelFree: 'Quay miễn phí', wheelAd: 'Quay thêm', wheelEnd: 'Hôm nay hết lượt, mai quay lại nhé', wheelS: 'Mỗi ngày 1 lượt miễn phí, xem quảng cáo thêm 5 lượt',
     vaultT: 'Kho xu', vaultS: 'Lúc bạn không chơi, kho tự ra xu. Chứa tối đa 8 giờ.', vaultGet: 'Lấy luôn', vault3: 'Lấy gấp 3', vaultNo: 'Xu đang ra, lát nữa quay lại nhé', tasksT: 'Nhiệm vụ hôm nay', tasks: ['Chơi 3 trận', 'Thắng 2 trận', 'Nâng cấp 5 lần'], claim: 'Nhận', claimed: 'Đã nhận', ticket: 'Vé nâng cấp', tickets: n => `Vé nâng cấp ×${n}`, useTicket: n => `Dùng vé (${n})`, freeUp: 'Miễn phí', gotIt: s => `Nhận được: ${s}`, coins: n => `${n} xu`,
@@ -3942,7 +3973,7 @@ const ART = (() => {
    中转是公开的，所以每句话都用链接里的钥匙锁上（AES-GCM），房间的地址也是算出来的乱码。以后有了自己的服务器，只要换 RELAYS。 */
 const NET = (() => {
   'use strict';
-  const VER = 'e3730985';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
+  const VER = '15fb749c';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
   const RELAYS = ['wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
   const DEAD = 7000, OLD = -1e9;                                         // 多久没声音，就当对方断线了
   const enc = new TextEncoder(), dec = new TextDecoder(), now = () => performance.now(), G = globalThis;
@@ -4348,7 +4379,7 @@ const ROOM = (() => {
    以后换成真的（比如 CrazyGames 的 requestAd('rewarded')），只要把 play 换掉：看完返回 true，关掉或者没有广告返回 false */
 const ADS = (() => {
   'use strict';
-  const LIMIT = { coin: 10, card: 10, me: 2, wheel: 5, sign: 1, vault: 1 }, SEC = 5, FIRST = 2;      // 每天最多几次（没写的不限），一个广告几秒，前几局没有广告按钮
+  const LIMIT = { coin: 10, card: 10, me: 2, wheel: 5, sign: 1, vault: 1 }, SEC = 5, FIRST = 0;      // 每天最多几次（没写的不限），一个广告几秒，前几局没有广告按钮（以前是 2，用户问“广告去哪了”，现在一开始就有）
   function boot({ $, T, store, calm, onOpen, onClose }) {
     let busy = false;
     const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };
@@ -4374,8 +4405,8 @@ const ADS = (() => {
           for (const u of men) { const x = ((u.X + t * 46) % 370) - 185; u.walk = t * 9 + u.id; c.save(); c.translate(x, 96); c.scale(u.z, u.z); ART.unit(c, u, t); c.restore(); }
         };
         const tick = now => {
-          if (end) return; const dt = Math.max(0, Math.min(0.1, (now - was) / 1000)); was = now; if (!document.hidden && !ask) t += dt; if (!calm || t < 0.2) draw(); const n = Math.ceil(SEC - t); if (n > 0) { $('adN').textContent = n; $('adBar').style.transform = `scaleX(${Math.min(1, t / SEC)})`; requestAnimationFrame(tick); return; }
-          $('adN').textContent = '✓'; $('adBar').style.transform = 'none'; $('adFor').textContent = T('adDone'); $('adX').hidden = true; box.classList.add('done'); close(true);
+          if (end) return; const dt = Math.max(0, Math.min(0.1, (now - was) / 1000)); was = now; if (!document.hidden && !ask) t += dt; if (!calm || t < 0.2) draw(); const n = Math.ceil(SEC - t); if (n > 0) { $('adN').textContent = n; $('clipBar').style.transform = `scaleX(${Math.min(1, t / SEC)})`; requestAnimationFrame(tick); return; }
+          $('adN').textContent = '✓'; $('clipBar').style.transform = 'none'; $('adFor').textContent = T('adDone'); $('adX').hidden = true; box.classList.add('done'); close(true);
         }; draw(); requestAnimationFrame(tick);
       });
     }
@@ -4394,7 +4425,7 @@ const HOME = (() => {
   function boot(ui) {
     const { $, T, num, tap, snd, store, camp, save, stat, again, make, minis, ads, calm, sheet, LOCK, COIN } = ui, areas = LEVELS.length / SIX, tag = s => `<span class="ad">${s == null ? T('adTag') : s}</span>`;
     let at = 0, lit = 0, spin = null, turn = 0, drawn = '';
-    const worth = k => Math.max(5, Math.round(SIM.worth(camp.open) * k / 5) * 5), grown = () => stat.games >= ads.FIRST;      // grown：打过两局才有广告按钮和旁边的按钮
+    const worth = k => Math.max(5, Math.round(SIM.worth(camp.open) * k / 5) * 5), grown = () => stat.games >= ads.FIRST;      // grown：打过几局才有广告按钮和旁边的按钮
     const pic = (kind, w = 96) => { const c = document.createElement('canvas'); c.width = c.height = w; ART.badge(c, kind); return c; };
 
     /* ---------- 今天的事情：任务、免费转盘。第二天从头来 ---------- */
@@ -4436,7 +4467,7 @@ const HOME = (() => {
       txt.innerHTML = (rule ? `<em class="${L.boss ? 'boss' : L.rule}">${rule}</em>` : '') + '<span></span>'; txt.lastChild.textContent = L.boss ? T('kingWhen', T('king')[L.boss.type]) + T('kingTxt')[L.boss.type] : L.rule ? T('ruleTxt')[L.rule] : T('sceneTxt')[L.scene];
       box.classList.toggle('done', done); box.children[0].textContent = T(done ? 'prizeDone' : 'prize'); if (L.win.length) minis(box.children[1], L.win); else box.children[1].replaceChildren(pic('vault', 72)); box.children[2].innerHTML = done ? '' : COIN + num(SIM.pay(level, true, 3, 5, true));
       $('bPlay').classList.toggle('off', shut); $('bPlay').setAttribute('aria-disabled', shut); $('bPlay').firstChild.textContent = shut ? T('lvLock', level - 1) : T('start', level);
-      $('pMe').firstChild.textContent = T('lvn', camp.me); $('pMe').lastChild.hidden = !on || ads.left('me') < 1 || camp.me >= TOPLV; $('pMe').lastChild.textContent = T('adUp'); $('pCoin').lastChild.hidden = !on || ads.left('coin') < 1; $('pCoin').lastChild.textContent = T('adCoin');
+      $('pMe').firstChild.textContent = T('lvn', camp.me); $('pMe').lastChild.hidden = !on || camp.me >= TOPLV; $('pCoin').lastChild.hidden = !on; for (const [id, k, s] of [['pMe', 'me', 'adUp'], ['pCoin', 'coin', 'adCoin']]) { const e = $(id).lastChild, no = ads.left(k) < 1; e.classList.toggle('off', no); e.textContent = T(no ? 'adLater' : s); }      // 今天看完了：变灰，写“明天”
       $('menu').classList.toggle('young', !on); $('boons').hidden = !on; $('boonT').hidden = !on; for (const e of document.querySelectorAll('.rail')) e.hidden = !on;
       BOONS.forEach((k, i) => { const b = $('boons').children[i], n = camp.boon[k]; b.children[1].textContent = T('boon')[k]; b.classList.toggle('on', n > 0); b.lastChild.className = n ? 'ok' : 'ad'; b.lastChild.textContent = n ? T('boonOn', n) : T('adTag'); });
       ui.dots(); dots(); ui.purse(); world(); if (first !== from) lit = 0; frame(0);
@@ -4446,7 +4477,7 @@ const HOME = (() => {
     SIDE.forEach(k => { const b = make('button', 'sq', '<span></span><em></em>'); b.id = 'b_' + k; b.firstChild.append(pic(k), make('i', 'dot')); document.querySelector(k === 'sign' || k === 'wheel' ? '.rail.l' : '.rail.r').append(b); b.addEventListener('click', () => { snd.wake(); snd.play('pick'); open(k); }); });
     BOONS.forEach(k => { const b = make('button', 'boon', '<b></b><span></span>'); b.prepend(pic(k, 132)); $('boons').append(b); b.addEventListener('click', async () => { snd.wake(); if (camp.boon[k] > 0) { snd.play('no'); return again(b, 'nope'); } if (await watch('boon', T('boon')[k], () => { camp.boon[k]++; save(); })) { show(); again(b, 'glow'); snd.play('gold'); } }); });
     /* 看广告拿铜钱：等于打赢两局。首页和升级页都用 */
-    const lump = () => worth(2), coins = async f => { if (!grown() || ads.left('coin') < 1) return; const n = lump(); if (await watch('coin', T('coins', num(n)), () => give({ coins: n }))) { got(T('coins', num(n))); f(); } };
+    const lump = () => worth(2), coins = async f => { if (!grown()) return; const n = lump(); if (await watch('coin', T('coins', num(n)), () => give({ coins: n }))) { got(T('coins', num(n))); f(); } };
     tap('pCoin', () => coins(() => { show(); again($('pCoin'), 'glow'); }));
     tap('pMe', async () => { if (!grown() || ads.left('me') < 1 || camp.me >= TOPLV) return ui.deck(); if (await watch('me', T('lvn', camp.me + 1), () => { camp.me++; save(); note('up'); })) { toast(T('meUp', camp.me)); snd.play('lvup'); show(); again($('pMe'), 'glow'); } });
     /* 开打了：把带上的东西用掉 */
@@ -4491,6 +4522,108 @@ const HOME = (() => {
     return { show, frame, pack, note, give, got, toast, watch, grown, gold: lump, coins, world: () => { drawn = ''; if (!$('menu').hidden) world(); lit = 0; }, open, get spinning() { return !!spin; } };
   }
   return { boot };
+})();
+</script>
+<script>
+/* 新手教学：第一次打第 1 关的时候，屏幕变暗，只亮一个地方，一只大手教他点。战斗停着等他，做对了才往下走。
+   学完以后，第 1 关里几秒没有放卡，手还会再来指一下（不变暗，也不挡住别的）。第一次打赢以后，手会指“去升级”。
+   只有这个文件管教学。ui.js 告诉它发生了什么（did），它告诉 ui.js 战斗要不要停（hold） */
+const COACH = (() => {
+  'use strict';
+  const { CARDS, MAP, clamp } = SIM, FOE = 470, ROAD = 742, TIP = [20, 4], GAP = 14;      // TIP：手指尖在图的哪里
+  const HAND = '<svg viewBox="0 0 76 74" aria-hidden="true"><g transform="rotate(-18 17 6)" stroke="#2b1d17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 58 23 68H46L47 57" fill="#4a97ee"/><path d="M12 9.500a5.500 5.500 0 0 1 11 0V29a5 5 0 0 1 9.600 1 5 5 0 0 1 9.200 2.200 4.700 4.700 0 0 1 8.400 4V46c0 9-6 15.500-15.500 15.500H30c-6 0-9.500-2.500-13-8L7.500 41.500c-3.200-5 2.500-8.600 6-5L12 34Z" fill="#fffdf4"/><path d="M32.600 31V39M41.800 33.500V40" fill="none" stroke-width="2.400"/></g></svg>';
+  /* 拆塔的顺序：1 外塔，2 高地，3 大本营。放在塔的左边 */
+  const GOALS = MAP.mains.filter(m => m[4] === 0).map(([, , x, y]) => [x - (y > 1100 ? 66 : 46), MAP.H - y]);
+  /* 每一步。at 亮哪里，hand 手怎么动，need 要做什么，go 自己往下走的条件（没有 need 的时候），live 战斗不停，low 字放在最下面，n 第几个点 */
+  const STEPS = {
+    intro: { quiet: 1, go: s => !s.flying() && s.age > 1.5, next: 'pick' },
+    pick: { n: 1, at: 'unit', hand: 'tap', need: 'pick', next: 'put' },
+    put: { n: 2, at: 'road', hand: 'tap', need: 'put', next: 'see', back: 'pick' },
+    see: { live: 1, quiet: 1, go: s => s.age > 1.9, next: 'goal' },
+    goal: { n: 3, at: 'foe', low: 1, need: 'tap', next: 'drag', from: s => s.glide(FOE, 0.8), then: [1.9, s => s.glide(0, 1.1)] },      // 先停在 1 号塔，再往上看 2 和 3（小手机一次放不下）
+    drag: { n: 4, at: 'stage', hand: 'swipe', low: 1, need: 'moved', next: 'home', from: s => s.glide(0, 0.4) },
+    home: { quiet: 1, go: s => !s.flying(), next: 'rice', from: s => s.glide(s.home(), 0.6) },
+    rice: { n: 5, live: 1, at: 'rice', go: s => s.age > 2.4 && s.rich(), next: 'pick2' },
+    pick2: { n: 5, at: 'tower', hand: 'tap', need: 'pick', next: 'put2' },
+    put2: { n: 6, at: 'side', hand: 'tap', need: 'put', next: 'end', back: 'pick2' },
+    end: { live: 1, lite: 1, go: s => s.age > 4, next: '' },
+  }, DOTS = 6;
+
+  /* ui：game() 这一局，held() 我手上的，picked() 选了第几张，busy() 手指正在拖，flying() 镜头在飞，glide() 飞过去，price(i) 第 i 张几个大米，home() 镜头在自己家是多少（要看得到路上的 ROAD），done() 学完了 */
+  function boot(ui) {
+    const { $, T, view, cam, snd, again, calm } = ui, game = $('game'), box = $('coach'), spot = box.querySelector('.spot'), walls = [...box.querySelectorAll('.wall')], bub = box.querySelector('.bub'), hand = box.querySelector('.hand'), nums = [...box.querySelectorAll('.num')], cards = [...document.querySelectorAll('.card')], put = (e, k, v) => { const id = '$' + k; if (e[id] !== v) { e[id] = v; if (k === 'hidden') e.hidden = v; else e.style[k] = v; } };
+    hand.innerHTML = HAND; let step = '', age = 0, then = null, help = false, idle = 0, times = 0, gold = false, rich = 0, shown = null, card = 0, wish = null, foot = 9;      // shown：现在写着什么（null 没有东西）
+    const me = { get age() { return age; }, flying: ui.flying, glide: ui.glide, home: ui.home, rich: () => ui.held().rice >= ui.price(card) }, S = () => ui.held(), isMan = k => k && CARDS[k].kind === 'unit', find = f => S().hand.findIndex((k, i) => i < 4 && f(k));
+
+    /* ---------- 亮的地方，都换成离游戏左上角几个像素 ---------- */
+    const rect = (e, m = 0) => { const a = game.getBoundingClientRect(), b = e.getBoundingClientRect(); return { x: b.left - a.left - m, y: b.top - a.top - m, w: b.width + 2 * m, h: b.height + 2 * m, r: 14 + m }; };
+    const point = (x, y) => { const s = rect($('stage')); return [s.x + view.ox + x * view.s, s.y + view.oy + y * view.s]; }, dot = (x, y, r) => { const [a, b] = point(x, y); return { x: a - r, y: b - r, w: 2 * r, h: 2 * r, r }; }, reach = () => clamp(54 * view.s, 40, 64);
+    /* 塔放在路旁边：试几个地方，要空的 */
+    const beside = key => { for (const [x, y] of [[176, ROAD], [60, ROAD], [264, ROAD], [200, 770], [240, 720]]) { const q = ui.game().resolve(0, key, x, y); if (q.ok && !q.up && !q.fix && !q.rage && Math.hypot(q.x - x, q.y - y) < 14) return [q.x, q.y]; } return [176, ROAD]; };
+    const AT = {
+      unit: () => rect(cards[card], 4), tower: () => rect(cards[card], 4), road: () => dot(wish[0], wish[1], reach()), side: () => dot(wish[0], wish[1], reach()), stage: () => ({ ...rect($('stage')), r: 0 }), rice: () => rect($('rice'), 3),
+      foe: () => { const s = rect($('stage')), [x, y] = point(4, 10), [x2, y2] = point(266, 548), a = Math.max(x, s.x + 6), b = Math.max(y, s.y + 6); return { x: a, y: b, w: x2 - a, h: Math.max(60, Math.min(y2, s.y + s.h - 6) - b), r: 18 }; },
+    };
+
+    /* ---------- 往下走 ---------- */
+    function enter(name) {
+      step = name; age = 0; shown = null; const f = STEPS[name]; if (!f) return leave(true); if (name === 'pick' || name === 'goal') ui.clear();
+      if (name === 'pick') card = Math.max(0, find(isMan)); if (name === 'rice') card = Math.max(0, find(k => k && CARDS[k].kind === 'tower')); if (name === 'put') wish = [MAP.lanes[0], ROAD]; if (name === 'put2') wish = beside(S().hand[ui.picked()] || 'arrowT');
+      if (f.from) f.from(me); then = f.then; if (!f.live) for (const u of ui.game().units) u.moving = false;      // 停住的时候，不要原地踏步
+    }
+    function leave(ok) { step = ''; shown = null; idle = 0; if (!ok) ui.glide(ui.home(), 0.5); ui.done(ok); }
+    const start = nudge => { help = nudge; times = 0; gold = false; rich = 0; idle = 0; enter('intro'); }, assist = () => { step = ''; help = true; times = 0; gold = false; rich = 0; idle = 0; }, stop = () => { step = ''; help = false; rich = 0; shown = null; put(box, 'hidden', true); };
+    function did(what, key) {
+      idle = 0; if (what === 'put' && CARDS[key].tier) gold = true; const f = STEPS[step]; if (!f || f.need !== what) return;
+      enter(f.next);
+    }
+    /* 点到暗的地方：“点一下继续”就往下走，别的就摇一摇，告诉他看亮的地方 */
+    for (const w of walls) { w.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); }); w.addEventListener('click', () => { snd.wake(); const f = STEPS[step]; if (!f) return; if (f.need === 'tap') { if (age > 0.9) { snd.play('pick'); did('tap'); } } else if (f.need) { again(spot, 'nope'); again(hand, 'big'); snd.play('no'); } }); }
+    bub.addEventListener('pointerdown', e => e.stopPropagation()); bub.addEventListener('click', e => { if (!e.target.closest('button') && STEPS[step] && STEPS[step].need === 'tap') walls[0].click(); });
+    $('bSkip').addEventListener('click', () => { snd.wake(); snd.play('pick'); help = false; leave(false); });
+
+    /* ---------- 学完以后的帮忙：第 1 关里很久没有放卡，手再来指一下 ---------- */
+    function hint() {
+      const s = S(), i = ui.picked(); if (ui.busy() || times > 9) { idle = 0; return null; }
+      if (i >= 0) { const key = s.hand[i], c = CARDS[key]; if (idle < 3 || c.kind === 'spell') return null; const top = ui.game().top(0, MAP.lanes[0]), q = c.kind === 'tower' ? beside(key) : [MAP.lanes[0], top + 66], [, y] = point(...q), a = rect($('stage')); return y > a.y + 40 && y < a.y + a.h - 40 ? { at: dot(q[0], q[1], reach()), say: 'here' } : null; }
+      if (s.hand[4] && !gold && s.rice >= ui.price(4) && idle > 1.5 && idle < 12) return { at: rect(cards[4], 4), say: 'gold' };
+      if (idle < 7) return null; let n = -1; for (let k = 0; k < 4; k++) if (CARDS[s.hand[k]].kind !== 'spell' && s.rice >= ui.price(k) && (n < 0 || ui.price(k) > ui.price(n))) n = k; return n < 0 ? null : { at: rect(cards[n], 4), say: 'more' };
+    }
+    /* 第一次打赢第 1 关：1 指“去升级”，2 在升级那一页指“升我自己” */
+    function cash() { const a = !$('end').hidden, b = !$('deck').hidden; if (rich === 1 && b) { rich = 2; idle = 0; } if (rich === 2 && (!b || !ui.able() || idle > 15)) { rich = 0; return null; } return rich === 1 && a ? { at: rect($('bCards'), 4), say: '' } : rich === 2 ? { at: rect($('bMe'), 4), say: 'grow' } : null; }
+
+    /* ---------- 画出来 ---------- */
+    function frame(dt, hide) {
+      let f = STEPS[step], tip = null; const over = !!ui.game().over;
+      if (hide || !f && !help && !rich) { shown = null; return void put(box, 'hidden', true); }
+      age += dt; idle += dt; if (f && over) { step = ''; f = null; }
+      if (f) {
+        if (then && age > then[0]) { const go = then[1]; then = null; go(me); }
+        if (f.go && f.go(me)) { enter(f.next); f = STEPS[step]; } else if (f.back && ui.picked() < 0 && !ui.busy()) { enter(f.back); f = STEPS[step]; }      // 卡放回去了：回到上一步
+        if (f && (f.need === 'put' || f.need === 'pick') && !ui.flying() && !ui.busy() && Math.abs(cam.y - ui.home()) > 24) ui.glide(ui.home(), 0.3);      // 地图被拖走了：拉回来
+      }
+      if (!f) tip = rich ? cash() : help && !over ? hint() : null;
+      const G = { w: game.clientWidth, h: game.clientHeight }, fence = l => walls.forEach((w, i) => { const q = l[i]; put(w, 'display', q ? 'block' : 'none'); if (q) { put(w, 'left', q[0] + 'px'); put(w, 'top', q[1] + 'px'); put(w, 'width', Math.max(0, q[2]) + 'px'); put(w, 'height', Math.max(0, q[3]) + 'px'); } });
+      if (f ? f.quiet : !tip) { shown = null; for (const e of [bub, hand, spot, ...nums]) put(e, 'hidden', true); fence(f ? [[0, 0, G.w, G.h]] : []); return void put(box, 'hidden', !f); }      // 看一会儿：什么都不画，也先不能点
+      const lite = !f || !!f.lite, at = f ? (f.at ? AT[f.at]() : null) : tip.at, name = f ? step : tip.say;
+      put(box, 'hidden', false); box.classList.toggle('lite', lite); box.classList.toggle('wide', !!f && !!f.low);
+      if (shown !== name) { shown = name; foot = parseFloat(getComputedStyle($('tray')).paddingBottom) || 9;      // 苹果手机最下面有一条横线，字要高一点
+        if (!f) times++; if (name) write(name, f); } if (!name) put(bub, 'hidden', true);      // 按钮上已经写着“去升级”，只要手指着就行
+      put(spot, 'hidden', !at); if (at) { put(spot, 'left', at.x + 'px'); put(spot, 'top', at.y + 'px'); put(spot, 'width', at.w + 'px'); put(spot, 'height', at.h + 'px'); put(spot, 'borderRadius', at.r + 'px'); }
+      /* 看不见的墙：亮的地方可以点，别的地方点不到 */
+      const open = f && at && (f.need === 'pick' || f.need === 'put' || f.need === 'moved') ? at : null; fence(lite ? [] : open ? [[0, 0, G.w, open.y], [0, open.y + open.h, G.w, G.h], [0, open.y, open.x, open.h], [open.x + open.w, open.y, G.w, open.h]] : [[0, 0, G.w, G.h]]);
+      const tap = !f || f.hand === 'tap', swipe = !!f && f.hand === 'swipe'; put(hand, 'hidden', !at || !tap && !swipe); hand.classList.toggle('swipe', swipe); if (at) { const x = at.x + at.w / 2 + (swipe ? 34 : 0), y = at.y + at.h * (swipe ? 0.5 : 0.52); put(hand, 'left', x - TIP[0] + 'px'); put(hand, 'top', y - TIP[1] + 'px'); }
+      nums.forEach((n, i) => { put(n, 'hidden', step !== 'goal'); if (step === 'goal') { const [x, y] = point(...GOALS[i]); put(n, 'left', x + 'px'); put(n, 'top', y + 'px'); } });
+      /* 字放在哪里：不能挡住亮的地方和手 */
+      const h = bub.offsetHeight, tray = rect($('tray')), low = G.h - h - 3 - foot, y = f && f.low ? low : !at || step === 'rice' ? tray.y - h - GAP : at.y + at.h / 2 > G.h * 0.55 ? at.y - h - GAP - 4 : Math.max(at.y + at.h, at.y + at.h / 2 + 78) + GAP; put(bub, 'top', Math.round(clamp(y, 52, low)) + 'px');
+    }
+    function write(name, f) {
+      const s = S(), key = f ? (name === 'pick' || name === 'rice' || name === 'pick2' ? s.hand[card] : name === 'put' || name === 'put2' ? s.hand[ui.picked()] : '') : '', q = [].concat(T('coach')[name]), cost = key ? SIM.price(s, s.hand.indexOf(key)) : 0, say = v => (typeof v === 'function' ? v(cost, key ? T('names')[key] : '') : v || '');
+      put(bub, 'hidden', false); const [cv, b, p] = bub.children; b.textContent = say(q[0]); p.textContent = say(q[1]); p.hidden = !q[1]; cv.hidden = !f; if (f) ART.icon(cv, name === 'goal' || name === 'drag' || !key ? 'spear' : key); bub.querySelector('.go').hidden = !f || f.need !== 'tap'; bub.querySelector('.go').textContent = T('coach').tap; bub.lastElementChild.hidden = !f || !f.n; bub.querySelector('.pips').innerHTML = f && f.n ? Array.from({ length: DOTS }, (_, i) => `<i class="${i + 1 < f.n ? 'ok' : i + 1 === f.n ? 'on' : ''}"></i>`).join('') : ''; if (!calm) again(bub, 'pop2');
+    }
+    return { start, assist, stop, did, frame, won() { step = ''; shown = null; help = false; rich = 1; idle = 0; }, get hold() { return !!step && !STEPS[step].live; }, get on() { return !!step; }, get step() { return step; }, get shown() { return shown; }, STEPS };
+  }
+  return { boot, ROAD };
 })();
 </script>
 <script>
@@ -4603,14 +4736,15 @@ const HOME = (() => {
   let bag = null, life = false, lift = null, open = false;      // bag：这一局开局带了什么，life：这一局能不能看广告，lift：空投（at 几秒以后来，n 用了几次，kind 里面是什么），open：高级卡是不是早就能用了
   const plain = () => LEVELS[Math.floor((level - 1) / SIX) * SIX].map;      // 首页后面画哪一张地图：这六关里第一关的
   function begin(mode, n, eye, late) {            // 'battle' 打第 n 关，'redo' 这一关从头再来（开局带的东西还在），'demo' 是首页，'duel' 和好友打（n 是哪一张地图，eye 是我看到的战斗，late 是打到一半才回来）
-    const vs = mode === 'duel', demo = mode === 'demo'; for (const id of ['ping', 'boss', 'air', 'alert']) $(id).hidden = true; if (n && !vs) level = clamp(n, 1, LAST);
+    const vs = mode === 'duel', demo = mode === 'demo'; for (const id of ['ping', 'boss', 'air', 'alert']) $(id).hidden = true; if (n && !vs) level = clamp(n, 1, LAST); if (demo) { if (resume > 1) level = resume; resume = 0; }
     const L = LEVELS[level - 1], foe = { cards: L.cards, lv: L.lv, me: L.lv }, intro = !store.get('big', 0) && !late; land = vs ? n : demo ? plain() : L.map;
-    kind = mode === 'redo' ? 'battle' : mode; paused = shade = open = false; endAt = 0; acc = 0; drag = pan = null; hot.clear(); warnAt = 0; if (mode === 'battle') bag = lobby.pack(); life = kind === 'battle' && lobby.grown(); lift = { at: AIR.first, n: 0, kind: '' };
-    if (vs) g = eye; else if (demo) g = new Game({ sides: [foe, foe] }); else { g = new Game({ first: stat.games === 0, sides: [{ cards: deck(), lv: camp.lv, me: camp.me }, foe], fort: L.fort, rocks: L.rocks, wild: L.wild, rule: L.rule, boss: L.boss, boost: bag }); new Bot(g, 1, L.wit); }      // 对面用这一关的卡组
+    kind = mode === 'redo' ? 'battle' : mode; paused = shade = open = false; endAt = 0; acc = 0; drag = pan = null; hot.clear(); warnAt = 0; if (mode === 'battle') bag = school ? null : lobby.pack(); life = kind === 'battle' && lobby.grown(); lift = { at: AIR.first, n: 0, kind: '' };
+    coach.stop(); if (demo || level > 1) school = false; const told = store.get('taught', 0), green = kind === 'battle' && level === 1 && !camp.stars[0] && camp.open < 2, tour = kind === 'battle' && (school || green && !told);      // tour：这一局要手把手教
+    if (vs) g = eye; else if (demo) g = new Game({ sides: [foe, foe] }); else { g = new Game({ first: tour || stat.games === 0, sides: [{ cards: tour ? START : deck(), lv: camp.lv, me: camp.me }, foe], fort: L.fort, rocks: L.rocks, wild: L.wild, rule: L.rule, boss: L.boss, weak: L.weak, boost: bag }); new Bot(g, 1, L.wit); }      // 对面用这一关的卡组
     fx.a = []; fx.marks = []; fx.shake = 0; select(-1); hud = {}; say(''); fit(); cards[4].classList.remove('pop'); $('rice').classList.remove('gain');
     if (demo) { sheet('menu'); menu(); return; }
     sheet(null); snd.play('drum'); jump(intro ? 0 : MAP.H); glide(NEST, intro ? 2.6 : 0.8); if (late) return; if (vs) banner(T('vs'), T('goal')); else banner(T('lv', level), level === 1 ? T('goal') : T('foeLv', L.lv) + ' · ' + mine());
-    teach(stat.games < 2 ? 1 : intro ? 3 : 0); const { wild } = MAPS[land - 1], tips = [!vs && bag && T('boonUse', Object.keys(bag).map(k => T('boon')[k]).join(T('and'))), vs || !L.boss && !L.rule ? wild && T('wildTip')[wild[0]] : L.boss ? T('kingWhen', T('king')[L.boss.type]) + T('kingTxt')[L.boss.type] : T('ruleTxt')[L.rule]].filter(Boolean); if (tips.length && !lesson) say(tips.join(' '), 4 + tips.length * 1.5);
+    teach(tour ? 0 : stat.games < 2 && !told ? 1 : intro ? 3 : 0); if (tour) { lesson = 9; coach.start(green); } else if (green) coach.assist(); const { wild } = MAPS[land - 1], tips = [!vs && bag && T('boonUse', Object.keys(bag).map(k => T('boon')[k]).join(T('and'))), vs || !L.boss && !L.rule ? wild && T('wildTip')[wild[0]] : L.boss ? T('kingWhen', T('king')[L.boss.type]) + T('kingTxt')[L.boss.type] : T('ruleTxt')[L.rule]].filter(Boolean); if (tips.length && !lesson) say(tips.join(' '), 4 + tips.length * 1.5);
   }
   const mmss = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   const mine = () => T('myLv', camp.me), mean = () => num(Math.round(avg(deck()) * 10) / 10);      // 我几级，我这套卡平均几级
@@ -4626,7 +4760,7 @@ const HOME = (() => {
     $('endL').innerHTML = rows([S.score + ' / 5', F.score + ' / 5', S.kills, mmss(o.at)]);
     $('got').hidden = !first; if (first) { const [a, b, box] = $('got').children; a.textContent = fresh.length ? T('got') : T('chest'); b.textContent = fresh.length ? T('gotTip', at) : ''; if (fresh.length) minis(box, fresh); else box.replaceChildren(badge('vault', 104)); }
     $('bNext').hidden = !won || end; $('bCards').classList.toggle('alt', !weak); $('bAgain').classList.toggle('alt', weak || won && !end);
-    lesson = 0; say(''); endDot(); sheet('end'); snd.play(won ? 'win' : 'lose'); setTimeout(() => snd.play('coin'), won ? 900 : 700);
+    lesson = 0; say(''); endDot(); if (first && level === 1 && meAble()) coach.won(); else coach.stop(); sheet('end'); snd.play(won ? 'win' : 'lose'); setTimeout(() => snd.play('coin'), won ? 900 : 700);
   }
   const rows = l => l.map((r, i) => `<div><dt>${T('rows')[i]}</dt><dd>${r}</dd></div>`).join('');
   /* 和好友打的时候，打完以后和暂停那一页的几个按钮，意思不一样 */
@@ -4642,9 +4776,9 @@ const HOME = (() => {
   function banner(a, b) { const e = $('banner'); e.innerHTML = a + (b ? `<small>${b}</small>` : ''); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); clearTimeout(banT); banT = setTimeout(() => { e.classList.remove('go'); e.textContent = ''; }, 2600); }
   function say(s, sec, bad) { const e = $('tip'); if (s) e.textContent = s; e.classList.toggle('on', !!s); e.classList.toggle('bad', !!bad); tipEnd = s ? clock + (sec || 1.6) : 0; }
   const why = r => T('why')[r];
-  /* 教新手：1 选卡，2 放下去，3 拖地图 */
+  /* 教新手（和好友打的时候，不能停下来手把手教，就用这几句话）：1 选卡，2 放下去，3 拖地图。9：coach.js 正在教，别的话先不说 */
   function teach(n) { lesson = n; if (n) say(T('lessons')[n], n === 3 ? 14 : 60); }
-  function moved() { if (!store.get('big', 0)) store.set('big', 1); if (lesson === 3) { lesson = 0; say(T('miniTip'), 4); } }
+  function moved() { coach.did('moved'); if (!store.get('big', 0)) store.set('big', 1); if (lesson === 3) { lesson = 0; say(T('miniTip'), 4); } }
 
   /* 看不到的地方，自己的塔被打了：小地图闪，左上角出按钮，点一下就过去 */
   const hot = new Map();
@@ -4678,17 +4812,17 @@ const HOME = (() => {
     const rice = Math.max(0, S.rice); once('rice', Math.floor(rice + 1e-6), v => { $('riceN').textContent = v; }); $('riceF').style.transform = `scaleX(${(rice / RICE.max).toFixed(3)})`;
     once('fast', kind === 'demo' ? 1 : g.fast, v => { const e = $('fast'); e.hidden = v <= 1; e.textContent = times(v); $('rice').classList.toggle('x2', v > 1 && v < 3); $('rice').classList.toggle('x3', v >= 3); });
     S.hand.forEach((key, i) => {
-      const b = cards[i], k = CARDS[key];
-      once('c' + i, key, () => { b.classList.toggle('shut', !key); if (!key) { b.setAttribute('aria-label', why('locked')); return; } ART.icon(b.children[0], key); b.children[1].textContent = T('names')[key]; b.children[3].textContent = k.cost; b.children[4].textContent = T('lvs', g.lvOf(0, key)); b.dataset.kind = k.kind; b.setAttribute('aria-label', T('need', T('names')[key], k.cost)); });
-      if (k) once('l' + i, Math.round((1 - Math.min(1, rice / k.cost)) * 50) / 50, v => { b.children[2].style.transform = `scaleY(${v})`; });
+      const b = cards[i], k = CARDS[key], cost = SIM.price(S, i), cut = !!k && cost < k.cost;      // cut：开局送的半价卡
+      once('c' + i, key + (cut ? '½' : ''), () => { b.classList.toggle('shut', !key); b.classList.toggle('half', cut); b.dataset.half = T('half'); if (!key) { b.setAttribute('aria-label', why('locked')); return; } ART.icon(b.children[0], key); b.children[1].textContent = T('names')[key]; b.children[3].textContent = cost; b.children[4].textContent = T('lvs', g.lvOf(0, key)); b.dataset.kind = k.kind; b.setAttribute('aria-label', T('need', T('names')[key], cost)); });
+      if (k) once('l' + i, Math.round((1 - Math.min(1, rice / cost)) * 50) / 50, v => { b.children[2].style.transform = `scaleY(${v})`; });
     });
     once('next', S.queue[0], key => ART.icon($('next').lastElementChild, key));
     if (g.boss) {                                  // 大王：先倒数，出来以后是大血条
-      const u = g.king, name = T('king')[g.boss.type]; once('boss', u ? 'on' : g.crowned ? '' : Math.max(0, Math.ceil(BOSS.at - g.time)), v => { const e = $('boss'); e.hidden = v === ''; e.classList.toggle('on', v === 'on'); e.firstChild.textContent = v === 'on' ? name : T('kingSoon', name, v); });
+      const u = g.king, name = T('king')[g.boss.type]; once('boss', u ? 'on' : g.crowned ? '' : Math.max(0, Math.ceil(g.due - g.time)), v => { const e = $('boss'); e.hidden = v === ''; e.classList.toggle('on', v === 'on'); e.firstChild.textContent = v === 'on' ? name : T('kingSoon', name, mmss(v)); });
       if (u) once('kingHp', Math.ceil(u.hp / u.max * 200) / 200, v => { $('boss').lastChild.firstChild.style.transform = `scaleX(${v})`; });
     }
     if (life && lift.n < AIR.max && g.time >= lift.at && !lift.kind && !lesson && !g.over) offer(); once('air', life && !g.over && lift.kind, v => { $('air').hidden = !v; });
-    if (tipEnd && clock > tipEnd) { if (lesson === 1 || lesson === 2) teach(lesson); else { lesson = 0; say(''); } }
+    if (tipEnd && clock > tipEnd) { if (lesson === 1 || lesson === 2) teach(lesson); else { if (lesson !== 9) lesson = 0; say(''); } }
   }
   /* 空投：过一会儿左上角出来一个按钮，写着里面是什么。点了看广告，看完马上掉下来。现在没用的东西不给 */
   const AIR = { first: 40, next: 60, max: 2 }, USE = { rice: S => S.rice <= RICE.max - 7, dragon: S => S.hand[4] !== 'dragon', brute: () => true, heal: () => g.units.some(u => u.side === 0 && u.main && u.hp < u.max * 0.75) };
@@ -4700,8 +4834,8 @@ const HOME = (() => {
   function select(i) {
     if (i >= 0 && !inHand().hand[i]) { say(why('locked'), 2, true); snd.play('no'); return; }
     sel = i; stage.classList.toggle('aim', i >= 0); cards.forEach((b, j) => b.classList.toggle('sel', j === i)); if (i < 0) ptr = null; if (i < 0 || kind === 'demo') return;
-    const key = inHand().hand[i]; snd.play('pick'); info(key);
-    if (lesson === 1) teach(2); else if (!lesson && (known[key] || 0) < 3) { known[key] = (known[key] || 0) + 1; store.set('known', known); say(T('names')[key] + T('colon') + T('texts')[key], 5); }
+    const key = inHand().hand[i]; snd.play('pick'); info(key); coach.did('pick', key);
+    if (lesson === 1) teach(2); else if (!lesson && i === 4 && inHand().half === key) say(T('halfTip') + T('names')[key] + T('colon') + T('texts')[key], 6); else if (!lesson && (known[key] || 0) < 3) { known[key] = (known[key] || 0) + 1; store.set('known', known); say(T('names')[key] + T('colon') + T('texts')[key], 5); }
   }
 
   /* ---------- 放牌和移动地图 ---------- */
@@ -4714,7 +4848,7 @@ const HOME = (() => {
   const cast = key => ({ sticky: 'throw', hen: 'throw', wave: 'wave', dragon: 'roar', whirl: 'whoosh', rain: 'rainy', dust: 'gust', firework: 'launch', soul: 'soul', peach: 'throw', meteor: 'fall', clone: 'clone', lava: 'lava' }[key] || 'bomb');      // 技能的声音
   function place(p) {
     const key = inHand().hand[sel], r = kind === 'duel' ? room.play(sel, p) : g.play(0, sel, p.x, p.y);
-    if (r === 'ok') { fx.add({ kind: 'ring', x: p.x, y: p.y, s: 24, col: '#fff4da', life: 0.35 }); snd.play(kind === 'duel' && CARDS[key].kind === 'spell' ? cast(key) : 'pick'); select(-1); if (lesson === 2) teach(3); else if (!lesson) say(''); return; }
+    if (r === 'ok') { fx.add({ kind: 'ring', x: p.x, y: p.y, s: 24, col: '#fff4da', life: 0.35 }); snd.play(kind === 'duel' && CARDS[key].kind === 'spell' ? cast(key) : 'pick'); select(-1); coach.did('put', key); if (lesson === 2) teach(3); else if (!lesson) say(''); return; }
     say(why(r), 2, true); snd.play('no'); ptr = null;
     if (r === 'rice') { const e = $('rice'); e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); }
   }
@@ -4775,7 +4909,7 @@ const HOME = (() => {
 
   /* ---------- 按钮 ---------- */
   const tap = (id, f) => $(id).addEventListener('click', () => { snd.wake(); f(); });
-  all('[data-sheet]').forEach(b => b.addEventListener('click', () => sheet(b.dataset.sheet)));
+  all('[data-sheet]').forEach(b => b.addEventListener('click', () => { $('bTeach').hidden = kind !== 'demo'; sheet(b.dataset.sheet); })); tap('bTeach', () => { const was = level; school = true; begin('battle', 1); resume = was; });      // 规则那一页（从首页点进来的）可以再看一次新手教学
   tap('bPlay', () => { if (level > camp.open) { nope($('bPlay')); return; } begin('battle'); }); tap('bSound', () => snd.flip()); tap('bPause', () => pause(!shade)); tap('bGo', () => pause(false)); tap('bRe', () => { if (kind !== 'duel') return begin('redo'); pause(false); if (alone) room.stay(); else room.giveUp(); }); tap('bHome', () => begin('demo')); tap('bMenu', () => room.again(false));
   tap('bAgain', () => (kind === 'duel' ? room.again(true) : begin('demo'))); tap('bNext', () => begin('demo', level + 1)); tap('bBack', () => sheet(kind === 'demo' ? 'menu' : 'pause'));      // 打完先回首页：可以选开局带什么
   tap('bTriple', () => lobby.watch('triple', T('coins', num(loot * 3)), () => { camp.coins += loot * 2; save(); $('gain').children[1].textContent = T('gain', num(loot * 3)); $('gain').children[2].textContent = T('tripled'); $('bTriple').hidden = true; endDot(); again($('gain'), 'glow'); snd.play('coin'); }));
@@ -4796,6 +4930,10 @@ const HOME = (() => {
   function pick(n) { level = clamp(n, 1, LAST); if (plain() !== land || kind !== 'demo') begin('demo'); else menu(); }
   const ads = ADS.boot({ $, T, store, calm, onOpen() { held.clear(); drag = pan = ptr = null; }, onClose() { last = active = performance.now(); } });
   const lobby = HOME.boot({ $, T, num, tap, snd, store, camp, save, stat, again, make, minis, ads, calm, sheet, LOCK, COIN, level: () => level, pick, board: () => ({ bg, view, back, g }), deck: () => openDeck('menu'), dots: endDot, purse }), menu = () => lobby.show();
+  /* 新手教学。school：从“规则”那一页点进来，再看一次 */
+  let school = false, resume = 0;                 // resume：看完教学，首页还是选着原来那一关
+  const coach = COACH.boot({ $, T, view, cam, snd, again, calm, glide, game: () => g, held: inHand, picked: () => sel, busy: () => !!(drag || pan), flying: () => !!cam.go, price: i => SIM.price(inHand(), i), home: () => clamp(Math.min(NEST, COACH.ROAD + half() - 66 / view.s), Math.min(MAP.H / 2, half() - 24), Math.max(MAP.H / 2, MAP.H - half() + 14)), able: meAble,
+    clear() { select(-1); $('banner').textContent = ''; }, done(ok) { lesson = 0; school = false; store.set('taught', 1); if (ok) say(T('miniTip'), 5); } });
 
   /* ---------- 我的卡：换卡、升级。swap：'in' 要把 shown 放进卡组，'out' 要把 shown 换下来 ---------- */
   let shown = 'spear', swap = '';
@@ -4889,8 +5027,9 @@ const HOME = (() => {
         banner(T(e.side ? 'outerWon' : 'outerLost', e.lane), T(e.side ? 'front' : 'gift', e.n) + (e.fresh && !open ? T('fresh') : e.side ? '' : T('hold')));
         if (!e.side) { $('rice').dataset.n = T('plus', e.n); again($('rice'), 'gain'); } return;
       case 'armed': if (loud && !e.side) { if (sel === 4 && e.fresh) { drag = null; select(-1); } again(cards[4], 'pop'); $('rice').dataset.n = T('plus', e.n); again($('rice'), 'gain'); } return;      // 攻破高地，神龙和大米马上到手。正拿着第 5 张卡就先放下，不然会放错
-      case 'unlock': if (!loud) return; if (e.old) { if (!lesson) say(T('old'), 4); return; } open = true; again(cards[4], 'pop'); S('gold'); if (!lesson && g.time > 1) say(T('unlock', e.keys.map(k => T('names')[k]).join(T('and'))), 6); return;
-      case 'king': if (loud) { S('roar'); fx.shake = Math.max(fx.shake, 7); banner(T('kingIn', T('king')[e.type]), T('kingS', BOSS.prize)); again($('boss'), 'pop2'); } break;      // 大王
+      case 'treat': again(cards[4], 'pop'); return;      // 开局送的半价高级卡
+      case 'unlock': if (!loud) return; open = true; again(cards[4], 'pop'); S('gold'); if (!lesson && g.time > 1) say(T('unlock', e.keys.map(k => T('names')[k]).join(T('and'))), 6); return;
+      case 'king': if (loud) { S('roar'); fx.shake = Math.max(fx.shake, 7); banner(T('kingIn', T('king')[e.type]), T(e.mad ? 'kingMad' : 'kingS', BOSS.prize)); again($('boss'), 'pop2'); } break;      // 大王
       case 'fell': if (loud) { banner(T('kingDown', T('king')[e.type]), T('plus', e.n)); $('rice').dataset.n = T('plus', e.n); again($('rice'), 'gain'); S('gold'); } break;
       case 'revive': if (loud) { banner(...T('saved')); S('holy'); fx.shake = Math.max(fx.shake, 9); for (const [x, y] of e.gone) { fx.add({ kind: 'ring', x, y, s: 26, col: '#fff', life: 0.4 }); fx.burst(x, y - 9, 6, ['#fff', '#ffe08a'], 120, 3); } } break;
       case 'drop': if (loud && !e.side) { say(T('airGot', T('air')[e.kind]), 3); if (e.kind === 'rice') { $('rice').dataset.n = T('plus', SIM.DROPS.rice); again($('rice'), 'gain'); S('gold'); } else if (e.kind === 'dragon') { if (sel === 4) { drag = null; select(-1); } again(cards[4], 'pop'); S('roar'); } else S(e.kind === 'brute' ? 'horn' : 'holy'); } return;
@@ -4986,7 +5125,7 @@ const HOME = (() => {
     for (const s of magic) ART.spell(ctx, s, clock);
     fx.over(ctx); ART.over(ctx, g, clock, top, end); if (!calm) ART.weather(ctx, scene, v, MAP.W, top, end, clock);      // 树叶、下雨、下雪、火星
     for (const u of list) ART.health(ctx, u, g.locked(u));
-    const p = key && spot(ptr); if (p) ART.ghost(ctx, g, key, p.x, p.y, clock, S.rice >= CARDS[key].cost); for (const q of soon) if (q.soft) ART.soon(ctx, g, q, clock); else if (!q.s) ART.ghost(ctx, g, q.key, q.x, q.y, clock, true);
+    const p = key && spot(ptr); if (p) ART.ghost(ctx, g, key, p.x, p.y, clock, S.rice >= SIM.price(S, sel)); for (const q of soon) if (q.soft) ART.soon(ctx, g, q, clock); else if (!q.s) ART.ghost(ctx, g, q.key, q.x, q.y, clock, true);
     miniT -= dt; if (miniT <= 0 || pan || cam.go || cam.v) { miniT = 0.08; const h = half(), a = Math.max(7, cam.y - h); ART.mini(mctx, g, tiny, [7, a, MAP.W - 14, Math.min(MAP.H - 7, cam.y + h) - a], clock, hot); }
   }
   let active = performance.now();               // 首页放着 45 秒没人动，就停下来省电
@@ -4999,10 +5138,10 @@ const HOME = (() => {
     if (!paused) {
       clock += dt;
       if (kind === 'duel') { const o = room.step(); g = o.view; for (const e of o.events) react(e, o.quick); if (o.quick) hud = {}; }      // 和好友打：等两边的命令都到了才往前算
-      else { acc += dt; while (acc >= DT) { SIM.before(g); g.step(); acc -= DT; } for (const e of g.events.splice(0)) react(e); }
+      else { if (!coach.hold) acc += dt; while (acc >= DT) { SIM.before(g); g.step(); acc -= DT; } for (const e of g.events.splice(0)) react(e); }
       fx.step(dt); steer(dt); if (playing()) watch();
     }
-    draw(dt); drawHud();
+    draw(dt); drawHud(); coach.frame(dt, shade);
     if (g.over && !endAt) endAt = clock + 2.4;
     if (endAt > 0 && clock > endAt) { endAt = -1; if (life && g.over.win === 1 && g.saved[0] < 1) plea(); else finish(); }
   }
@@ -5013,7 +5152,7 @@ const HOME = (() => {
   if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else addEventListener('resize', fit);
   if (window.IntersectionObserver) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe($('game'));
   requestAnimationFrame(frame);
-  window.__game = { get g() { return g; }, begin, view, pace, cam, jump, speak, camp, save, menu, openDeck, touch, deck, avg, choose: pick, ads, lobby, plea, stat, get lift() { return lift; }, get life() { return life; }, get kind() { return kind; }, get level() { return level; }, get swap() { return swap; }, get shown() { return shown; }, finish, get room() { return room; } };
+  window.__game = { get g() { return g; }, begin, view, pace, cam, jump, speak, camp, save, menu, openDeck, touch, deck, avg, choose: pick, ads, lobby, coach, plea, stat, get lift() { return lift; }, get life() { return life; }, get kind() { return kind; }, get level() { return level; }, get swap() { return swap; }, get shown() { return shown; }, finish, get room() { return room; } };
 })();
 </script>
 </body>
