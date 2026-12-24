@@ -46,6 +46,8 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 #stage{position:relative;flex:1;min-height:0;touch-action:none;background:#3a7033;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #mini{position:absolute;right:6px;top:6px;border-radius:7px;box-shadow:0 0 0 2px #2a1410,0 0 0 3.5px var(--gold2),0 3px 10px #0008;touch-action:none;cursor:pointer}
+#ping{position:absolute;left:6px;top:6px;padding:2px 8px 2px 18px;border-radius:10px;background:#2a1410b8;color:var(--cream);font:600 11px/1.5 system-ui,-apple-system,sans-serif;pointer-events:none;--p:#ffc93d}#ping::before{content:'';position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--p)}#ping.good{--p:#7fe05a}#ping.bad{--p:#ff5a3c}
+#ping:not([hidden])+#alert{top:34px}
 #alert{position:absolute;left:8px;top:8px;min-height:40px;padding:0 14px;border-radius:12px;background:#a8261af2;color:#fff;font-size:14px;font-weight:700;box-shadow:0 0 0 2px #ffd0b8,0 3px 10px #0008;animation:ring .5s 3}
 @keyframes ring{50%{transform:scale(1.05)}}
 #banner{position:absolute;left:0;right:0;top:36%;text-align:center;font:900 40px/1.15 "Songti SC","STSong","Noto Serif SC",serif;color:var(--gold);text-shadow:3px 0 #3a130b,-3px 0 #3a130b,0 3px #3a130b,0 -3px #3a130b,2px 2px #3a130b,-2px 2px #3a130b,2px -2px #3a130b,-2px -2px #3a130b,0 6px #3a130b;opacity:0;pointer-events:none}
@@ -145,7 +147,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 #roomS{min-height:1.5em;font-size:15px;font-weight:700;color:var(--gold);text-wrap:balance}#roomS.good{color:#c4f08a}#bReady.calm{color:var(--cream);background:#5b4037;box-shadow:0 4px 0 #2a1410}
 /* 和好友打的时候：要等的小框、正在路上的卡 */
 #wait{position:absolute;left:50%;top:40%;z-index:3;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:84%;padding:12px 20px;border-radius:16px;text-align:center;background:#2a1410f0;box-shadow:0 0 0 2px var(--gold2),0 6px 24px #000a}#wait{text-wrap:balance}#wait .big{padding:9px 18px}#wait .big b{font-size:16px}
-.card.wait>canvas,.card.wait .nm{opacity:.35}.card.wait{animation:beat .7s infinite}
+
 /* 卡组 */
 .dk{position:relative;display:flex;align-items:center;gap:10px;width:min(480px,100%);padding:8px 13px;border-radius:14px;background:#3a1c15;box-shadow:0 0 0 2px #8a5f24;text-align:left}.dk:active{transform:translateY(2px)}
 .dk>span:first-child{flex:none}.dk .minis{flex:1;flex-wrap:wrap;justify-content:flex-end;height:36px;overflow:hidden}.dk small{display:block;font-size:12.5px;line-height:1.3;color:var(--dim)}.dk b{display:block;font-size:16px;line-height:1.3;white-space:nowrap}
@@ -231,7 +233,7 @@ html[lang=vi] .card .lvn{font-size:10px}html[lang=vi] .dk b{font-size:15px}html[
       <div class="team foe" data-a="aFoe"><span><i></i><i></i></span><i class="hq"></i><span><i></i><i></i></span><b data-t="foe"></b></div>
       <button class="ib" id="bSound" data-a="aSound"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z"/><path class="wave" d="M12.5 7.2a4 4 0 0 1 0 5.6M14.6 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M12.8 7.8l4.4 4.4m0-4.4l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </header>
-    <div id="stage"><canvas id="cv"></canvas><canvas id="mini" role="img" data-a="aMini"></canvas><button id="alert" hidden></button><div id="banner" aria-live="polite"></div><div id="tip" aria-live="polite"></div><div id="wait" aria-live="polite" hidden><b></b><button class="big" id="bStay" hidden><b data-t="stay"></b></button></div></div>
+    <div id="stage"><canvas id="cv"></canvas><canvas id="mini" role="img" data-a="aMini"></canvas><div id="ping" hidden></div><button id="alert" hidden></button><div id="banner" aria-live="polite"></div><div id="tip" aria-live="polite"></div><div id="wait" aria-live="polite" hidden><b></b><button class="big" id="bStay" hidden><b data-t="stay"></b></button></div></div>
     <footer id="tray">
       <div id="hand">
         <button class="card"><canvas width="176" height="144"></canvas><span class="nm"></span><i class="lack"></i><span class="ct"></span><span class="lvn"></span></button>
@@ -554,6 +556,9 @@ const SIM = (() => {
   /* 神龙从自己的大本营起飞，弯到这条路上，一直飞到对面最里面（y 从自己这边看）。这样打到家里的敌人也烧得到。flight：飞到 y 的时候 x 是多少 */
   const DRAGON = { from: 1262, to: 40, speed: 660, bend: [1000, 1180] };
   const flight = (lane, side, y) => { const [a, b] = DRAGON.bend, q = clamp(((side ? MAP.H - y : y) - a) / (b - a), 0, 1); return lane + (MAP.W / 2 - lane) * q * q * (3 - 2 * q); };
+  /* 放下去以后几秒落地：士兵、塔、穿山甲、石狮子，还有技能（几秒以后开始有用）。和好友打的时候，已经等了网络 early 秒，就少等这么多，加起来和自己玩一样快 */
+  const DROP = { unit: 0.55, tower: 0.6, dig: 0.9, quake: 0.7, least: 0.1 }, LEAD = { fire: 0.45, sticky: 0.4, hen: 0.4, whirl: 0.25, rain: 0.3, lava: 0.35, dust: 0.3, firework: 0.45, soul: 0.45, peach: 0.35, clone: 0.35, meteor: 1, thunder: 0.35 };
+  const fall = (c, early) => Math.max(DROP.least, (c.kind === 'tower' ? DROP.tower : UNITS[c.unit].dig ? DROP.dig : UNITS[c.unit].quake ? DROP.quake : DROP.unit) - early), lead = (key, early) => Math.min(early, LEAD[key] || 0);
   const CHICK = 1.5;                      // 变成小鸡以后，挨打更疼
   const RAGE = 12;                        // 塔卡放在三颗星、满血的塔上：加速几秒
   const ROCK = { wait: 1.3, r: 34, dmg: 260 };                                                  // 火山喷出来的石头：先有一个圈，再掉下来
@@ -698,8 +703,8 @@ const SIM = (() => {
       return true;
     }
 
-    /* 出牌。返回 'ok' 或者不能放的原因 */
-    play(side, slot, x, y) {
+    /* 出牌。返回 'ok' 或者不能放的原因。early：和好友打，这张卡在路上已经等了几秒 */
+    play(side, slot, x, y, early = 0) {
       const S = this.sides[side], key = S.hand[slot], c = CARDS[key], M = this.map, lv = key ? this.lvOf(side, key) : 1, k = grow(lv), m = this.might() * k;
       if (this.over) return 'over';
       if (!c) return 'locked';
@@ -709,13 +714,13 @@ const SIM = (() => {
       S.rice -= c.cost; S.played++; S.use[key] = (S.use[key] || 0) + 1;
       const q = slot === 4 ? S.elite : S.queue;
       S.hand[slot] = q.shift() || null; if (key === 'dragon' && S.loan) S.loan = false; else q.push(key);      // 破高地送的神龙，只能用一次
-      if (c.kind === 'spell') this.spells.push({ key, side, lane: at.x, x: key === 'dragon' ? M.W / 2 : at.x, y: key === 'dragon' ? (side ? M.H - DRAGON.from : DRAGON.from) : at.y, t: 0, n: 0, r: c.radius, dmg: c.dmg * m, hold: (c.hold || 0) * last(lv), copy: share(c, lv), done: new Set() });
+      if (c.kind === 'spell') this.spells.push({ key, side, lane: at.x, x: key === 'dragon' ? M.W / 2 : at.x, y: key === 'dragon' ? (side ? M.H - DRAGON.from : DRAGON.from) : at.y, t: lead(key, early), n: 0, r: c.radius, dmg: c.dmg * m, hold: (c.hold || 0) * last(lv), copy: share(c, lv), done: new Set() });
       else if (at.up) this.upgrade(at.up);
       else if (at.fix) { at.fix.hp = at.fix.max; this.ev('up', { x: at.x, y: at.y, lvl: 0, side }); }
       else if (at.rage) { at.rage.rage = RAGE; this.ev('up', { x: at.x, y: at.y, lvl: -1, side }); }
-      else if (c.kind === 'tower') this.make(side, c.unit, at.x, at.y, { wait: 0.9, mult: M.tough * k, power: M.tough * k, k });
+      else if (c.kind === 'tower') this.make(side, c.unit, at.x, at.y, { wait: fall(c, early), mult: M.tough * k, power: M.tough * k, k });
       else for (const [ox, oy] of formation(c.count)) {
-        this.make(side, c.unit, clamp(at.x + ox * (c.wide || 1), 8, M.W - 8), clamp(at.y + (side ? -oy : oy) * (c.wide || 1), 8, M.H - 6), { wait: UNITS[c.unit].dig ? 1.1 : 0.8, lane: near(M.lanes, at.x), mult: m, power: m, k });
+        this.make(side, c.unit, clamp(at.x + ox * (c.wide || 1), 8, M.W - 8), clamp(at.y + (side ? -oy : oy) * (c.wide || 1), 8, M.H - 6), { wait: fall(c, early), lane: near(M.lanes, at.x), mult: m, power: m, k });
       }
       this.ev('play', { side, key, x: at.x, y: at.y });
       return 'ok';
@@ -1586,7 +1591,17 @@ const SIM = (() => {
     return out;
   }
 
-  return { DT, SWING, LEVEL, TOPLV, UPCOST, MECOST, grow, last, MAP, RICE, LINE, UNITS, CARDS, DECK, START, LEVELS, pay, stats, FIRE_AT, DRAGON, flight, RAGE, ROCK, WILD, RUN, HOP, WAVE, SKILL, brain, Game, Bot, formation, rng, clamp, near };
+  /* 只给画面用：手机一秒画 60、90 或者 120 张，规则一秒走 60 步，两边对不上，人就会一顿一顿。
+     所以每走一步以前先记住大家在哪里（before），画的时候取两步中间的位置（between），画完马上放回去（between 给回来的那个函数）。规则一点都不会变 */
+  const trail = new WeakMap(), put = [], MOVES = [['units', ['x', 'y', 'walk', 'wait', 'air', 'swing']], ['shots', ['x', 'y', 'go']], ['spells', ['x', 'y', 't']]];
+  const before = g => { for (const [list, f] of MOVES) for (const o of g[list]) { let w = trail.get(o); if (!w) trail.set(o, w = new Float64Array(f.length)); for (let i = 0; i < f.length; i++) w[i] = o[f[i]]; } };
+  const back = () => { for (let i = 0; i < put.length; i += 3) put[i][put[i + 1]] = put[i + 2]; put.length = 0; };
+  const between = (g, k) => {
+    if (k < 1) for (const [list, f] of MOVES) for (const o of g[list]) { const w = trail.get(o); if (!w || Math.abs(o.x - w[0]) + Math.abs(o.y - w[1]) > 16) continue; for (let i = 0; i < f.length; i++) { const a = w[i], b = o[f[i]]; if (a !== b && a === a) { put.push(o, f[i], b); o[f[i]] = a + (b - a) * k; } } }
+    return back;
+  };
+
+  return { before, between, fall, lead, DROP, DT, SWING, LEVEL, TOPLV, UPCOST, MECOST, grow, last, MAP, RICE, LINE, UNITS, CARDS, DECK, START, LEVELS, pay, stats, FIRE_AT, DRAGON, flight, RAGE, ROCK, WILD, RUN, HOP, WAVE, SKILL, brain, Game, Bot, formation, rng, clamp, near };
 })();
 </script>
 <script>
@@ -1637,7 +1652,7 @@ const LANG = (() => {
     friend: '和好友打', roomT: '好友房间', invite: '把链接发给好友，点开就能和你打', share: '发给好友', copy: '复制链接', copied: '复制好了！', qrT: '好友就在旁边？扫一扫就能进来', shareS: '来和我打一局《竹桥大战》，点开就能玩：',
     roomS: { net: '正在连网…', off: '网络连不上，正在再试…', wait: '等好友进来…', join: '正在进房间…', sleep: '好友还没打开游戏。叫好友回到游戏里，就能连上', here: '好友来了！选好卡，点“准备好了”', me: '等好友准备…', pal: '好友准备好了，就等你', both: '马上开始！', gone: '好友断线了，正在等…', left: '好友离开了房间', full: '房间里已经有两个人了', old: '游戏更新了，请两个人都刷新一下', cant: '这里不能和好友打，请用手机浏览器打开网址' },
     ready: '准备好了', unready: '等一下，我再改改', refresh: '刷新', you: '我', pal: '好友', seat: { on: '准备好了', off: '还在选卡', gone: '断线了' }, mapT: '地图', any: '随机', lvT: '等级', even: ['都是 10 级', '用自己的'], termS: '地图和等级，开房间的人来选', aPrev: '上一张地图', aLater: '下一张地图',
-    netS: (d, ms) => (d ? '直接连上了' : '走中转') + ` · ${ms} 毫秒`, vs: '和好友打', noStop: '和好友打，不能暂停，战斗还在继续！', giveUp: '认输', stay: '不等了，算我赢', waitF: '等好友…', waitG: s => `好友断线了，等了 ${s} 秒`, catchUp: '正在赶上战斗…',
+    ping: (d, ms) => `${d ? '直连' : '中转'} ${ms} 毫秒`, netS: (d, ms) => (d ? '直接连上了' : '走中转') + ` · ${ms} 毫秒`, vs: '和好友打', noStop: '和好友打，不能暂停，战斗还在继续！', giveUp: '认输', stay: '不等了，算我赢', waitF: '等好友…', waitG: s => `好友断线了，等了 ${s} 秒`, catchUp: '正在赶上战斗…',
     won: '你赢了！', lost: '你输了', draw: '平手', vsEnd: { base: '好友拆掉了你的大本营', gave: '好友认输了', igave: '你认输了', left: '好友离开了，这一局算你赢', ileft: '你离开太久了，这一局算输', bad: '两台手机算得不一样，这一局不算' }, rematch: '再来一局', outRoom: '离开房间', toRoom: '回到房间',
   };
   const side = l => ['trái', 'phải'][l];
@@ -1685,7 +1700,7 @@ const LANG = (() => {
     friend: 'Đấu bạn bè', roomT: 'Phòng bạn bè', invite: 'Gửi link này cho bạn bè, mở ra là đấu được ngay', share: 'Gửi cho bạn bè', copy: 'Chép link', copied: 'Đã chép rồi!', qrT: 'Ngồi cạnh nhau? Đưa mã này cho họ quét', shareS: 'Vào đấu với mình một trận Đại Chiến Cầu Tre, mở ra là chơi được:',
     roomS: { net: 'Đang nối mạng…', off: 'Không có mạng, đang thử lại…', wait: 'Đang chờ bạn bè vào…', join: 'Đang vào phòng…', sleep: 'Chủ phòng chưa mở game. Nhắn họ quay lại trang game là nối được', here: 'Đủ hai người rồi! Chọn thẻ xong thì bấm “Sẵn sàng”', me: 'Đang chờ đối thủ sẵn sàng…', pal: 'Đối thủ sẵn sàng rồi, chỉ còn chờ bạn', both: 'Sắp bắt đầu!', gone: 'Đối thủ mất kết nối, đang chờ…', left: 'Đối thủ đã rời phòng', full: 'Phòng đã đủ hai người', old: 'Game có bản mới, cả hai hãy tải lại trang', cant: 'Ở đây không đấu bạn bè được, hãy mở link bằng trình duyệt điện thoại' },
     ready: 'Sẵn sàng', unready: 'Khoan, để tôi sửa', refresh: 'Tải lại trang', you: 'Bạn', pal: 'Đối thủ', seat: { on: 'Sẵn sàng', off: 'Đang chọn thẻ', gone: 'Mất kết nối' }, mapT: 'Bản đồ', any: 'Ngẫu nhiên', lvT: 'Cấp', even: ['Đều cấp 10', 'Cấp của mình'], termS: 'Người mở phòng chọn bản đồ và cấp', aPrev: 'Bản đồ trước', aLater: 'Bản đồ sau',
-    netS: (d, ms) => (d ? 'Nối thẳng' : 'Qua trạm') + ` · ${ms} ms`, vs: 'Đấu bạn bè', noStop: 'Đấu với bạn bè không dừng được, trận vẫn đang tiếp tục!', giveUp: 'Xin thua', stay: 'Không chờ nữa, tính tôi thắng', waitF: 'Đang chờ đối thủ…', waitG: s => `Đối thủ mất kết nối, đã chờ ${s} giây`, catchUp: 'Đang đuổi kịp trận đấu…',
+    ping: (d, ms) => `${d ? 'Thẳng' : 'Trạm'} ${ms} ms`, netS: (d, ms) => (d ? 'Nối thẳng' : 'Qua trạm') + ` · ${ms} ms`, vs: 'Đấu bạn bè', noStop: 'Đấu với bạn bè không dừng được, trận vẫn đang tiếp tục!', giveUp: 'Xin thua', stay: 'Không chờ nữa, tính tôi thắng', waitF: 'Đang chờ đối thủ…', waitG: s => `Đối thủ mất kết nối, đã chờ ${s} giây`, catchUp: 'Đang đuổi kịp trận đấu…',
     won: 'Bạn thắng!', lost: 'Bạn thua', draw: 'Hòa', vsEnd: { base: 'Đối thủ đã phá nhà chính của bạn', gave: 'Đối thủ xin thua', igave: 'Bạn đã xin thua', left: 'Đối thủ đã rời trận, tính bạn thắng', ileft: 'Bạn rời đi quá lâu, trận này tính thua', bad: 'Hai máy tính ra khác nhau, trận này không tính' }, rematch: 'Đấu lại', outRoom: 'Rời phòng', toRoom: 'Về phòng',
   };
   const all = { zh, vi }; let now = 'zh';
@@ -3075,13 +3090,13 @@ const ART = (() => {
     if (off && u.side) { if (u.moving) { const q = (t * 2 + u.id * 0.3) % 1; el(c, -u.fx * 7, -u.fy * 5, 2 + q * 4, 1 + q * 2); c.fillStyle = `rgba(240,230,200,${(0.3 * (1 - q)).toFixed(2)})`; c.fill(); } c.restore(); return; }      // 敌人的忍者：只有一点点灰尘
     if (off) c.globalAlpha *= 0.5; if (u.copy) { c.globalAlpha *= 0.82; el(c, 0, 0, u.r + 5, (u.r + 5) * 0.5); fs(c, 'rgba(190,140,255,.45)', 'rgba(232,212,255,.95)', 1.4); }
     if (u.wait > 0 && u.d && u.d.dig) {             // 穿山甲：地上先鼓起一堆土，再钻出来
-      const f = clamp(u.wait / 1.1, 0, 1), g = clamp((1 - f) * 2.2, 0, 1), j = Math.sin(t * 40) * 1.2 * f; el(c, j, 2, 20 * g, 9 * g); fs(c, '#8a6236', INK, 1.4); el(c, j - 3, -2 * g, 13 * g, 6 * g); fs(c, '#a97c48'); for (let i = 0; i < 7; i++) { const a = i * 0.9 + 3.2, q = (t * 2.4 + i * 0.29) % 1; el(c, Math.cos(a) * (6 + q * 17), -Math.sin(q * Math.PI) * 17 + 2, 2.4, 2); fs(c, i % 2 ? '#8a6236' : '#6d4b28', INK, 0.8); }
+      const f = clamp(u.wait / (u.soft || SIM.DROP.dig), 0, 1), g = clamp((1 - f) * 2.2, 0, 1), j = Math.sin(t * 40) * 1.2 * f; el(c, j, 2, 20 * g, 9 * g); fs(c, '#8a6236', INK, 1.4); el(c, j - 3, -2 * g, 13 * g, 6 * g); fs(c, '#a97c48'); for (let i = 0; i < 7; i++) { const a = i * 0.9 + 3.2, q = (t * 2.4 + i * 0.29) % 1; el(c, Math.cos(a) * (6 + q * 17), -Math.sin(q * Math.PI) * 17 + 2, 2.4, 2); fs(c, i % 2 ? '#8a6236' : '#6d4b28', INK, 0.8); }
       if (f > 0.42) { c.restore(); return; } c.scale(0.55 + (0.42 - f), 0.55 + (0.42 - f)); DRAW[u.type](c, u, t); c.restore(); return;
     }
     if (u.wait > 0 && u.d && u.d.quake) {           // 石狮子：从很高的天上掉下来，地上先有一个圈
-      const f = clamp(u.wait / 0.8, 0, 1), R = u.d.quake[1]; el(c, 0, 0, R, R * 0.94); fs(c, u.side ? 'rgba(255,90,50,.2)' : 'rgba(90,190,255,.2)', u.side ? '#ff8a62' : '#8fd4ff', 2); el(c, 0, 0, R * f, R * 0.94 * f); fs(c, null, '#fff', 1.6); shade(c, u.r * (1.4 - f), u.r * 0.55 * (1.4 - f)); c.translate(0, -f * f * 460);
+      const f = clamp(u.wait / (u.soft || SIM.DROP.quake), 0, 1), R = u.d.quake[1]; el(c, 0, 0, R, R * 0.94); fs(c, u.side ? 'rgba(255,90,50,.2)' : 'rgba(90,190,255,.2)', u.side ? '#ff8a62' : '#8fd4ff', 2); el(c, 0, 0, R * f, R * 0.94 * f); fs(c, null, '#fff', 1.6); shade(c, u.r * (1.4 - f), u.r * 0.55 * (1.4 - f)); c.translate(0, -f * f * 460);
     } else if (u.wait > 0) {
-      const f = clamp(u.wait / (u.bld ? 0.9 : 0.55), 0, 1);
+      const f = clamp(u.wait / (u.soft || (u.bld ? SIM.DROP.tower : SIM.DROP.unit / 0.75)), 0, 1);
       if (u.bld) { shade(c, u.r + 4, u.r * 0.45); c.scale(1, 1 - f * 0.92); }
       else { shade(c, u.r * (1.1 - f * 0.6), u.r * 0.42 * (1.1 - f * 0.6)); c.globalAlpha *= 1 - f * f * 0.9; c.translate(0, -f * f * 70); }
     } else if (u.rage > 0) { const q = 0.5 + 0.5 * Math.sin(t * 14); el(c, 0, -2, u.r + 7 + q * 2, (u.r + 7 + q * 2) * 0.55); c.fillStyle = `rgba(255,150,40,${(0.3 + q * 0.2).toFixed(2)})`; c.fill(); fs(c, null, '#ffb13d', 1.8); }
@@ -3125,6 +3140,40 @@ const ART = (() => {
     if (u.wait > 0 || (f >= 1 && !u.bld) || u.type === 'mine' || (u.side && hidden(u))) return;
     const top = u.hen > 0 ? 34 * clamp(u.r / 9, 0.95, 1.55) : TOP[u.type] + (u.air > 0 ? Math.sin((1 - u.air / HOP) * Math.PI) * 30 : 0), w = Math.max(12, u.r * 1.9), h = u.type === 'brute' ? 4.4 : 3;
     bar(c, u.x, u.y - top, w, h, f, col);
+  }
+
+  /* ---------- 一群人：先画在纸上，再贴到画面上 ----------
+     一个人要 25 到 90 笔，几十个人每一帧都重画就是一千多笔，手机会卡。所以每个人先画在大纸（sheet）的一个格子里：姿势一秒换十几次，
+     位置每一帧都动，看起来和直接画一样。正在掉下来的、跳着的、带大圈的（不在 BOX 里的）还是直接画。BOX：从脚下算，左、上、右、下要多大的格子（用 box.mjs 量的） */
+  const BOX = Object.fromEntries('outer 28 59 28 16,keep 32 79 32 17,hall 39 76 39 19,lion 33 68 33 16,grunt 21 31 21 12,flameT 31 82 31 18,puffer 38 59 37 23,mage 44 72 44 28,slinger 18 38 18 12,wolf 23 49 23 16,ninja 26 52 26 18,fisher 44 56 48 41,boomer 21 49 23 13,pangolin 44 56 44 39,keg 25 63 28 16,archer 26 41 26 13,buffalo 29 60 29 16,golem 59 86 59 53,wukong 44 71 44 28,monkey 31 39 31 20,phoenix 52 78 52 23,nest 27 36 26 16,brute 66 79 66 28,panda 36 73 34 16,bee 18 40 19 11,camel 29 73 29 16,rider 54 77 55 36,spear 44 48 44 30,yeti 35 70 34 17,doctor 20 46 20 13,snowman 23 41 22 13,arrowT 27 68 27 16,nezha 58 68 57 37,yama 63 73 63 33,octopus 39 70 39 18,scorpion 46 59 47 41,mine 15 16 15 11,houyi 34 57 34 19,monk 38 48 39 24,paper 19 43 21 11,elephant 33 86 33 18,dummy 26 52 26 13,crane 43 76 43 16,pirate 35 46 35 18,lantern 31 77 31 26,skyman 49 62 49 33,wealth 29 64 28 13,zombie 31 46 31 16,iceT 28 81 33 19,ghoul 26 39 26 16,cannonT 24 37 24 18,frog 26 51 26 16,terra 46 49 47 32,rocket 29 69 29 17,rubble 21 31 21 13,puppet 36 45 36 28,rattan 27 45 27 16,croc 48 61 49 44,queen 49 66 48 22,crossT 30 64 30 14,barn 27 49 28 13,camp 28 66 31 14,ghost 26 38 25 10'.split(',').map(s => { const [k, ...v] = s.split(' '); return [k, v.map(Number)]; })), HEN = [35, 52, 35, 18], PAGE = 1024;
+  class Crowd {
+    constructor() { this.sheets = []; this.rate = 600; this.clear(0); }                 // rate：一秒最多换几个姿势（所有人加起来）
+    clear(k) { this.k = k; this.cells = new Map(); this.free = {}; this.owe = this.n = 0; for (const s of this.sheets) s.rows = []; }
+    drop(u, e) { this.cells.delete(u); (this.free[e.size] = this.free[e.size] || []).push(e); }
+    take([l, t, r, b]) {                             // 找一个空格子。一样大的先用旧的
+      const { k } = this, w = Math.ceil((l + r) * k / 16) * 16, h = Math.ceil((t + b) * k / 16) * 16, size = w + 'x' + h, old = this.free[size]; let e = old && old.pop();
+      for (let i = 0; !e && i < 4; i++) {
+        let s = this.sheets[i]; if (!s) { const cv = document.createElement('canvas'); cv.width = cv.height = PAGE; this.sheets.push(s = { cv, x: cv.getContext('2d'), rows: [] }); }
+        const end = s.rows.reduce((m, q) => m + q.h + 2, 0); let q = s.rows.find(q => q.h === h && q.x + w <= PAGE); if (!q && end + h <= PAGE) s.rows.push(q = { h, x: 0, y: end }); if (!q) continue; e = { s, x: q.x, y: q.y, w, h, size }; q.x += w + 2;
+      }
+      if (e) { e.ox = Math.round(l * k); e.oy = Math.round(t * k); e.at = -1; } return e;
+    }
+    pose(u, e, t) { const { x } = e.s, { k } = this; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(e.x, e.y, e.w, e.h); x.save(); x.beginPath(); x.rect(e.x, e.y, e.w, e.h); x.clip(); x.setTransform(k, 0, 0, k, e.x + e.ox - u.x * k, e.y + e.oy - u.y * k); unit(x, u, t); x.restore(); e.at = t; }
+    /* list 从远到近排好了。k、X、Y：地图画到画面上，放大几倍、从哪里开始 */
+    draw(c, list, t, dt, k, X, Y) {
+      if (k !== this.k) this.clear(k); const n = ++this.n, work = []; this.owe = Math.max(-12, Math.min(12, this.owe + this.rate * dt));
+      for (const u of list) {
+        const hen = u.hen > 0, more = u.turned || u.gold > 0 || u.daze > 0 || u.blind > 0 || u.toxin > 0, key = (hen ? 'hen' : u.type) + (more ? '*' : ''); let b = !BOX[u.type] || u.wait > 0 || u.air > 0 || (u.side && hidden(u)) ? null : hen ? HEN : BOX[u.type]; if (b && more) b = [Math.max(28, b[0]), b[1] + 14, Math.max(28, b[2]), b[3] + 3];      // 头上有东西的，格子大一点
+        let e = this.cells.get(u); if (e && (!b || e.key !== key)) { this.drop(u, e); e = null; } if (!b) continue;
+        if (!e) { if (!(e = this.take(b))) continue; e.key = key; this.cells.set(u, e); } e.seen = n; e.u = u; e.due = e.at < 0 || t < e.at ? 1e9 : (t - e.at) * (u.moving || u.swing > 0 ? 1 : u.bld ? 0.4 : 0.6); if (e.due > 0.03) work.push(e);
+      }
+      work.sort((a, b) => b.due - a.due); for (const e of work) { if (e.due < 1e9 && this.owe < 1) break; this.owe--; this.pose(e.u, e, t); }      // 最久没换姿势的先画
+      let flat = false; for (const u of list) {
+        const e = this.cells.get(u); if (!e || e.seen !== n) { if (flat) { c.setTransform(k, 0, 0, k, X, Y); flat = false; } unit(c, u, t); continue; }
+        if (!flat) { c.setTransform(1, 0, 0, 1, 0, 0); flat = true; } const x = X + u.x * k - e.ox, y = Y + u.y * k - e.oy, m = u.moving; c.drawImage(e.s.cv, e.x, e.y, e.w, e.h, m ? x : Math.round(x), m ? y : Math.round(y), e.w, e.h);
+      }
+      if (flat) c.setTransform(k, 0, 0, k, X, Y); if (n % 60 === 0) for (const [u, e] of this.cells) if (e.seen < n - 30) this.drop(u, e);
+    }
   }
 
   /* ---------- 地图 ---------- */
@@ -3499,7 +3548,7 @@ const ART = (() => {
     else if (s.key === 'fire') FIRE_AT.forEach((at, n) => { for (let i = 0; i < 4; i++) { const f = (s.t - at + 0.42 + i * 0.03) / 0.42; if (f < 0 || f > 1) continue; const q = (n * 4 + i) * 2.4, d = s.r * (0.2 + 0.2 * i); flame(c, s.x + Math.cos(q) * d + (1 - f) * 46, s.y + Math.sin(q) * d - (1 - f) * 190, 1.15, 0.24); } });
     else if (s.key === 'sticky') { const f = s.t / 0.4; if (f < 1) { c.translate(s.x + (1 - f) * 40, s.y - (1 - f) * 200); c.rotate(f * 5); cake(c, 0, 0, 1.7); } }
     else if (s.key === 'hen') { const f = s.t / 0.4; if (f < 1) { c.translate(s.x + (1 - f) * 34, s.y - (1 - f) * 230); c.rotate((1 - f) * 2.4); NEW.egg(c, 0, 0, 2); } }
-    else if (s.key === 'wave') { c.globalAlpha = clamp(Math.min(s.t / 0.08, (WAVE.time - s.t) / 0.16), 0, 1); c.translate(s.x, s.y); NEW.surf(c, s.r, s.side ? 1 : -1, t); }
+    else if (s.key === 'wave') { c.globalAlpha = clamp(Math.min((s.t + (s.pre || 0)) / 0.08, (WAVE.time - s.t) / 0.16), 0, 1); c.translate(s.x, s.y); NEW.surf(c, s.r, s.side ? 1 : -1, t); }
     else if (s.key === 'whirl') { const a = clamp(Math.min(s.t / 0.25, (0.25 + s.hold - s.t) / 0.25), 0, 1); c.globalAlpha = a; tornado(c, s.x + Math.sin(t * 3) * 5, s.y + 6, 0.7 + a * 0.5, t); }
     else if (s.key === 'rain') { const a = clamp(Math.min(s.t / 0.2, (0.3 + s.hold - s.t) / 0.3), 0, 1); c.globalAlpha = a; c.lineCap = 'round'; for (let i = 0; i < 22; i++) { const q = (t * 2.1 + i * 0.37) % 1, x = s.x + ((i * 37.7) % (s.r * 1.7)) - s.r * 0.85, y = s.y - 128 + q * (118 + (i % 5) * 9); line(c, x, y, x - 1.6, y + 11, 'rgba(190,245,255,.85)', 1.9); } c.lineCap = 'butt'; cloud(c, s.x + Math.sin(t * 2) * 3, s.y - 142 - (1 - a) * 14, 1.45, ['#eaf6fb', '#fff']); }
     else if (s.key === 'lava') { const f = s.t / 0.35; if (f < 1) boulder(c, s.x + (1 - f) * 60, s.y - (1 - f) * 210, 0.75, t); else { c.globalAlpha = clamp((0.35 + s.hold - s.t) / 0.5, 0, 1); for (let i = 0; i < 5; i++) { const b = i * 1.26 + 0.5, z = s.r * (0.45 + 0.09 * i); flame(c, s.x + Math.cos(b) * z, s.y + Math.sin(b) * z * 0.9, 0.5 + 0.16 * Math.sin(t * 13 + i * 2), Math.sin(t * 6 + i) * 0.2); } } }
@@ -3507,7 +3556,7 @@ const ART = (() => {
     else if (s.key === 'rock') { const f = (s.t - ROCK.wait + 0.55) / 0.55; if (s.t > 0 && f > 0 && f < 1) boulder(c, s.x + (1 - f) * 46, s.y - (1 - f) * 330, 1.15, t, 0.14); }
     else if (s.key === 'clone') { const f = clamp(s.t / 0.35, 0, 1), a = clamp((0.7 - s.t) / 0.35, 0, 1); c.globalAlpha = a; for (let i = 0; i < 9; i++) { const q = i * 2.4, d = s.r * 0.8 * Math.sqrt((i + 0.5) / 9); star(c, s.x + Math.cos(q) * d, s.y + Math.sin(q) * d - f * 34, 4.6 * a + 1); } }
     else if (s.key === 'thunder') { const a = clamp(Math.min(s.t / 0.2, (1.3 - s.t) / 0.25), 0, 1); c.globalAlpha = a; cloud(c, s.x + Math.sin(t * 5) * 2, s.y - 158 - (1 - a) * 16, 1.35); }
-    else if (s.key === 'dragon') { c.globalAlpha = clamp(Math.min(s.t / 0.15, ((DRAGON.from - DRAGON.to) / DRAGON.speed - s.t) / 0.2), 0, 1); dragon(c, s, t); }
+    else if (s.key === 'dragon') { c.globalAlpha = clamp(Math.min((s.t + (s.pre || 0)) / 0.15, ((DRAGON.from - DRAGON.to) / DRAGON.speed - s.t) / 0.2), 0, 1); dragon(c, s, t); }
     c.restore();
   }
 
@@ -3592,6 +3641,12 @@ const ART = (() => {
     c.restore();
   }
 
+  /* 和好友打：卡放下去，要过一会儿两台手机才一起算。人先开始往下掉，规则里的人出来了接着掉（soft），就感觉不到在等 */
+  function soon(c, g, q, t) {
+    const left = q.all - q.age, M = g.map, k = CARDS[q.key], bld = k.kind === 'tower', wide = k.wide || 1, o = { wait: left, soft: q.soft, bld }; if (bld) return unit(c, doll(k.unit, 0, q.x, q.y, o), t);
+    for (const [x, y] of formation(k.count).slice().sort((a, b) => a[1] - b[1])) unit(c, doll(k.unit, 0, clamp(q.x + x * wide, 8, M.W - 8), clamp(q.y + y * wide, 8, M.H - 6), o), t);
+  }
+
   /* 卡片上的小图 */
   function icon(cv, key) {
     const c = cv.getContext('2d'), w = cv.width, h = cv.height, k = CARDS[key];
@@ -3647,7 +3702,7 @@ const ART = (() => {
     else if (key === 'dragon') { c.save(); c.translate(-3, 7); c.rotate(0.42); c.scale(1.06, 1.06); dragon(c, { side: 0, x: 3, y: 27, still: 1 }, 0.62); c.restore(); }
   }
 
-  return { TEAM, GOLD, INK, GEM, look, scene, under: LAND.under, over: LAND.over, orb, unit, hidden, health, ground, water, weather, mini, shot, below, spell, Fx, zones, ghost, icon, label, el, bar };
+  return { TEAM, GOLD, INK, GEM, look, scene, under: LAND.under, over: LAND.over, orb, unit, hidden, health, ground, water, weather, mini, shot, below, spell, Fx, Crowd, zones, ghost, soon, icon, label, el, bar };
 })();
 </script>
 <script>
@@ -3656,8 +3711,8 @@ const ART = (() => {
    中转是公开的，所以每句话都用链接里的钥匙锁上（AES-GCM），房间的地址也是算出来的乱码。以后有了自己的服务器，只要换 RELAYS。 */
 const NET = (() => {
   'use strict';
-  const VER = 'be139cee';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
-  const RELAYS = ['wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt'], ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+  const VER = 'c706eb79';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
+  const RELAYS = ['wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
   const DEAD = 7000, OLD = -1e9;                                         // 多久没声音，就当对方断线了
   const enc = new TextEncoder(), dec = new TextDecoder(), now = () => performance.now(), G = globalThis;
   const bytes = n => crypto.getRandomValues(new Uint8Array(n)), hex = b => [...b].map(v => v.toString(16).padStart(2, '0')).join('');
@@ -3672,7 +3727,7 @@ const NET = (() => {
     const o = new Uint8Array(1 + l.length + n); o[0] = head; o.set(l, 1); let at = 1 + l.length; for (const p of parts) { o.set(p, at); at += p.length; } return o;
   };
   class Relay {
-    constructor(url, topic, hear, change) { Object.assign(this, { url, topic, hear, change, ws: null, up: false, off: false, tries: 0, heard: OLD, last: 0, asked: 0, timer: 0 }); this.dial(); }
+    constructor(url, topic, hear, change) { Object.assign(this, { url, topic, hear, change, ws: null, up: false, off: false, tries: 0, heard: OLD, way: 1e9, last: 0, asked: 0, timer: 0 }); this.dial(); }
     drop() { const w = this.ws; this.ws = null; this.up = false; clearTimeout(this.timer); if (w) { w.onopen = w.onmessage = w.onclose = w.onerror = null; try { w.close(); } catch (e) { /* 已经断了 */ } } }
     later() { this.drop(); this.change(); if (!this.off) this.timer = setTimeout(() => this.dial(), Math.min(15000, 500 * 2 ** Math.min(5, this.tries++))); }
     dial() {
@@ -3739,9 +3794,9 @@ const NET = (() => {
       this.relays = RELAYS.map(u => new Relay(u, hex(a.slice(0, 16)), (b, r) => this.unlock(b, r), () => { if (this.relays.some(r => r.up)) this.helloAt = Math.min(this.helloAt, now() - 900); this.on.change(); }));
     }
     async unlock(b, r) { let p; try { p = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, this.key, b.slice(12)))); } catch (e) { return; } this.got(p, r); }      // 打不开的，不是这个房间的话
-    async cast(p, road) {                            // 走中转。刚才在哪个中转听到对方，就用哪个；不知道就都发
-      const up = this.relays.filter(r => r.up); if (!up.length || !this.key) return; const t = now(), good = up.find(r => t - r.heard < 3000), iv = bytes(12), b = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.key, enc.encode(p))), o = new Uint8Array(12 + b.length); o.set(iv); o.set(b, 12);
-      for (const r of road || !good ? up : [good]) r.send(o);
+    async cast(p, road) {                            // 走中转。刚才在哪个中转听到对方，就用哪个；不知道就都发。打的时候用最快的两个：谁先到用谁的，一条堵了也不用等
+      const up = this.relays.filter(r => r.up); if (!up.length || !this.key) return; const t = now(), n = this.pulse ? 2 : 1, good = up.filter(r => t - r.heard < 3000).sort((a, b) => a.way - b.way), iv = bytes(12), b = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.key, enc.encode(p))), o = new Uint8Array(12 + b.length); o.set(iv); o.set(b, 12);
+      for (const r of road || good.length < n ? up : good.slice(0, n)) r.send(o);
     }
     hi(to) { return JSON.stringify({ f: this.sid, t: to || '', h: this.card() }); }
     card() { return Object.assign({ v: VER, w: this.who }, this.info()); }
@@ -3755,25 +3810,26 @@ const NET = (() => {
       if (p.h) {
         if (p.h.v !== VER) { this.on.deny('old'); if (t - this.oldAt > 3000) { this.oldAt = t; this.cast(this.hi(p.f), 1); } return; }
         if (c && c !== L && c.who !== p.h.w && this.alive(t)) { if (this.on.boss()) this.cast(JSON.stringify({ f: this.sid, t: p.f, q: 'full' }), 1); return; }      // 已经有两个人了
-        if (!L) { L = { sid: p.f, who: p.h.w, out: [], sn: 0, rn: 0, buf: new Map(), seen: t, near: OLD, both: false, k: 0, kAt: 0, rtt: 0, ok: false, owe: 0, sent: OLD, calls: 0 }; this.links.set(p.f, L); }
+        if (!L) { L = { sid: p.f, who: p.h.w, out: [], sn: 0, rn: 0, buf: new Map(), seen: t, near: OLD, both: false, k: 0, sk: 0, kAt: 0, rtt: 0, ok: false, owe: 0, sent: OLD, calls: 0 }; this.links.set(p.f, L); }
         L.info = p.h; if (!p.t) L.ok = false; L.owe = L.owe || t - 61;
         if (c !== L) this.meet(L, t);
       }
       if (!L || L !== this.cur) { if (p.t && !p.h && t - this.oldAt > 800) { this.oldAt = t; this.cast(this.hi(p.f), 1); } return; }
-      L.seen = t; if (p.t) L.ok = true; if (road) road.heard = t; else L.near = t; L.both = !!p.n;
+      L.seen = t; if (p.t) L.ok = true; if (!road) L.near = t; else { road.heard = t; if (p.k) road.way = road.way < 1e9 ? road.way * 0.9 + (t - p.k) * 0.1 : t - p.k; }      // way：这个中转多慢（只能互相比）
+      if (p.k && p.k === L.k) return; if (p.k && p.k < L.k) p.e = p.g = p.k = null; else L.both = !!p.n;      // 同一句话从几条路来：只用最先到的。晚到的旧话：只看里面的信
       if (p.e) { const r = t - p.e[0] - p.e[1]; if (r >= 0 && r < 20000) L.rtt = L.rtt ? L.rtt * 0.8 + r * 0.2 : r; } if (p.k) { L.k = p.k; L.kAt = t; }
       if (p.a) L.out = L.out.filter(m => m.n > p.a);
       if (p.m) { L.owe = L.owe || t; for (const [n, m] of p.m) if (n > L.rn) L.buf.set(n, m); while (L.buf.has(L.rn + 1)) { const m = L.buf.get(++L.rn); L.buf.delete(L.rn); if (m.x) L.direct.take(m); else this.on.mail(m); if (this.off || this.cur !== L) return; } }
       if (p.g) this.on.pulse(p.g, L.rtt / 2); this.tick(t);
     }
     meet(L, t) {                                     // 换了一个对方（第一次来、刷新了页面、另一个人）
-      if (this.cur) { this.cur.calls = this.cur.direct.n; this.cur.direct.close(); } this.cur = L; L.seen = t; L.ok = false; L.near = OLD; L.both = false; this.was = true;
+      if (this.cur) { this.cur.calls = this.cur.direct.n; this.cur.direct.close(); } for (const r of this.relays) r.way = 1e9; this.cur = L; L.seen = t; L.ok = false; L.near = OLD; L.both = false; this.was = true;
       L.direct = new Direct(m => this.mail(L, m), s => { let p; try { p = JSON.parse(s); } catch (e) { return; } if (this.cur === L) this.got(p, null); }, () => this.on.change(), L.calls); this.on.peer(L.info); this.on.change();
     }
     mail(L, m) { L.out.push({ n: ++L.sn, m, at: OLD }); if (!this.soon) { this.soon = true; queueMicrotask(() => { this.soon = false; this.flush(); }); } }
     send(m) { if (this.cur) this.mail(this.cur, m); }                    // 一定会送到、按顺序到的信
     flush(t = now()) {
-      const L = this.cur; if (this.off || !L) return; const p = { f: this.sid, t: L.sid, k: Math.round(t), a: L.rn }, gap = Math.max(600, L.rtt * 2.5); let size = 0; if (L.k) p.e = [L.k, Math.round(t - L.kAt)]; if (!L.ok) p.h = this.card(); if (this.near(L, t)) p.n = 1;
+      const L = this.cur; if (this.off || !L) return; const p = { f: this.sid, t: L.sid, k: L.sk = Math.max(Math.round(t), L.sk + 1), a: L.rn }, gap = Math.max(600, L.rtt * 2.5); let size = 0; if (L.k) p.e = [L.k, Math.round(t - L.kAt)]; if (!L.ok) p.h = this.card(); if (this.near(L, t)) p.n = 1;
       const list = []; for (const m of L.out) { if (t - m.at < gap) continue; if (size > 14000) break; m.at = t; m.s = m.s || JSON.stringify(m.m).length; size += m.s; list.push([m.n, m.m]); } if (list.length) p.m = list; const g = this.pulse && this.pulse(); if (g) p.g = g;
       L.owe = 0; L.sent = t; const s = JSON.stringify(p), d = L.direct.put(s); if (!d || !this.sure(t)) this.cast(s);
     }
@@ -3782,7 +3838,7 @@ const NET = (() => {
       if (live !== this.was) { this.was = live; if (!live) this.lostAt = t; this.on.change(); }
       if (!live) { const age = t - this.lostAt; if (t - this.helloAt > (age < 15000 ? 1000 : this.on.boss() && !L ? 10000 : age < 90000 ? 2000 : 5000)) { this.helloAt = t; this.cast(this.hi(), 1); } }
       if (!L) return; const gap = Math.max(600, L.rtt * 2.5);
-      if ((L.owe && t - L.owe > 60) || t - L.sent > (live ? (this.pulse ? (sure ? 48 : 145) : 1000) : 1500) || L.out.some(m => t - m.at > gap)) this.flush(t);
+      if ((L.owe && t - L.owe > 60) || t - L.sent > (live ? (this.pulse ? (sure ? 48 : 110) : 1000) : 1500) || L.out.some(m => t - m.at > gap)) this.flush(t);
       if (live && this.sid < L.sid) L.direct.tick(t, t - L.near);
     }
     wake() { const t = now(); if (this.off) return; if (this.cur) { this.cur.seen = Math.max(this.cur.seen, t - DEAD + 3000); } this.lostAt = t; this.helloAt = OLD; for (const r of this.relays) r.check(t); this.tick(t); }      // 手机刚醒过来，或者刚有网
@@ -3795,10 +3851,10 @@ const NET = (() => {
 </script>
 <script>
 /* 和好友打：两台手机各算各的，只告诉对方“我在第几回合放了哪张卡”。地图、种子、命令都一样，算出来的战斗就一模一样。
-   一回合 = 6 步 = 0.1 秒。要等对方说“这一回合以前我不会再放卡了”，才能往前算，所以两边不会不一样。这里不碰画面，可以单独跑测试 */
+   一回合 = 3 步 = 0.05 秒。要等对方说“这一回合以前我不会再放卡了”，才能往前算，所以两边不会不一样。这里不碰画面，可以单独跑测试 */
 const DUEL = (() => {
   'use strict';
-  const { Game, DT, CARDS, MAP, clamp } = SIM, H = MAP.H, TURN = 6, FREE = 9, MARK = 50, FAR = 30, END = 1e9, now = () => performance.now();      // FREE：开头这几回合谁都不能放卡，FAR：我看不到画面的时候，先答应几回合不放卡
+  const { Game, DT, CARDS, MAP, clamp } = SIM, H = MAP.H, TURN = 3, RATE = 60 / TURN, MS = 1000 / RATE, FREE = 18, MARK = 100, FAR = 60, END = 1e9, now = () => performance.now();      // RATE：一秒几回合，MS：一回合几毫秒，FREE：开头这几回合谁都不能放卡，FAR：我看不到画面的时候，先答应几回合不放卡
   const one = v => Math.round(v * 10) / 10, num = new Float64Array(1), word = new Uint32Array(num.buffer);
   /* 现在的战斗算成一个数字。两台手机的数字不同，就是哪里算得不一样了 */
   const sum = g => { let h = 2166136261; const add = v => { num[0] = v; h = Math.imul(h ^ word[0], 16777619); h = Math.imul(h ^ word[1], 16777619); }; for (const u of g.units) { add(u.id); add(u.x); add(u.y); add(u.hp); } for (const s of g.sides) add(s.rice); add(g.shots.length); add(g.time); return h >>> 0; };
@@ -3807,41 +3863,42 @@ const DUEL = (() => {
     /* o：{ id, seed, sides, rocks, wild }。断线回来的还有 orders（到现在的命令）、fin、turn。me：我是哪一边（0 下面，1 上面） */
     constructor(o, me) {
       this.o = { id: o.id, seed: o.seed, sides: o.sides, rocks: o.rocks, wild: o.wild, land: o.land }; this.id = o.id; this.me = me; this.orders = o.orders || [[], []]; this.fin = o.fin || [FREE, FREE];
-      this.acked = 0; this.delay = 4; this.far = false; this.still = 0; this.goal = o.turn || 0; this.low = 99; this.lowAt = now(); this.lows = [99, 0]; this.seen = 0; this.easy = 0; this.bad = 0; this.theirs = null; this.peer = null; this.build();
+      this.acked = 0; this.delay = 6; this.far = false; this.still = 0; this.goal = o.turn || 0; this.low = 99; this.lowAt = now(); this.lows = [99, 0]; this.seen = 0; this.easy = 0; this.need = 3; this.bad = 0; this.theirs = null; this.peer = null; this.build();
     }
     build() { const { seed, sides, rocks, wild } = this.o; this.g = new Game({ seed, sides, rocks, wild }); this.view = this.me ? mirror(this.g) : this.g; this.turn = this.sub = this.acc = 0; this.next = [0, 0]; this.marks = new Map(); this.mark = null; this.gave = -1; }
     get clock() { return this.turn + (this.sub + this.acc / DT) / TURN; }
     get over() { return this.g.over; }
     get busy() { return this.turn < this.goal; }                         // 正在赶上（刚刚回来，前面的战斗要快快算一遍）
 
-    /* 我的命令：过几回合才算数，对方才来得及知道。x、y 是我看到的位置。认输：slot = -1 */
-    order(slot, key, x, y) { const t = Math.max(this.turn + this.delay, this.fin[this.me] + 1); this.orders[this.me].push([t, slot, key || '', one(x || 0), one(this.me ? H - y : y || 0)]); return t; }
+    /* 我的命令：过几回合才算数，对方才来得及知道。x、y 是我看到的位置，最后一个是现在的时间（等了多久，落地就少等多久）。认输：slot = -1 */
+    order(slot, key, x, y) { const t = Math.max(this.turn + this.delay, this.fin[this.me] + 1); this.orders[this.me].push([t, slot, key || '', one(x || 0), one(this.me ? H - y : y || 0), one(this.clock)]); return t; }
 
     /* 告诉对方的话：[哪一局, 我算到哪里, 哪一回合以前我不会再放卡, 你的命令我收到几个, 我的余量, 从第几个命令开始, 你还没确认的命令, 数字] */
     pulse() { const m = this.me; this.fin[m] = this.g.over ? END : Math.max(this.fin[m], this.turn + (this.far ? FAR : this.delay) - 1); return [this.id, one(this.clock), this.fin[m], this.orders[1 - m].length, this.lows, this.acked, this.orders[m].slice(this.acked), this.mark]; }
     /* 收到对方的话。lag：在路上大约走了几毫秒 */
     take(p, lag) {
       const [id, clock, fin, got, lows, from, list, mark] = p, o = 1 - this.me, L = this.orders[o], t = now(); if (id !== this.id || from > L.length) return; for (let i = L.length - from; i < list.length; i++) L.push(list[i]);
-      if (!this.busy) this.low = Math.min(this.low, this.fin[o] - this.clock); this.fin[o] = Math.max(this.fin[o], fin); this.acked = Math.min(got, this.orders[this.me].length); this.peer = { clock: clock + lag / 100, at: t };
+      if (!this.busy) this.low = Math.min(this.low, this.fin[o] - this.clock); this.fin[o] = Math.max(this.fin[o], fin); this.acked = Math.min(got, this.orders[this.me].length); this.peer = { clock: clock + lag / MS, at: t };
       if (t - this.lowAt > 2000) { this.lows = [one(this.low), this.lows[1] + 1]; this.low = 99; this.lowAt = t; }
       if (lows[1] !== this.seen) { this.seen = lows[1]; this.tune(lows[0]); } if (mark) { this.theirs = mark; this.check(); }
     }
-    /* 对方的余量：我的话到的时候，他还能往前算几回合。快没有了，我的卡就晚一点算数；一直很多，就早一点 */
-    tune(n) { if (this.far || n > 20) return; if (n < 0.4) { this.delay = Math.min(12, this.delay + (n < -0.4 ? 2 : 1)); this.easy = 0; } else if (n > 2) { if (++this.easy >= 3) { this.easy = 0; this.delay = Math.max(3, this.delay - 1); } } else this.easy = 0; }
+    /* 对方的余量：我的话到的时候，他还能往前算几回合。快没有了，我的卡就晚一点算数；一直很多，就早一点。停过几次以后，要稳定很久（need）才敢再早 */
+    tune(n) { if (this.far || n > 40) return; if (n < 0) { this.delay = Math.min(24, this.delay + (n < -0.6 ? 2 : 1)); this.easy = 0; this.need = Math.min(24, this.need * 2); } else if (n > 1) { if (++this.easy >= this.need) { this.easy = 0; this.delay = Math.max(3, this.delay - 1); } } else this.easy = 0; }
     /* 我比对方快几回合。快了就慢一点点，慢了就快一点点，两边才一直差不多 */
-    get lead() { const p = this.peer; return p ? this.clock - Math.min(p.clock + (now() - p.at) / 100, this.fin[this.me] + 1) : 0; }
-    get pace() { const d = this.lead; return d < -8 ? 3 : 1 - clamp(d * 0.03, -0.1, 0.1); }
+    get lead() { const p = this.peer; return p ? this.clock - Math.min(p.clock + (now() - p.at) / MS, this.fin[this.me] + 1) : 0; }
+    /* 对方的话快用完了（left：还能往前算几回合），先慢一点走，尽量不要突然停住 */
+    get pace() { const d = this.lead, left = this.fin[1 - this.me] + 1 - this.clock; return d < -16 ? 3 : (1 - clamp(d * 0.015, -0.1, 0.1)) * (left < 1.2 ? clamp(0.35 + left * 0.55, 0.35, 1) : 1); }
 
     /* 往前算 dt 秒。对方的话还没到就停下来等（still：等了几秒）。budget：赶上的时候，一次最多算几毫秒 */
     run(dt, budget = 12) {
       const t0 = now(), quick = this.busy; let n = 0; if (this.g.over) return 0; if (!quick) this.acc = Math.min(this.acc + dt * this.pace, 3);
       while (quick ? this.busy && (n % 30 || now() - t0 < budget) : this.acc >= DT) {
         if (!this.sub) { if (this.fin[1 - this.me] < this.turn) { this.acc = Math.min(this.acc, DT); break; } this.obey(); if (this.g.over) { n++; break; } }
-        this.g.step(); n++; if (!quick) this.acc -= DT; if (++this.sub === TURN) { this.sub = 0; if (++this.turn % MARK === 0) this.note(); } if (this.g.over) break;
+        if (!quick) SIM.before(this.g); this.g.step(); n++; if (!quick) this.acc -= DT; if (++this.sub === TURN) { this.sub = 0; if (++this.turn % MARK === 0) this.note(); } if (this.g.over) break;
       }
       this.still = n ? 0 : this.still + dt; return n;
     }
-    obey() { for (const s of [0, 1]) { const L = this.orders[s]; while (this.next[s] < L.length && L[this.next[s]][0] <= this.turn) { const [, slot, key, x, y] = L[this.next[s]++]; if (slot === -1) { if (!this.g.over) { this.gave = s; this.g.finish(1 - s); } } else if (key && this.g.sides[s].hand[slot] === key) this.g.play(s, slot, +x, +y); } } }      // 0.3 秒里手上的卡换了（比如神龙来了），这个命令就不算
+    obey() { for (const s of [0, 1]) { const L = this.orders[s]; while (this.next[s] < L.length && L[this.next[s]][0] <= this.turn) { const [t, slot, key, x, y, from] = L[this.next[s]++]; if (slot === -1) { if (!this.g.over) { this.gave = s; this.g.finish(1 - s); } } else if (key && this.g.sides[s].hand[slot] === key) this.g.play(s, slot, +x, +y, clamp((t - from) / RATE || 0, 0, 1.5)); } } }      // 路上手里的卡换了（比如神龙来了），这个命令就不算
     /* 每 5 秒比一次数字。不一样就两边都从头快快算一遍，还是不一样，这一局就算平手 */
     note() { this.mark = [this.turn, sum(this.g), this.bad]; this.marks.set(this.turn, this.mark[1]); if (this.marks.size > 6) this.marks.delete(this.marks.keys().next().value); this.check(); }
     check() { const q = this.theirs; if (!q || this.g.over) return; if (q[2] > this.bad) { this.bad = q[2]; return this.redo(); } if (q[2] === this.bad && this.marks.has(q[0]) && this.marks.get(q[0]) !== q[1]) { this.bad++; this.redo(); } }
@@ -3849,8 +3906,9 @@ const DUEL = (() => {
 
     /* 给刚刚回来的好友：从头到现在的一切 */
     dump() { return JSON.parse(JSON.stringify(Object.assign({}, this.o, { orders: this.orders, fin: this.fin, turn: this.turn, you: 1 - this.me }))); }
-    /* 画面要看的战斗（自己总是在下面），还有这段时间发生的事 */
+    /* 画面要看的战斗（自己总是在下面），还有这段时间发生的事。part：画的时候，在上一步和这一步中间的哪里 */
     look() { if (this.me) this.view.sync(); return this.view; }
+    get part() { return this.busy || this.g.over ? 1 : Math.min(1, this.acc / DT); }
     events() { const l = this.g.events.splice(0); return this.me ? l.map(this.view.event) : l; }
   }
 
@@ -3884,7 +3942,7 @@ const DUEL = (() => {
     if (!q || !Array.isArray(q.cards)) return null; const c = [...new Set(q.cards)].filter(k => typeof k === 'string' && Object.prototype.hasOwnProperty.call(CARDS, k) && CARDS[k].kind), hi = k => !!CARDS[k].tier; if (c.length !== 12 || c.filter(hi).length !== 4) return null;
     const lvl = v => clamp(Math.floor(+v) || 1, 1, SIM.TOPLV), me = lvl(q.me), lv = {}; for (const k of c) lv[k] = Math.min(me, lvl(q.lv && q.lv[k])); return { cards: c, lv, me };
   };
-  return { Duel, mirror, tidy, sum, TURN, END };
+  return { Duel, mirror, tidy, sum, TURN, RATE, END };
 })();
 </script>
 <script>
@@ -3917,8 +3975,8 @@ const ROOM = (() => {
      信：me 我的卡组和准备好没有，set 房间的样子，go 开始，dump 打到一半的战斗（给刚回来的人），claim 你走太久了算我赢，quit 我走了 */
   const LINK = /^#r=([\w-]{22})(\.vi)?$/, now = () => performance.now(), EVEN = 10, LANDS = 10, SHORT = 60, FULL = 240;      // 铜钱：打不到 SHORT 秒没有，打到 FULL 秒才拿满（不然轮流认输就能刷钱）
   function boot(ui) {
-    const { $, T, num, tap, snd, store, camp, deck, CARDS, LEVELS, RICE } = ui, { Duel, tidy, END } = DUEL;
-    let wire = null, code = '', who = '', boss = false, mine = false, st = null, ready = '', pal = null, duel = null, wait = [], deny = '', left = false, since = 0, goneAt = 0, why = '', ran = 0, paid = null, sent = 0, late = 0;
+    const { $, T, num, tap, snd, store, camp, deck, CARDS, LEVELS, RICE } = ui, { Duel, tidy, END, RATE } = DUEL;
+    let wire = null, code = '', who = '', boss = false, mine = false, st = null, ready = '', pal = null, duel = null, wait = [], deny = '', left = false, since = 0, goneAt = 0, why = '', ran = 0, paid = null, sent = 0, late = 0, slowAt = -1e9, pingAt = 0;
     const sess = { get() { try { return JSON.parse(sessionStorage.getItem('zhuqiao.room')); } catch (e) { return null; } }, set(v) { try { sessionStorage.setItem('zhuqiao.room', JSON.stringify(v)); } catch (e) { /* 不能存也能玩 */ } } };
     const keep = () => sess.set({ code, who, boss, mine, st }), token = () => [st.games, st.land, st.even].join(), url = () => location.origin + location.pathname + '#r=' + code + (LANG.now === 'vi' ? '.vi' : '');      // token：准备的是哪一种打法。房主改了地图，就要再准备一次
     const clean = q => { const n = v => Math.max(0, Math.floor(+v) || 0), s = Array.isArray(q.score) ? q.score : []; return { rev: n(q.rev), land: Math.min(LANDS, n(q.land)), even: !!q.even, score: [n(s[0]), n(s[1])], games: n(q.games), last: String(q.last || ''), win: q.win === 0 || q.win === 1 ? q.win : -1 }; };
@@ -3959,20 +4017,33 @@ const ROOM = (() => {
       const side = d => (st.even ? { cards: d.cards, lv: EVEN, me: EVEN } : d), o = { id: NET.code().slice(0, 8), seed: Math.floor(Math.random() * 2 ** 31), sides: [side(tidy(own())), side(pal.d)], rocks: L.rocks || 0, wild: L.wild || null, land }; wire.send({ k: 'go', o }); fight(o, 0);
     }
     function fight(o, me) {
-      const L = LEVELS[o.land - 1]; if (!L || !Array.isArray(o.sides) || o.sides.length !== 2) return; duel = new Duel(o, me); ready = ''; pal = pal && { d: pal.d, ready: '' }; wait = []; why = ''; paid = null; ran = now(); late = 0; const w = wire, s = w.state; duel.delay = SIM.clamp(Math.ceil(1.7 + s.ms / 200 + (s.direct ? 0.5 : 1.5)), 3, 9); w.pulse = () => (duel ? duel.pulse() : null); ui.begin('duel', o.land, duel.look(), duel.busy);
+      const L = LEVELS[o.land - 1]; if (!L || !Array.isArray(o.sides) || o.sides.length !== 2) return; duel = new Duel(o, me); ready = ''; pal = pal && { d: pal.d, ready: '' }; wait = []; why = ''; paid = null; ran = now(); late = 0; const w = wire, s = w.state; duel.delay = SIM.clamp(Math.ceil(1 + (s.ms / 2 + (s.direct ? 90 : 190)) * RATE / 1000), 4, 18); w.pulse = () => (duel ? duel.pulse() : null); ui.begin('duel', o.land, duel.look(), duel.busy);
     }
 
     /* ---------- 打的时候 ---------- */
-    const passed = t => duel.turn > t || (duel.turn === t && duel.sub > 0), owed = () => wait.reduce((s, q) => s + CARDS[q.key].cost, 0);      // owed：已经放了、还没算数的卡，一共要多少大米
+    const passed = t => duel.turn > t || (duel.turn === t && duel.sub > 0);
+    /* 我手上的卡和大米。已经放了、还没算数的卡先算进去：下一张马上补上来，不用等 */
+    function held() {
+      const S = duel.view.sides[0]; if (!wait.length) return S; const hand = S.hand.slice(), queue = S.queue.slice(), elite = S.elite.slice(); let { rice, loan } = S;
+      for (const q of wait) { if (hand[q.slot] !== q.key) continue; const l = q.slot === 4 ? elite : queue; hand[q.slot] = l.shift() || null; if (q.key === 'dragon' && loan) loan = false; else l.push(q.key); rice -= CARDS[q.key].cost; } return { ...S, hand, queue, elite, rice, loan };
+    }
     /* 放一张卡：先看能不能放，再告诉对方，过几回合两边一起放 */
     function play(slot, p) {
-      const g = duel.look(), S = g.sides[0], key = S.hand[slot]; if (g.over || duel.busy) return 'over'; if (!key || busy(slot)) return 'locked'; const at = g.resolve(0, key, p.x, p.y); if (!at.ok) return at.why; if (S.rice - owed() < CARDS[key].cost) return 'rice';
-      wait.push({ slot, key, x: at.x, y: at.y, t: duel.order(slot, key, p.x, p.y) }); wire.flush(); return 'ok';
+      const g = duel.look(), S = held(), key = S.hand[slot], c = CARDS[key]; if (g.over || duel.busy) return 'over'; if (!key) return 'locked'; const at = g.resolve(0, key, p.x, p.y); if (!at.ok) return at.why; if (S.rice < c.cost) return 'rice';
+      const t = duel.order(slot, key, p.x, p.y), lag = Math.max(0.02, (t - duel.clock) / RATE), q = { slot, key, x: at.x, y: at.y, t, at: now() / 1000, lag, age: 0 }; wait.push(q); wire.flush();
+      /* 画面不等网络：人和塔马上往下掉（all：一共掉几秒），技能马上开始 */
+      if (c.kind === 'spell') { const D = SIM.DRAGON, fly = key === 'dragon'; q.s = { key, side: 0, lane: at.x, x: fly ? SIM.MAP.W / 2 : at.x, y: fly ? D.from : at.y, r: c.radius, hold: (c.hold || 0) * SIM.last(g.lvOf(0, key)), t: 0, n: 0, pre: 0, done: new Set() }; q.lead = SIM.lead(key, lag); q.y0 = q.s.y; }
+      else if (!at.up && !at.fix && !at.rage) { const u = SIM.UNITS[c.unit]; q.all = lag + SIM.fall(c, lag); q.soft = q.all / (u.bld || u.dig || u.quake ? 1 : 0.75); } return 'ok';
     }
-    const busy = slot => wait.some(q => q.slot === slot);
-    function run(dt, budget) { const n = duel.run(dt, budget); wait = wait.filter(q => !passed(q.t)); if (duel.over && !paid) settle(); wire.tick(); return n; }
+    /* 算数了：规则里的人和技能接着刚才的画面 */
+    const join = q => { const G = duel.g, me = duel.me; if (q.soft) { for (const u of G.units) if (u.side === me && u.type === CARDS[q.key].unit && u.wait > 0 && !u.soft && !u.d.minion) u.soft = q.soft; } else if (q.s) for (const s of G.spells) if (s.side === me && s.key === q.key && s.pre == null) s.pre = q.lag; };
+    function run(dt, budget) {
+      const n = duel.run(dt, budget), t = now() / 1000; wait = wait.filter(q => { if (passed(q.t)) { join(q); return false; } return !duel.over; });
+      for (const q of wait) { const { s, lag } = q; q.age = Math.min(lag, t - q.at); if (s) { s.pre = q.age; s.t = q.lead * q.age / lag; if (s.key === 'dragon') { s.y = q.y0 + SIM.DRAGON.speed * (lag - q.age); s.x = SIM.flight(s.lane, 0, s.y); } } }
+      if (duel.over && !paid) settle(); wire.tick(); return n;
+    }
     /* 画面每一帧叫一次：往前算，把发生的事交给画面 */
-    function step() { const t = now(), dt = Math.min(0.25, (t - ran) / 1000), slow = duel.busy; ran = t; duel.far = false; run(dt, slow ? 22 : 12); const view = duel.look(), events = duel.events(); box(); return { view, events, quick: slow }; }
+    function step() { const t = now(), dt = Math.min(0.25, (t - ran) / 1000), slow = duel.busy; ran = t; duel.far = false; run(dt, slow ? 22 : 12); const events = duel.events(); box(); return { view: duel.view, events, quick: slow }; }
     /* 页面在后面的时候画面不动，但是战斗还要继续算，不然好友会卡住。先答应几秒不放卡，好友就不用等我 */
     function hidden() { if (!duel || !wire) return; const t = now(); if (t - ran < 90) return; const dt = Math.min(3, (t - ran) / 1000); ran = t; duel.far = true; run(dt, 60); ui.quiet(duel.events()); }
     setInterval(() => { if (duel && document.hidden) hidden(); else if (wire && !duel) show(); }, 500);
@@ -3982,6 +4053,7 @@ const ROOM = (() => {
     /* 要等的时候，中间出一个小框 */
     function box() {
       const e = $('wait'), s = duel.still, off = !duel.over && (duel.busy ? 'catchUp' : s > 0.7 ? (wire.state.net ? (s > 3 && !wire.alive() ? 'waitG' : 'waitF') : 'off') : ''), txt = off === 'off' ? T('roomS').off : off ? T(off, Math.floor(s)) : '';
+      { const w = wire.state, p = $('ping'), v = w.net && w.ms ? T('ping', w.direct, w.ms) : ''; if (s > 0.25) slowAt = now(); if (p.textContent !== v && (now() - pingAt > 1000 || !v)) { pingAt = now(); p.textContent = v; p.className = now() - slowAt < 3000 || w.ms > 650 ? 'bad' : w.direct && w.ms < 150 ? 'good' : ''; } p.hidden = !v || duel.over; }      // 左上角：网络快不快
       e.hidden = !off; if (off && e.firstChild.textContent !== txt) e.firstChild.textContent = txt; $('bStay').hidden = !(off === 'waitG' && s > 15);
     }
     const lonely = () => duel && !duel.over && duel.still > 15 && wire.state.net && !wire.alive();
@@ -4035,7 +4107,7 @@ const ROOM = (() => {
     tap('bCopy', copy);
     const read = () => { const m = LINK.exec(location.hash); return m && { code: m[1], vi: !!m[2] }; };
     addEventListener('hashchange', () => { const m = read(); if (m && m.code !== code) { if (ui.kind() === 'duel') ui.begin('demo'); open(m.code); set2(); } });
-    return { read, open: c => { open(c); set2(); }, leave, step, play, busy, owed, giveUp, stay, lonely, end, again, fresh, back() { hail(); ui.sheet('room'); set2(); show(); }, get waits() { return wait; }, get duel() { return duel; }, get wire() { return wire; }, get st() { return st; }, get boss() { return boss; }, get pal() { return pal; }, get ready() { return ready; }, get deny() { return deny; }, get code() { return code; }, url };
+    return { read, open: c => { open(c); set2(); }, leave, step, play, held, giveUp, stay, lonely, end, again, fresh, back() { hail(); ui.sheet('room'); set2(); show(); }, get waits() { return wait; }, get duel() { return duel; }, get wire() { return wire; }, get st() { return st; }, get boss() { return boss; }, get pal() { return pal; }, get ready() { return ready; }, get deny() { return deny; }, get code() { return code; }, url };
   }
   return { qr, boot };
 })();
@@ -4156,7 +4228,7 @@ const ROOM = (() => {
   const playing = () => kind !== 'demo' && !shade && !g.over;
   const sheet = id => { for (const s of ['menu', 'pause', 'end', 'cards', 'deck', 'room']) $(s).hidden = s !== id; if (id) $('banner').textContent = ''; };
   const times = n => '×' + num(n);
-  function begin(mode, n, eye, late) {            // 'battle' 开始玩第 n 关，'demo' 是菜单后面自己打的一局，'duel' 和好友打（n 是哪一关的地图，eye 是我看到的战斗，late 是打到一半才回来）
+  function begin(mode, n, eye, late) { $('ping').hidden = true;            // 'battle' 开始玩第 n 关，'demo' 是菜单后面自己打的一局，'duel' 和好友打（n 是哪一关的地图，eye 是我看到的战斗，late 是打到一半才回来）
     const vs = mode === 'duel', demo = mode === 'demo'; if (n && !vs) level = clamp(n, 1, LEVELS.length); land = vs ? n : level;
     const intro = !store.get('big', 0) && !late, L = LEVELS[land - 1], foe = { cards: L.cards, lv: L.lv, me: L.lv };
     kind = mode; paused = shade = false; endAt = 0; acc = 0; drag = pan = null; hot.clear(); warnAt = 0; $('alert').hidden = true; hello = demo ? hello : null;
@@ -4223,28 +4295,28 @@ const ROOM = (() => {
   const cols = teams.map(t => [...t.querySelectorAll('span')].map(q => [...q.children])), hqs = teams.map(t => t.querySelector('.hq'));
   const once = (k, v, f) => { if (hud[k] !== v) { hud[k] = v; f(v); } };
   function drawHud() {
-    const S = g.sides[0];
+    const S = inHand();
     for (const s of [0, 1]) {
       once('b' + s, !g.units.some(u => u.main === 'base' && u.side === s), v => hqs[s].classList.toggle('gone', v));
       cols[s].forEach((c, lane) => c.forEach((e, i) => once('p' + s + lane + i, g.down[s][lane] > i, v => e.classList.toggle('gone', v))));
     }
     once('time', mmss(g.time), v => { $('time').textContent = v; }); const big = [0, 1].map(s => g.soon(s)); once('phase', T(big[0] || big[1] ? 'waveBig' : 'wave', Math.max(1, Math.ceil(g.lineT))), v => { $('phase').textContent = v; }); once('big', big[0] ? big[1] ? 'both' : 'me' : big[1] ? 'foe' : '', v => { $('phase').className = v; });      // 下一波有超级兵：换成那一边的颜色
-    const vs = kind === 'duel', rice = Math.max(0, S.rice - (vs ? room.owed() : 0)); once('rice', Math.floor(rice + 1e-6), v => { $('riceN').textContent = v; }); $('riceF').style.transform = `scaleX(${(rice / RICE.max).toFixed(3)})`;
+    const rice = Math.max(0, S.rice); once('rice', Math.floor(rice + 1e-6), v => { $('riceN').textContent = v; }); $('riceF').style.transform = `scaleX(${(rice / RICE.max).toFixed(3)})`;
     once('fast', kind === 'demo' ? 1 : g.fast, v => { const e = $('fast'); e.hidden = v <= 1; e.textContent = times(v); $('rice').classList.toggle('x2', v > 1 && v < 3); $('rice').classList.toggle('x3', v >= 3); });
     S.hand.forEach((key, i) => {
       const b = cards[i], k = CARDS[key];
       once('c' + i, key, () => { b.classList.toggle('shut', !key); if (!key) { b.setAttribute('aria-label', why('locked')); return; } ART.icon(b.children[0], key); b.children[1].textContent = T('names')[key]; b.children[3].textContent = k.cost; b.children[4].textContent = T('lvs', g.lvOf(0, key)); b.dataset.kind = k.kind; b.setAttribute('aria-label', T('need', T('names')[key], k.cost)); });
-      once('w' + i, vs && room.busy(i), v => b.classList.toggle('wait', v)); if (k) once('l' + i, Math.round((1 - Math.min(1, rice / k.cost)) * 50) / 50, v => { b.children[2].style.transform = `scaleY(${v})`; });
+      if (k) once('l' + i, Math.round((1 - Math.min(1, rice / k.cost)) * 50) / 50, v => { b.children[2].style.transform = `scaleY(${v})`; });
     });
     once('next', S.queue[0], key => ART.icon($('next').lastElementChild, key));
     if (tipEnd && clock > tipEnd) { if (lesson === 1 || lesson === 2) teach(lesson); else { lesson = 0; say(''); } }
   }
   const known = store.get('known', {});          // 每张卡前 3 次选中的时候，说一下它有什么用
+  const inHand = () => (kind === 'duel' ? room.held() : g.sides[0]);      // 我手上的卡和大米
   function select(i) {
-    if (i >= 0 && kind === 'duel' && room.busy(i)) return;                // 这张卡正在路上
-    if (i >= 0 && !g.sides[0].hand[i]) { say(why('locked'), 2, true); snd.play('no'); return; }
+    if (i >= 0 && !inHand().hand[i]) { say(why('locked'), 2, true); snd.play('no'); return; }
     sel = i; cards.forEach((b, j) => b.classList.toggle('sel', j === i)); if (i < 0) ptr = null; if (i < 0 || kind === 'demo') return;
-    const key = g.sides[0].hand[i]; snd.play('pick'); info(key);
+    const key = inHand().hand[i]; snd.play('pick'); info(key);
     if (lesson === 1) teach(2); else if (!lesson && (known[key] || 0) < 3) { known[key] = (known[key] || 0) + 1; store.set('known', known); say(T('names')[key] + T('colon') + T('texts')[key], 5); }
   }
 
@@ -4255,14 +4327,15 @@ const ROOM = (() => {
   const onMini = e => { const b = mini.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width * MAP.W, y: (e.clientY - b.top) / b.height * MAP.H }; };
   const spot = e => (!e || !hit(e, cv) ? null : hit(e, mini) ? (drag ? onMini(e) : null) : world(e));      // 手指现在指着地图上的哪里
   const grab = (n, e) => { try { n.setPointerCapture(e.pointerId); } catch (x) { /* 没关系 */ } };
+  const cast = key => ({ sticky: 'throw', hen: 'throw', wave: 'wave', dragon: 'roar', whirl: 'whoosh', rain: 'rainy', dust: 'gust', firework: 'launch', soul: 'soul', peach: 'throw', meteor: 'fall', clone: 'clone', lava: 'lava' }[key] || 'bomb');      // 技能的声音
   function place(p) {
-    const r = kind === 'duel' ? room.play(sel, p) : g.play(0, sel, p.x, p.y);
-    if (r === 'ok') { select(-1); if (lesson === 2) teach(3); else if (!lesson) say(''); return; }
+    const key = inHand().hand[sel], r = kind === 'duel' ? room.play(sel, p) : g.play(0, sel, p.x, p.y);
+    if (r === 'ok') { fx.add({ kind: 'ring', x: p.x, y: p.y, s: 24, col: '#fff4da', life: 0.35 }); snd.play(kind === 'duel' && CARDS[key].kind === 'spell' ? cast(key) : 'pick'); select(-1); if (lesson === 2) teach(3); else if (!lesson) say(''); return; }
     say(why(r), 2, true); snd.play('no'); ptr = null;
     if (r === 'rice') { const e = $('rice'); e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); }
   }
   cards.forEach((b, i) => {
-    b.addEventListener('pointerdown', e => { snd.wake(); if (!playing() || drag || pan) return; e.preventDefault(); grab(b, e); if (!g.sides[0].hand[i] || (kind === 'duel' && room.busy(i))) return select(i); const was = sel === i; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, was, moved: false, high: false }; if (!was) select(i); });
+    b.addEventListener('pointerdown', e => { snd.wake(); if (!playing() || drag || pan) return; e.preventDefault(); grab(b, e); if (!inHand().hand[i]) return select(i); const was = sel === i; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, was, moved: false, high: false }; if (!was) select(i); });
     b.addEventListener('click', e => { if (e.detail === 0 && playing()) select(sel === i ? -1 : i); });
   });
   stage.addEventListener('pointerdown', e => {
@@ -4443,7 +4516,7 @@ const ROOM = (() => {
       }
       case 'mend': { const [x, y] = ART.orb(e.u); fx.add({ kind: 'ray', x, y, x2: e.x, y2: e.y - 18, life: 0.55 }); for (const i of [-1, 1]) fx.add({ kind: 'text', x: e.x + i * e.r * (0.3 + Math.random() * 0.5), y: e.y - 14 - Math.random() * 12, vy: -34, s: 18, txt: '+', col: '#b6ff7a', life: 0.8 }); S('mend'); break; }
       case 'land': if (e.type === 'brute') { fx.add({ kind: 'ring', x: e.x, y: e.y, s: 62, col: ART.GOLD, life: 0.6 }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: 36, col: '#fff4da', life: 0.4 }); fx.burst(e.x, e.y + 2, 14, ['#efe0b4', '#ffdf80'], 110, 7, { kind: 'puff' }); fx.shake = Math.max(fx.shake, 6); S('stomp'); } if (e.minion) break; if (SIM.UNITS[e.type].dig) { fx.burst(e.x, e.y, 16, ['#8a6236', '#a97c48', '#6d4b28'], 150, 3.4, { kind: 'chip', g: 320, life: 0.7 }); fx.burst(e.x, e.y, 7, '#d8bd8c', 60, 7, { kind: 'puff' }); fx.shake = Math.max(fx.shake, 3); S('dig'); break; } if (!e.fly) { fx.burst(e.x, e.y + 2, 7, '#efe0b4', 46, 4, { kind: 'puff' }); fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r + 9, col: '#fff4da', life: 0.3 }); } if (e.type === 'dummy') fx.add({ kind: 'ring', x: e.x, y: e.y, s: SIM.UNITS.dummy.taunt / 1.1, col: '#ffb08a', life: 0.6 }); if (e.r > 14) fx.shake = Math.max(fx.shake, e.r > 18 ? 6 : 3); S(e.r > 18 && !e.bld ? 'stomp' : e.bld ? 'build' : 'land'); break;
-      case 'play': if (CARDS[e.key].kind === 'spell') S({ sticky: 'throw', hen: 'throw', wave: 'wave', dragon: 'roar', whirl: 'whoosh', rain: 'rainy', dust: 'gust', firework: 'launch', soul: 'soul', peach: 'throw', meteor: 'fall', clone: 'clone', lava: 'lava' }[e.key] || 'bomb'); break;
+      case 'play': if (CARDS[e.key].kind === 'spell' && (kind !== 'duel' || e.side)) S(cast(e.key)); break;      // 和好友打，我自己的刚才点的时候已经响过了
       case 'heal': fx.add({ kind: 'text', x: e.x + (Math.random() - 0.5) * 12, y: e.y - 26, vy: -30, s: 15, txt: '+', col: '#9dff7d', life: 0.7 }); S('heal'); break;
       case 'stomp': fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r + 8, col: e.minion ? '#ffdf80' : '#fff4da', life: 0.34 }); fx.burst(e.x, e.y + 2, 9, ['#efe0b4', '#cdb98a'], 90, 5, { kind: 'puff' }); fx.shake = Math.max(fx.shake, e.minion ? 2.4 : 3.5); S('stomp', e.minion ? 0.7 : 1); break;
       case 'stick': fx.add({ kind: 'ring', x: e.x, y: e.y, s: e.r, col: '#fffbe8', life: 0.4 }); fx.burst(e.x, e.y - 4, 16, ['#fff', '#fff8df', '#5cab50'], 150, 3.6, { g: 220 }); S('stick'); break;
@@ -4503,22 +4576,25 @@ const ROOM = (() => {
   }
 
   /* ---------- 主循环 ---------- */
-  let miniT = 0;
-  function draw(dt) {
+  let miniT = 0; const crowd = new ART.Crowd();
+  /* 画两步中间的样子，人才会走得顺。画完马上把真的位置放回去 */
+  function draw(dt) { const o = kind === 'duel' ? room.duel : null, back = SIM.between(o ? o.g : g, o ? o.part : acc / DT); try { if (o) g = o.look(); paint(dt); } finally { back(); } }
+  function paint(dt) {
     const d = view.dpr, k = view.s * d, j = calm ? 0 : fx.shake, X = Math.round((view.ox + (Math.random() - 0.5) * j) * d), Y = Math.round((view.oy + (Math.random() - 0.5) * j) * d);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, X - back.p, Y - back.p);
     ctx.setTransform(k, 0, 0, k, X, Y);
     const { scene } = LEVELS[land - 1]; ART.water(ctx, clock, MAP, scene); ART.under(ctx, g, clock); fx.under(ctx);
-    for (const s of g.spells) ART.below(ctx, s, clock);
-    const key = sel >= 0 && playing() ? g.sides[0].hand[sel] : null, vs = kind === 'duel';
+    const vs = kind === 'duel', soon = vs ? room.waits : [], magic = soon.length ? g.spells.concat(soon.filter(q => q.s).map(q => q.s)) : g.spells;      // soon：我刚刚放了，还没算数的卡
+    for (const s of magic) ART.below(ctx, s, clock);
+    const S = inHand(), key = sel >= 0 && playing() ? S.hand[sel] : null;
     if (key) ART.zones(ctx, g, key, clock);
     const top = -Y / k - 30, end = (cv.height - Y) / k + 85, list = g.units.filter(u => u.y > top && u.y < end).sort((a, b) => a.fly - b.fly || a.y - b.y);
-    for (const u of list) ART.unit(ctx, u, clock);
+    crowd.draw(ctx, list, clock, dt, k, X, Y);
     for (const s of g.shots) ART.shot(ctx, s, clock);
-    for (const s of g.spells) ART.spell(ctx, s, clock);
+    for (const s of magic) ART.spell(ctx, s, clock);
     fx.over(ctx); ART.over(ctx, g, clock, top, end); if (!calm) ART.weather(ctx, scene, (land - 1) % 2, MAP.W, top, end, clock);      // 树叶、下雨、下雪、火星
     for (const u of list) ART.health(ctx, u, g.locked(u));
-    const p = key && spot(ptr); if (p) ART.ghost(ctx, g, key, p.x, p.y, clock, g.sides[0].rice - (vs ? room.owed() : 0) >= CARDS[key].cost); if (vs) for (const q of room.waits) ART.ghost(ctx, g, q.key, q.x, q.y, clock, true);      // 已经放了，还没算数的卡
+    const p = key && spot(ptr); if (p) ART.ghost(ctx, g, key, p.x, p.y, clock, S.rice >= CARDS[key].cost); for (const q of soon) if (q.soft) ART.soon(ctx, g, q, clock); else if (!q.s) ART.ghost(ctx, g, q.key, q.x, q.y, clock, true);
     miniT -= dt; if (miniT <= 0 || pan || cam.go || cam.v) { miniT = 0.08; const h = half(), a = Math.max(7, cam.y - h); ART.mini(mctx, g, tiny, [7, a, MAP.W - 14, Math.min(MAP.H - 7, cam.y + h) - a], clock, hot); }
   }
   let active = performance.now();               // 菜单放着 45 秒没人动，就停下来省电
@@ -4530,7 +4606,7 @@ const ROOM = (() => {
     if (!paused) {
       clock += dt;
       if (kind === 'duel') { const o = room.step(); g = o.view; for (const e of o.events) react(e, o.quick); if (o.quick) hud = {}; }      // 和好友打：等两边的命令都到了才往前算
-      else { acc += dt; while (acc >= DT) { g.step(); acc -= DT; } for (const e of g.events.splice(0)) react(e); }
+      else { acc += dt; while (acc >= DT) { SIM.before(g); g.step(); acc -= DT; } for (const e of g.events.splice(0)) react(e); }
       fx.step(dt); steer(dt); if (playing()) watch();
     }
     draw(dt); drawHud();
