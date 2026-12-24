@@ -629,7 +629,7 @@ const SIM = (() => {
     [10.3,  'meteor',      'flamer mage ninja archer panda fire rider keg',             'meteor lion lantern elephant', { rule: 'rich' }],
     [12.2,  'phoenix',     'lava flamer archer panda rider mage keg queen',             'phoenix lantern thunder elephant', { fort: two('arrowT') }],
     [13,    'dragon',      'rider flamer croc mage ninja keg archer whirl',             'dragon meteor phoenix elephant', { rule: 'early' }],
-    [6.5,   'golem',       'flameT flamer panda mage ninja barn archer lava',           'golem meteor dragon phoenix', { boss: 'golem' }],
+    [6.2,   'golem',       'flameT flamer panda mage ninja barn archer lava',           'golem meteor dragon phoenix', { boss: 'golem' }],
     // 沙漠
     [9.9,   'dust',        'dust rider croc frog archer flamer cannonT bees',           'golem elephant yeti drummer'],
     [10.7,  '',            'dust whirl panda archer spear barn ninja arrowT',           'yeti drummer golem turtle', { rule: 'twin' }],
@@ -642,8 +642,8 @@ const SIM = (() => {
     [7,     '',            'fisher frog scorpion archer spear queen barn whirl',        'turtle terra yeti phoenix', { rule: 'rich' }],
     [10.6,  'puffer',      'fisher puffer archer croc frog camel barn iceT',            'turtle yeti phoenix lion', { fort: two('iceT') }],
     [12,    '',            'puffer fisher frog archer barn whirl cannonT spear',        'terra yeti drummer elephant', { rule: 'early' }],
-    [11.9,  'pirate',      'pirate fisher puffer whirl croc archer queen cannonT',      'turtle thunder crossT yeti', { rule: 'twin' }],
-    [3.8,   'octopus',     'pirate fisher puffer wave croc archer queen cannonT',       'octopus turtle thunder crossT', { boss: 'octopus' }],
+    [8.7,   'pirate',      'pirate fisher puffer whirl croc archer queen cannonT',      'turtle thunder crossT yeti', { rule: 'twin' }],
+    [5,     'octopus',     'pirate fisher puffer wave croc archer queen cannonT',       'octopus turtle thunder crossT', { boss: 'octopus' }],
     // 灯城
     [5.9,   'camp',        'camp rider panda queen flamer archer arrowT pirate',        'drummer lantern elephant octopus'],
     [4.6,   '',            'camp bees pirate archer mage panda rattan spear',           'terra drummer golem lantern', { rule: 'iron' }],
@@ -3973,7 +3973,7 @@ const ART = (() => {
    中转是公开的，所以每句话都用链接里的钥匙锁上（AES-GCM），房间的地址也是算出来的乱码。以后有了自己的服务器，只要换 RELAYS。 */
 const NET = (() => {
   'use strict';
-  const VER = '15fb749c';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
+  const VER = 'b06494e2';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
   const RELAYS = ['wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
   const DEAD = 7000, OLD = -1e9;                                         // 多久没声音，就当对方断线了
   const enc = new TextEncoder(), dec = new TextDecoder(), now = () => performance.now(), G = globalThis;
