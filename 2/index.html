@@ -119,7 +119,7 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 .pill{display:flex;align-items:center;height:36px;padding:0 5px 0 11px;border-radius:18px;font-size:15px;background:#1b0b08e0;box-shadow:inset 0 0 0 1.5px var(--gold)}.pill b{display:block;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}#pMe b::first-letter{text-transform:uppercase}.pill .ad{margin-left:7px}.pill .ad[hidden]+*,.pill:has(.ad[hidden]){padding-right:12px}
 .ad{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:3px 8px 3px 7px;border-radius:10px;font-size:12px;font-weight:800;line-height:1.35;white-space:nowrap;color:#fff;background:linear-gradient(#5aa6ff,#2467dd);box-shadow:0 2px 0 #143f94}
 .ad::before,.adb>b::before{content:"";flex:none;border:solid #0000;border-width:.38em 0 .38em .66em;border-left-color:#fff}
-.adb{display:block;width:min(300px,100%);padding:10px 14px;border-radius:15px;text-align:center;color:#fff;background:linear-gradient(#5aa6ff,#2467dd);box-shadow:0 4px 0 #143f94}.adb>b{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;font-weight:800;line-height:1.35}.adb small{font-size:13px;font-weight:600;opacity:.85}.adb:active{transform:translateY(3px);box-shadow:none}
+.adb{display:block;width:min(300px,100%);padding:10px 14px;border-radius:15px;text-align:center;color:#fff;background:linear-gradient(#5aa6ff,#2467dd);box-shadow:0 4px 0 #143f94}.adb>b{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;font-weight:800;line-height:1.35}.adb small{font-size:13px;font-weight:600;opacity:.85}.adb>small{display:block;line-height:1.25;opacity:1;white-space:nowrap}.adb>small:empty{display:none}.adb:has(>small:not(:empty))>b{line-height:1.25}.adb:active{transform:translateY(3px);box-shadow:none}
 #lang{display:flex;padding:3px;border-radius:12px;background:#160906c0}#lang button{min-width:32px;height:28px;padding:0 6px;border-radius:9px;font:700 13px/1 system-ui,-apple-system,"PingFang SC",sans-serif;color:var(--dim)}#lang button.on{background:var(--cream);color:var(--dark)}
 #menu h1{margin:6px 0 5px;font-size:33px;line-height:1.12;letter-spacing:.06em;color:#ffe08a;text-shadow:0 2px 0 #7d2a12,0 3px 0 #7d2a12,2px 2px 0 #7d2a12,-2px 2px 0 #7d2a12,2px 0 0 #7d2a12,-2px 0 0 #7d2a12,0 -1px 0 #7d2a12,0 0 14px #0009;white-space:nowrap}
 #pager{display:flex;align-items:center;border-radius:16px;background:#1b0b08d9;font-weight:700}#pager span{min-width:150px;padding:0 2px;font-size:14.5px;text-align:center;white-space:nowrap}#pager button{display:grid;place-items:center;width:44px;height:34px}#pager i{width:10px;height:10px;border:solid var(--gold);border-width:0 0 3px 3px;transform:translateX(2px) rotate(45deg)}#bEast i{transform:translateX(-2px) rotate(225deg)}#pager button:disabled{opacity:.25}
@@ -194,6 +194,8 @@ html[data-embed] #game{border-radius:var(--radius,14px)}
 #self{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px 10px;width:min(460px,calc(100% - 20px));padding:8px 9px 8px 11px;border-radius:14px;background:#45221a;box-shadow:inset 0 0 0 2px var(--gold2);text-align:left}#self>div{display:contents}#self b{font-size:17px;line-height:1.3}#self small{grid-area:2/1/3/4;font-size:12.5px;line-height:1.35;color:var(--dim);text-wrap:pretty}#self.cheer small{color:#c4f08a}
 .rank{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:900 20px/1 system-ui,-apple-system,sans-serif;color:var(--dark);background:radial-gradient(circle at 34% 28%,#fff0b8,#eec05a 55%,#c48a2a);box-shadow:inset 0 0 0 2.5px #7d5313,0 0 0 2px #1f0e0a}
 #bMe{flex:none;width:auto;min-width:106px;padding:9px 11px}#self #bMe b{font-size:15px;white-space:nowrap}
+/* 两行的按钮：上面一行小字，下面一行价钱 */
+#deck .fee b{display:grid;justify-items:center;line-height:1.25}#deck .fee small{font-size:12.5px;line-height:1.2;color:inherit}#deck .fee .coin{margin-left:0}#deck .fee .w{display:inline}#deck .fee,#deck .adb:has(>small:not(:empty)){padding-top:4px;padding-bottom:4px}#deck .adb:has(>small:not(:empty)) b{font-size:13px}#self .fee small,#self .adb small{grid-area:auto}#self .adb small{color:#fff}
 #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:7px;width:min(480px,100%)}
 .tab{min-height:42px;padding:2px 4px;border-radius:11px;font-size:15px;font-weight:700;line-height:1.2;background:#45221a;box-shadow:inset 0 0 0 2px #7a5220}.tab.on{color:var(--dark);background:linear-gradient(#f4cd6c,#dfa63a);box-shadow:none}
 .tab.all{color:var(--dark);background:linear-gradient(#b4dc78,#7fb046);box-shadow:0 3px 0 #3f6620}.tab.all.off{color:var(--dim);background:#3a211a;box-shadow:inset 0 0 0 2px #5b4037}
@@ -308,6 +310,7 @@ html[lang=vi] .card .lvn{font-size:10px}html[lang=vi] .dk b{font-size:15px}html[
       <div id="gain"><i class="coin"></i><b></b><small></small></div>
       <div id="got" hidden><b></b><small></small><div class="minis"></div></div>
       <dl id="endL"></dl>
+      <button class="adb" id="bTowers" hidden><b></b></button>
       <button class="adb" id="bTriple" hidden><b></b></button>
       <button class="big" id="bNext"><b data-t="next"></b></button>
       <div class="pair"><button class="big alt" id="bCards"><b data-t="toCards"></b><i class="dot" hidden></i></button><button class="big" id="bAgain"><b data-t="again"></b></button></div>
@@ -315,7 +318,7 @@ html[lang=vi] .card .lvn{font-size:10px}html[lang=vi] .dk b{font-size:15px}html[
     </section>
     <section class="sheet" id="deck" hidden>
       <div class="bar2"><button class="link" id="bShut"><i></i><span data-t="back"></span></button><h2 data-t="deckT"></h2><span class="purse"><i class="coin"></i><b></b></span></div>
-      <div id="self"><i class="rank"></i><div><b data-t="meT"></b><small></small></div><button class="adb" id="bMeAd" hidden><b></b></button><button class="big" id="bMe"><b></b></button></div>
+      <div id="self"><i class="rank"></i><div><b data-t="meT"></b><small></small></div><button class="adb" id="bMeAd" hidden><b></b><small></small></button><button class="big" id="bMe"><b></b></button></div>
       <div id="tabs"></div>
       <div id="shelf">
         <div class="cells" id="mine"></div>
@@ -323,7 +326,7 @@ html[lang=vi] .card .lvn{font-size:10px}html[lang=vi] .dk b{font-size:15px}html[
         <h3 data-t="restT"></h3><div class="cells" id="rest"></div>
         <h3 data-t="lockT"></h3><div class="cells" id="lost"></div>
       </div>
-      <div id="one"><canvas width="132" height="132"></canvas><div class="say"><b></b><p></p><dl></dl></div><div class="pair"><button class="big" id="bUp"><b></b></button><button class="adb" id="bFree" hidden><b></b></button><button class="big alt" id="bPut"><b></b></button></div></div>
+      <div id="one"><canvas width="132" height="132"></canvas><div class="say"><b></b><p></p><dl></dl></div><div class="pair"><button class="big" id="bUp"><b></b></button><button class="adb" id="bFree" hidden><b></b><small></small></button><button class="big alt" id="bPut"><b></b></button></div></div>
     </section>
     <section class="sheet" id="room" hidden>
       <div class="bar2"><button class="link" id="bOut"><i></i><span data-t="back"></span></button><h2 data-t="roomT"></h2><div id="lang2" role="group" aria-label="语言 / Ngôn ngữ"><button data-l="zh" lang="zh-CN">中</button><button data-l="vi" lang="vi">VI</button></div></div>
@@ -356,7 +359,7 @@ const SIM = (() => {
   const LEVEL = [0, 1, 1.45, 2];
   /* 等级：最高几级，卡片升到下一级要多少铜钱（UPCOST），我自己升到下一级要多少（MECOST）。卡片不能比我自己的等级高。
      grow：血和伤害每级多一成，last：粘住、变小鸡这些，满级长七成 */
-  const TOPLV = 30, UPCOST = [20, 40, 70, 110, 150, 200, 260, 330, 400, 470, 540, 620, 700, 780, 870, 960, 1060, 1160, 1270, 1380, 1500, 1620, 1750, 1880, 2020, 2160, 2310, 2460, 2620], MECOST = [30, 60, 100, 160, 230, 310, 400, 500, 620, 750, 900, 1060, 1240, 1430, 1640, 1860, 2100, 2350, 2620, 2900, 3200, 3520, 3850, 4200, 4560, 4940, 5340, 5750, 6180];
+  const TOPLV = 15, UPCOST = [60, 220, 500, 900, 1400, 2000, 2800, 3700, 4800, 6200, 8000, 10400, 13600, 17600], MECOST = [100, 350, 800, 1500, 2300, 3300, 4500, 6000, 7600, 9400, 11600, 14000, 16600, 19600];
   const grow = lv => 1 + 0.1 * (lv - 1), last = lv => 1 + 0.7 * (lv - 1) / (TOPLV - 1), crop = k => 1 + (k - 1) * 0.12,      // crop：米仓的大米不能涨得太快，不然等级高的时候太强
     share = (c, lv) => (c.copy ? c.copy + (0.9 - c.copy) * (lv - 1) / (TOPLV - 1) : 0);      // 分身、招魂回来的士兵有几成血：每一级都多一点，满级九成
   /* 自己算 sin、cos、atan2、斜边：浏览器自带的，安卓和苹果最后一位小数会不一样，打久了两台手机的战斗就不同了。
@@ -570,82 +573,82 @@ const SIM = (() => {
   const DECK = { normal: 8, elite: 4 }, START = ['spear', 'archer', 'arrowT', 'buffalo', 'doctor', 'boomer', 'bees', 'fire', 'elephant', 'crossT', 'lantern', 'drummer'];
   /* 二十张战场：十个场景，每个场景两种样子（白天和晚上那种）。rocks：火山每几秒喷一次石头，两边都会被砸，wild：这张地图自己的事情 [什么, 每几秒一次]，看 WILD */
   const MAPS = Array.from({ length: 20 }, (_, i) => { const scene = i >> 1, v = i % 2, w = { 5: ['sand', [32, 24]], 6: ['tide', [36, 28]], 7: ['luck', [26, 20]], 8: ['ghost', [0, 0]], 9: ['glow', [26, 20]] }[scene]; return { scene, v, rocks: scene === 4 ? [24, 18][v] : 0, wild: w ? [w[0], w[1][v]] : null }; });
-  /* 六十关：十张地图，每张 SIX 关，最后一关是大王。对面每两关高一级。
-     每一行：[对面的电脑多聪明（1 到 10，看 brain）, 第一次打赢拿到的新卡（没有就是宝箱）, 对面的 8 张普通卡, 4 张高级卡, 别的]
+  /* 六十关：十张地图，每张 SIX 关，最后一关是大王。对面每四关高一级，最后四关 15 级。
+     每一行：[对面的电脑多聪明（1 到 13，看 brain）, 第一次打赢拿到的新卡（没有就是宝箱）, 对面的 8 张普通卡, 4 张高级卡, 别的]
      别的：rule 特别规则（看 RULE），fort 对面一开始就有的塔 [什么, x, y]（从他那边看），boss 大王是谁 */
   const SIX = 6, two = (k, mid) => [[k, 60, 742], [k, 380, 742], ...(mid ? [[mid, 220, 742]] : [])];
   const LEVELS = [
     // 竹林
-    [1.2,  'rider dummy', 'spear archer buffalo rider dummy arrowT boomer fire',       'elephant crossT lantern drummer'],
-    [2,    'cannonT',     'cannonT spear archer bees rider doctor dummy fire',         'elephant crossT lantern drummer'],
-    [2.3,  'rattan',      'rattan spear archer buffalo rider arrowT bees dummy',       'elephant crossT lantern drummer'],
-    [2.8,  'sticky',      'sticky boomer spear archer buffalo cannonT rider rattan',   'elephant crossT lantern drummer', { rule: 'twin' }],
-    [2.9,  'queen',       'queen archer spear rider bees rattan dummy arrowT',         'elephant crossT lantern drummer', { fort: two('arrowT') }],
-    [3.8,  'panda',       'panda archer spear queen sticky cannonT bees rider',        'elephant crossT lantern drummer', { boss: 'panda' }],
+    [1.5,  'rider dummy', 'spear archer buffalo rider dummy arrowT boomer fire',       'elephant crossT lantern drummer'],
+    [2.2,  'cannonT',     'cannonT spear archer bees rider doctor dummy fire',         'elephant crossT lantern drummer'],
+    [3,    'rattan',      'rattan spear archer buffalo rider arrowT bees dummy',       'elephant crossT lantern drummer'],
+    [3.4,  'sticky',      'sticky boomer spear archer buffalo cannonT rider rattan',   'elephant crossT lantern drummer', { rule: 'twin' }],
+    [4.5,  'queen',       'queen archer spear rider bees rattan dummy arrowT',         'elephant crossT lantern drummer', { fort: two('arrowT') }],
+    [5.1,  'panda',       'panda archer spear queen sticky cannonT bees rider',        'elephant crossT lantern drummer', { boss: 'panda' }],
     // 荷塘
-    [3.4,  'frog barn',   'frog barn archer spear buffalo bees arrowT rider',          'elephant crossT lantern drummer'],
-    [4.1,  'whirl',       'whirl boomer frog panda archer spear cannonT bees',         'elephant crossT lantern drummer', { rule: 'iron' }],
-    [3.6,  'rain',        'rain frog buffalo archer spear barn rattan arrowT',         'elephant crossT lantern drummer'],
-    [8.6,  'wave',        'wave frog barn queen archer buffalo arrowT panda',          'elephant crossT lantern drummer', { rule: 'early' }],
-    [2.7,  'turtle',      'frog rain archer doctor rattan boomer spear queen',         'turtle crossT lantern drummer', { fort: two('cannonT') }],
-    [5.6,  'croc',        'croc wave whirl frog archer spear rain arrowT',             'turtle crossT lantern drummer', { boss: 'croc' }],
+    [5.3,  'frog barn',   'frog barn archer spear buffalo bees arrowT rider',          'elephant crossT lantern drummer'],
+    [5.3,  'whirl',       'whirl boomer frog panda archer spear cannonT bees',         'elephant crossT lantern drummer', { rule: 'iron' }],
+    [6.7,  'rain',        'rain frog buffalo archer spear barn rattan arrowT',         'elephant crossT lantern drummer'],
+    [10.2, 'wave',        'wave frog barn queen archer buffalo arrowT panda',          'elephant crossT lantern drummer', { rule: 'early' }],
+    [3.1,  'turtle',      'frog rain archer doctor rattan boomer spear queen',         'turtle crossT lantern drummer', { fort: two('cannonT') }],
+    [8.6,  'croc',        'croc wave whirl frog archer spear rain arrowT',             'turtle crossT lantern drummer', { boss: 'croc' }],
     // 石城
-    [6,    'rocket mine', 'rocket mine panda archer barn cannonT queen spear',         'elephant crossT lantern drummer'],
-    [6.2,  'keg',         'keg rocket buffalo archer arrowT mine sticky spear',        'elephant turtle lantern drummer', { rule: 'twin' }],
-    [6.4,  'flamer',      'flamer barn mine queen archer cannonT panda spear',         'elephant crossT turtle drummer', { fort: two('cannonT', 'crossT') }],
-    [5.6,  'pangolin',    'pangolin flamer rocket archer croc doctor bees cannonT',    'elephant crossT lantern drummer', { rule: 'fall' }],
-    [4.7,  'thunder',     'keg rocket flamer archer panda mine queen arrowT',          'thunder elephant crossT turtle', { rule: 'rich' }],
-    [8.1,  'lion',        'pangolin flamer barn mine queen archer cannonT panda',      'lion thunder crossT elephant', { boss: 'lion' }],
+    [8.5,  'rocket mine', 'rocket mine panda archer barn cannonT queen spear',         'elephant crossT lantern drummer'],
+    [8.9,  'keg',         'keg rocket panda archer arrowT mine queen spear',           'elephant turtle lantern drummer', { rule: 'twin' }],
+    [9.4,  'flamer',      'flamer barn mine queen archer cannonT panda spear',         'elephant crossT turtle drummer', { fort: two('cannonT', 'crossT') }],
+    [9.8,  'pangolin',    'pangolin flamer rocket archer croc doctor bees cannonT',    'elephant crossT lantern drummer', { rule: 'fall' }],
+    [6.7,  'thunder',     'keg rocket flamer archer panda mine queen arrowT',          'thunder elephant crossT turtle', { rule: 'rich' }],
+    [11.5, 'lion',        'pangolin flamer barn mine queen archer cannonT panda',      'lion thunder crossT elephant', { boss: 'lion' }],
     // 雪山
-    [7.2,  'wolf iceT',   'wolf iceT frog archer buffalo queen fire spear',            'elephant lantern drummer lion'],
-    [6.8,  'mage',        'mage wolf archer panda spear iceT rattan bees',             'lion thunder elephant lantern', { rule: 'iron' }],
-    [4.8,  'hen',         'hen wolf mage archer croc sticky iceT rider',               'elephant lantern thunder turtle', { rule: 'early' }],
-    [6,    'ninja',       'ninja wolf mage archer spear iceT hen queen',               'lion drummer lantern thunder', { fort: two('iceT') }],
-    [5.9,  'clone',       'ninja wolf spear archer hen mage doctor boomer',            'clone elephant lion drummer', { rule: 'twin' }],
-    [8.6,  'yeti',        'hen ninja mage iceT archer spear wolf doctor',              'yeti clone thunder lantern', { boss: 'yeti' }],
+    [10.1, 'wolf iceT',   'wolf iceT frog archer buffalo queen fire spear',            'elephant lantern drummer lion'],
+    [9.2,  'mage',        'mage wolf archer panda spear iceT rattan queen',            'lion thunder elephant lantern', { rule: 'iron' }],
+    [6.6,  'hen',         'hen wolf mage archer croc sticky iceT rider',               'elephant lantern thunder turtle', { rule: 'early' }],
+    [10.6, 'ninja',       'ninja wolf mage archer spear iceT hen queen',               'lion drummer lantern thunder', { fort: two('iceT') }],
+    [8,    'clone',       'ninja wolf spear archer hen mage doctor boomer',            'clone elephant lion drummer', { rule: 'twin' }],
+    [12.1, 'yeti',        'hen ninja mage iceT archer spear wolf doctor',              'yeti clone thunder lantern', { boss: 'yeti' }],
     // 火山
-    [7.1,  'flameT',      'flameT flamer archer panda barn rider queen spear',         'yeti drummer thunder elephant'],
-    [5.8,  'lava',        'lava flameT flamer archer panda spear whirl ninja',         'lion yeti lantern thunder', { rule: 'iron' }],
-    [8.6,  'meteor',      'flamer mage ninja archer panda fire flameT rocket',         'meteor lion lantern elephant', { rule: 'rich' }],
-    [7.2,  'phoenix',     'lava flamer archer panda barn frog mage queen',             'phoenix yeti thunder turtle', { fort: two('flameT') }],
-    [8.8,  'dragon',      'flameT flamer croc mage ninja barn archer whirl',           'dragon meteor phoenix yeti', { rule: 'early' }],
-    [8.8,  'golem',       'flameT flamer panda mage ninja barn archer lava',           'golem meteor dragon phoenix', { boss: 'golem' }],
+    [9.3,  'flameT',      'flameT flamer archer panda barn rider queen spear',         'yeti drummer thunder elephant'],
+    [7,    'lava',        'lava flameT flamer archer panda spear whirl ninja',         'lion yeti lantern thunder', { rule: 'iron' }],
+    [9.4,  'meteor',      'flamer mage ninja archer panda fire flameT rocket',         'meteor lion lantern elephant', { rule: 'rich' }],
+    [10.1, 'phoenix',     'lava flamer archer panda barn frog mage queen',             'phoenix yeti thunder turtle', { fort: two('flameT') }],
+    [11.4, 'dragon',      'flameT flamer croc mage ninja barn archer whirl',           'dragon meteor phoenix yeti', { rule: 'early' }],
+    [9.4,  'golem',       'flameT flamer panda mage ninja barn archer lava',           'golem meteor dragon phoenix', { boss: 'golem' }],
     // 沙漠
-    [6.2,  'dust',        'dust rider croc frog archer flamer cannonT bees',           'golem elephant yeti drummer'],
-    [8.8,  '',            'dust whirl panda archer spear barn ninja arrowT',           'yeti drummer golem turtle', { rule: 'twin' }],
-    [9.6,  'camel',       'camel dust panda ninja spear archer arrowT frog',           'yeti golem lantern turtle', { rule: 'early' }],
-    [8.2,  '',            'camel croc dust frog archer spear cannonT queen',           'golem yeti elephant drummer', { rule: 'iron' }],
-    [5.9,  'terra',       'camel dust panda queen spear archer arrowT barn',           'terra yeti drummer lantern', { fort: two('arrowT') }],
-    [7.8,  'scorpion',    'scorpion dust camel rider archer flamer spear cannonT',     'terra lion crossT drummer', { boss: 'scorpion' }],
+    [7.8,  'dust',        'dust rider croc frog archer flamer cannonT bees',           'golem elephant yeti drummer'],
+    [9.9,  '',            'dust whirl panda archer spear barn ninja arrowT',           'yeti drummer golem turtle', { rule: 'twin' }],
+    [11.5, 'camel',       'camel dust panda ninja spear archer arrowT frog',           'yeti golem lantern turtle', { rule: 'early' }],
+    [10,   '',            'camel croc dust frog archer spear cannonT queen',           'golem yeti elephant drummer', { rule: 'iron' }],
+    [7.1,  'terra',       'camel dust panda queen spear archer arrowT barn',           'terra yeti drummer lantern', { fort: two('arrowT') }],
+    [11.3, 'scorpion',    'scorpion dust camel rider archer flamer spear cannonT',     'terra lion crossT drummer', { boss: 'scorpion' }],
     // 下龙湾
-    [7.8,  'fisher',      'fisher barn croc frog camel queen iceT archer',             'turtle yeti phoenix drummer'],
-    [4.9,  '',            'fisher frog scorpion archer spear queen barn whirl',        'turtle terra yeti phoenix', { rule: 'rich' }],
-    [5.2,  'puffer',      'fisher puffer archer croc frog camel barn iceT',            'turtle yeti phoenix lion', { fort: two('iceT') }],
-    [8.1,  '',            'puffer fisher frog archer barn whirl cannonT spear',        'terra yeti drummer elephant', { rule: 'early' }],
-    [7.6,  'pirate',      'pirate fisher puffer whirl croc archer queen cannonT',      'turtle thunder crossT yeti', { rule: 'twin' }],
-    [7.7,  'octopus',     'pirate fisher puffer wave croc archer queen cannonT',       'octopus turtle thunder crossT', { boss: 'octopus' }],
+    [8.9,  'fisher',      'fisher barn croc frog camel queen iceT archer',             'turtle yeti phoenix drummer'],
+    [6.8,  '',            'fisher frog scorpion archer spear queen barn whirl',        'turtle terra yeti phoenix', { rule: 'rich' }],
+    [6.8,  'puffer',      'fisher puffer archer croc frog camel barn iceT',            'turtle yeti phoenix lion', { fort: two('iceT') }],
+    [11.4, '',            'puffer fisher frog archer barn whirl cannonT spear',        'terra yeti drummer elephant', { rule: 'early' }],
+    [10.1, 'pirate',      'pirate fisher puffer whirl croc archer queen cannonT',      'turtle thunder crossT yeti', { rule: 'twin' }],
+    [9.4,  'octopus',     'pirate fisher puffer wave croc archer queen cannonT',       'octopus turtle thunder crossT', { boss: 'octopus' }],
     // 灯城
-    [7,    'camp',        'camp rider panda queen flamer archer arrowT pirate',        'drummer lantern elephant octopus'],
-    [4.2,  '',            'camp bees pirate archer mage panda rattan spear',           'terra drummer golem lantern', { rule: 'iron' }],
-    [4.7,  'firework',    'firework bees doctor panda queen flamer archer arrowT',     'drummer lantern elephant octopus', { fort: two('arrowT') }],
-    [7.5,  '',            'firework puffer camel ninja archer spear whirl iceT',       'phoenix clone lion meteor', { rule: 'rich' }],
-    [8.2,  'wealth',      'wealth archer rider firework scorpion camp panda flameT',   'dragon golem lion octopus', { rule: 'fall' }],
-    [9,    'puppet',      'wealth archer rider firework scorpion mage panda flameT',   'puppet elephant dragon drummer', { boss: 'elephant' }],
+    [8,    'camp',        'camp rider panda queen flamer archer arrowT pirate',        'drummer lantern elephant octopus'],
+    [4.8,  '',            'camp bees pirate archer mage panda rattan spear',           'terra drummer golem lantern', { rule: 'iron' }],
+    [6.1,  'firework',    'firework bees doctor panda queen flamer archer arrowT',     'drummer lantern elephant octopus', { fort: two('arrowT') }],
+    [8.2,  '',            'firework puffer camel ninja archer spear whirl iceT',       'phoenix clone lion meteor', { rule: 'rich' }],
+    [7.7,  'wealth',      'wealth archer rider firework scorpion camp panda flameT',   'dragon golem lion octopus', { rule: 'fall' }],
+    [8.9,  'puppet',      'wealth archer rider firework scorpion mage panda flameT',   'puppet elephant dragon drummer', { boss: 'elephant' }],
     // 鬼城
-    [4.9,  'zombie',      'zombie bees ninja camel barn croc iceT archer',             'terra clone phoenix puppet'],
-    [8.2,  '',            'zombie rattan scorpion archer spear dust doctor flameT',    'drummer golem terra meteor', { rule: 'twin' }],
-    [4.8,  'monk',        'zombie monk bees ninja camel hen croc iceT',                'terra clone phoenix thunder', { rule: 'rich' }],
-    [7.2,  '',            'monk zombie pirate panda archer fire rocket cannonT',       'octopus yeti puppet lantern', { rule: 'iron' }],
-    [6.6,  'soul',        'zombie monk scorpion rattan dust spear archer flameT',      'soul meteor terra golem', { rule: 'early' }],
-    [5.5,  'yama',        'zombie monk scorpion rattan dust spear archer flameT',      'soul yama meteor terra', { boss: 'yama' }],
+    [9.2,  'zombie',      'zombie bees ninja camel barn croc iceT archer',             'terra clone phoenix puppet'],
+    [6.1,  '',            'zombie rattan scorpion archer spear dust doctor flameT',    'drummer golem terra meteor', { rule: 'twin' }],
+    [4.9,  'monk',        'zombie monk bees ninja camel hen croc iceT',                'terra clone phoenix thunder', { rule: 'rich' }],
+    [8.8,  '',            'monk zombie pirate panda archer fire rocket cannonT',       'octopus yeti puppet lantern', { rule: 'iron' }],
+    [7.3,  'soul',        'zombie monk scorpion rattan dust spear archer flameT',      'soul meteor terra golem', { rule: 'early' }],
+    [6.4,  'yama',        'zombie monk scorpion rattan dust spear archer flameT',      'soul yama meteor terra', { boss: 'yama' }],
     // 天宫
-    [9.5,  'crane',       'crane camel frog panda monk arrowT archer camp',            'octopus terra drummer puppet'],
-    [6.8,  'skyman',      'crane skyman wealth archer scorpion puffer flameT rain',    'yama terra dragon drummer', { rule: 'twin' }],
-    [4.6,  'houyi',       'crane skyman houyi doctor fire panda monk arrowT',          'octopus thunder drummer puppet', { fort: two('arrowT') }],
-    [7.8,  'peach',       'skyman houyi wealth spear archer mage ninja iceT',          'peach octopus phoenix yama', { rule: 'iron' }],
-    [6.2,  'nezha',       'skyman crane houyi wealth spear archer fisher flameT',      'nezha peach dragon puppet', { rule: 'rich' }],
-    [5,    'wukong',      'skyman crane houyi wealth monk archer fisher flameT',       'wukong nezha peach dragon', { boss: 'wukong' }],
-  ].map(([wit, win, normal, elite, more = {}], i) => { const map = Math.floor(i / SIX) * 2 + (i % SIX > 2 ? 2 : 1), M = MAPS[map - 1]; return { map, scene: M.scene, lv: (i >> 1) + 1, wit, win: win ? win.split(' ') : [], cards: (normal + ' ' + elite).split(' '), fort: more.fort || null, rule: more.rule || (more.fort ? 'fort' : ''), boss: more.boss ? { type: more.boss } : null, rocks: M.rocks, wild: M.wild }; });
+    [10.6, 'crane',       'crane camel frog panda monk arrowT archer camp',            'octopus terra drummer puppet'],
+    [7.5,  'skyman',      'crane skyman wealth archer scorpion puffer flameT rain',    'yama terra dragon drummer', { rule: 'twin' }],
+    [5.4,  'houyi',       'crane skyman houyi doctor fire panda monk arrowT',          'octopus thunder drummer puppet', { fort: two('arrowT') }],
+    [10.8, 'peach',       'skyman houyi wealth spear archer mage ninja iceT',          'peach octopus phoenix yama', { rule: 'iron' }],
+    [9.8,  'nezha',       'skyman crane houyi wealth spear archer fisher flameT',      'nezha peach dragon puppet', { rule: 'rich' }],
+    [7.5,  'wukong',      'skyman crane houyi wealth monk archer fisher flameT',       'wukong nezha peach dragon', { boss: 'wukong' }],
+  ].map(([wit, win, normal, elite, more = {}], i) => { const map = Math.floor(i / SIX) * 2 + (i % SIX > 2 ? 2 : 1), M = MAPS[map - 1]; return { map, scene: M.scene, lv: (i >> 2) + 1, wit, win: win ? win.split(' ') : [], cards: (normal + ' ' + elite).split(' '), fort: more.fort || null, rule: more.rule || (more.fort ? 'fort' : ''), boss: more.boss ? { type: more.boss } : null, rocks: M.rocks, wild: M.wild }; });
   /* 特别规则。iron 铁甲小兵：对面小兵的血是几倍，twin 两边的小兵都多一倍，fall 流星雨：每几秒掉一次石头，rich 对面的大米快几倍，early 高级卡一开始就能用，fort 对面开局就有塔 */
   const RULE = { iron: 1.25, fall: 15, rich: 1.08 };
   /* 大王。at：几秒以后出来，gap：每几秒放一次技能，prize：打倒它拿几个大米，size：个子大几倍（最大 fat），pace：走多快，十个都一样，burn：神龙烧掉它几成血。
@@ -659,10 +662,10 @@ const SIM = (() => {
      luck 灯城：桥上出现一个红包，谁的士兵先碰到，就拿 n 个大米。ghost 鬼城：士兵倒下以后变成小鬼，再打一会儿。
      glow 天宫：桥上落下一片金光 last 秒，站在里面的士兵每秒加几成血（heal），打得更快 */
   const WILD = { sand: { last: 8, dim: 0.6 }, tide: { last: 8 }, luck: { n: 3, r: 14 }, ghost: {}, glow: { last: 9, r: 58, heal: 0.06 } };
-  /* 铜钱。need：打第 n 关的时候，把 12 张卡和自己都再升一级要多少钱。赢一局给它的一成多，看几颗星；输了也给一点，拆的塔越多越多；
+  /* 铜钱。need：打第 n 关的时候，把 12 张卡和自己都再升一级要多少钱（最后几关已经满级了，就接着往上算）。赢一局给它的百分之二三，看几颗星；输了也给一点，拆的塔越多越多；
      第一次打赢另外多给，没有新卡的关是宝箱，给得更多。worth：现在赢一局大概值多少，看广告、转盘、签到、金库都按它算 */
-  const need = n => { const at = i => UPCOST[i] * DECK.normal + UPCOST[i] * DECK.elite + MECOST[i], q = Math.min(TOPLV - 2, (n - 1) / 2), i = Math.floor(q); return 160 + at(i) + (at(Math.min(TOPLV - 2, i + 1)) - at(i)) * (q - i); }, five = v => Math.max(5, Math.round(v / 5) * 5);
-  const PAY = { win: 0.09, star: 0.02, lose: 0.04, tower: 0.012, first: 0.24, chest: 0.42 };
+  const need = n => { const top = TOPLV - 2, at = i => (i > top ? at(top) * 1.28 ** (i - top) : UPCOST[i] * (DECK.normal + DECK.elite) + MECOST[i]), q = (n - 1) / 4, i = Math.floor(q); return 600 + at(i) + (at(i + 1) - at(i)) * (q - i); }, five = v => Math.max(5, Math.round(v / 5) * 5);
+  const PAY = { win: 0.018, star: 0.004, lose: 0.008, tower: 0.0024, first: 0.048, chest: 0.084 };
   const pay = (n, won, stars, score, first) => five(need(n) * (won ? PAY.win + stars * PAY.star : PAY.lose + score * PAY.tower)) + (first ? five(need(n) * (LEVELS[n - 1].win.length ? PAY.first : PAY.chest)) : 0), worth = n => five(need(n) * (PAY.win + 2 * PAY.star));
   const FIRE_AT = [0.5, 0.85, 1.2], RUN = 70,                                               // 骑兵跑多远算冲起来
     HOP = 0.42, WAVE = { speed: 300, time: 0.66 };                                             // 青蛙一跳几秒；大浪多快、推几秒
@@ -1505,9 +1508,10 @@ const SIM = (() => {
     normal: { regen: 0.96, think: 0.95, err: 0.4, atk: 8.8, save: 6, guard: 1.8, combo: 0.7 },
     hard:   { regen: 1.06, think: 0.6,  err: 0.2, atk: 7.8, save: 7, guard: 0.9, combo: 1 },
     expert: { regen: 1.1,  think: 0.5,  err: 0.12, atk: 7.6, save: 7, guard: 0.8, combo: 1 },
+    master: { regen: 1.22, think: 0.4,  err: 0.08, atk: 7.4, save: 7, guard: 0.7, combo: 1 },
   };
   /* 第几关的电脑有多聪明：从最简单慢慢变到最难 */
-  const brain = n => { const K = [[1, SKILL.easy], [4, SKILL.normal], [7, SKILL.hard], [10, SKILL.expert]], i = clamp(K.findIndex(q => q[0] >= n), 1, 3), [a, p] = K[i - 1], [b, q] = K[i], f = clamp((n - a) / (b - a), 0, 1), o = {}; for (const k in p) o[k] = p[k] + (q[k] - p[k]) * f; return o; };
+  const brain = n => { const K = [[1, SKILL.easy], [4, SKILL.normal], [7, SKILL.hard], [10, SKILL.expert], [13, SKILL.master]], i = clamp(K.findIndex(q => q[0] >= n), 1, 4), [a, p] = K[i - 1], [b, q] = K[i], f = clamp((n - a) / (b - a), 0, 1), o = {}; for (const k in p) o[k] = p[k] + (q[k] - p[k]) * f; return o; };
   /* 用哪张卡防哪种敌人 */
   const COUNTER = {
     spear:    { spear: 1,   archer: 1.4, buffalo: 1.6, boomer: 0.6, bee: 0,   grunt: 1.1, slinger: 1.3, brute: 1.3, rider: 1.2, doctor: 1.2, elephant: 0.8, lantern: 0,   drummer: 1.2, queen: 1.1 },
@@ -1791,7 +1795,7 @@ const LANG = (() => {
     me: '我', foe: '敌', rice: '大米', soon: '下一张', wave: s => `下波小兵 ${s} 秒`, waveBig: s => `超级兵 ${s} 秒`, shut: '高级卡<small>外塔倒了<br>解锁</small>', cost: n => `${n} 大米`, need: (k, n) => `${k}，要 ${n} 大米`, colon: '：',
     aSound: '声音开关', aMe: '我方剩下的塔', aFoe: '敌方剩下的塔', aMini: '小地图，点哪里就看哪里', aLock: '还没解锁',
     rulesT: '对战规则', tapT: '点一下看说明', keys: '按住鼠标拖动地图，或者用滚轮。<br>按 1–5 选卡，按空格暂停。',
-    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方马上来 1 个超级兵，以后每 4 波小兵再来 1 个。', '谁攻破高地，谁马上拿到神龙和 5 大米。神龙一下打掉超级兵一半血。', '每张地图第 6 关有大王：1 分钟后出来，打倒它多 8 大米。', '同样的塔放在一起就加星，最多 3 星。塔想造几座都行。', '5 分钟后大米快 1.5 倍，10 分钟后快 3 倍。士兵每分钟都会变强，塔不会。', '输赢都有铜钱，可以升级自己和卡片。卡片每升 1 级，血和伤害多一成。', '你的等级越高，你的塔、大本营和小兵越强。卡片最多和你一样高，最高 30 级。', '蓝色按钮是广告：看完马上拿到东西，中途关掉就没有。不看也能通关。'],
+    rules: ['拆塔顺序：外塔、高地塔、大本营。带锁的塔还打不到。', '没有时间限制，大本营倒了才结束。', '拆掉外塔，那条路的士兵和塔都能往前放。', '外塔倒了，两边都解锁高级卡。丢塔的一方多 5 大米。', '高地塔倒了，丢塔的一方马上来 1 个超级兵，以后每 4 波小兵再来 1 个。', '谁攻破高地，谁马上拿到神龙和 5 大米。神龙一下打掉超级兵一半血。', '每张地图第 6 关有大王：1 分钟后出来，打倒它多 8 大米。', '同样的塔放在一起就加星，最多 3 星。塔想造几座都行。', '5 分钟后大米快 1.5 倍，10 分钟后快 3 倍。士兵每分钟都会变强，塔不会。', '输赢都有铜钱，可以升级自己和卡片。卡片每升 1 级，血和伤害多一成。', '你的等级越高，你的塔、大本营和小兵越强。卡片最多和你一样高，最高 15 级。', '蓝色按钮是广告：看完马上拿到东西，中途关掉就没有。不看也能通关。'],
     names: { spear: '枪兵', archer: '弓手', buffalo: '水牛', boomer: '鞭炮手', bees: '蜂群', rider: '骑兵', doctor: '医生', dummy: '稻草人', queen: '女王', arrowT: '箭塔', cannonT: '炮塔', fire: '火雨', sticky: '糯米', elephant: '象兵', crossT: '神弩塔', lantern: '孔明灯', drummer: '鼓手', thunder: '雷电', dragon: '神龙',
       frog: '青蛙', croc: '鳄鱼', barn: '米仓', wave: '大浪', turtle: '神龟', rocket: '火箭车', keg: '炸药兵', mine: '地雷', flamer: '喷火兵', lion: '石狮子', wolf: '雪狼', mage: '冰法师', iceT: '冰塔', hen: '变小鸡', yeti: '雪怪',
       rattan: '藤甲兵', panda: '熊猫', whirl: '旋风', rain: '春雨', pangolin: '穿山甲', ninja: '忍者', flameT: '火塔', lava: '岩浆', phoenix: '凤凰', golem: '火石怪', clone: '分身', meteor: '陨石',
@@ -1818,7 +1822,7 @@ const LANG = (() => {
     hit: (m, l) => (m === 'base' ? '大本营' : '左右'[l] + '路' + (m === 'keep' ? '高地塔' : '外塔')) + '被打了', lvl: n => `${n} 星！`, rage: '加速！', fixed: '修好了！', toLvl: n => `加到 ${n} 星`, toFix: '修好这座塔', toRage: n => `加速 ${n} 秒`, burn: '烧这条路',
     pass: n => `第 ${n} 关过了！`, all: '六十关全过了！', lose: '输了', winS: '你拆掉了对面的大本营！', allS: '你太厉害了！', rows: ['拆掉的塔', '丢掉的塔', '打倒的敌人', '用时'],
     hints: ['等小兵到了塔下，再放水牛一起进攻。', '多看小地图，红点多的那条路要先守。', '看到蜜蜂和孔明灯，马上放弓手或者箭塔。', '让水牛走前面，弓手和医生跟在后面。', '大米存到 15 以上，再一口气进攻。', '敌人很多的时候，先用糯米粘住，再放火雨。', '丢了外塔别着急，你多 5 大米，还有高级卡。', '高地塔丢了，每 4 波小兵就来 1 个超级兵帮你。跟在它后面反扑。', '士兵多的时候放鼓手，大家打得快一倍。', '对面没有弓手的时候，放孔明灯去炸塔。', '超级兵来了，就用神龙：一下少一半血。', '卡片升不上去了？先升自己的等级。', '高级卡能带 4 张，拿到新的记得换上。', '大王来了，用塔和士兵一起打它。'],
-    tryUp: '打不过？先升级自己和卡片，或者换几张卡。',
+    tryUp: '打不过？先升级自己和卡片，或者换几张卡。', lowLv: (n, m) => `对面的卡 ${n} 级，你的卡平均 ${m} 级。先升级再打！`, retry: '两座箭塔，马上再打',
     adTag: '看广告', adUp: '升级', adCoin: '+钱', adFake: '模拟广告', adNote: '这里以后放真的广告', adBrand: '竹桥牌大米', adLine: '越吃越有力！', adFor: s => `看完拿：${s}`, adDone: '看完了！', adQuit: '现在关掉，就拿不到了', adStay: '接着看', adLeave: '关掉', adNone: '今天的次数用完了，明天再来', adLeft: n => `今天还有 ${n} 次`, adShut: '关掉广告',
     boonT: '开局带什么？', boonS: '每样看一个广告', boon: { towers: '两座箭塔', rice: '大米 +10', early: '高级卡先用' }, boonOn: n => (n > 1 ? `带上了 ×${n}` : '带上了'), boonUse: s => `开局带了：${s}。`,
     air: { rice: '大米 +10', dragon: '神龙', brute: '两个超级兵', heal: '全体回血' }, airT: '空投', airGot: s => `空投到了：${s}！`, old: '对面也能用高级卡了',
@@ -1848,7 +1852,7 @@ const LANG = (() => {
     me: 'Ta', foe: 'Địch', rice: 'Gạo', soon: 'Kế tiếp', wave: s => `Lính ra sau ${s}s`, waveBig: s => `Siêu cấp sau ${s}s`, shut: 'Thẻ<br>cao cấp<small>Trụ ngoài<br>đổ là mở</small>', cost: n => `${n} gạo`, need: (k, n) => `${k}, cần ${n} gạo`, colon: ': ',
     aSound: 'Bật tắt âm thanh', aMe: 'Trụ còn lại của ta', aFoe: 'Trụ còn lại của địch', aMini: 'Bản đồ nhỏ, chạm vào đâu là xem chỗ đó', aLock: 'chưa mở',
     rulesT: 'Luật chơi', tapT: 'Chạm để xem', keys: 'Giữ chuột để kéo bản đồ, hoặc dùng con lăn.<br>Phím 1–5 chọn thẻ, phím cách để tạm dừng.',
-    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có ngay 1 lính siêu cấp. Sau đó cứ 4 đợt lính có thêm 1.', 'Ai phá trụ trong được ngay rồng thần và 5 gạo. Rồng thần đánh lính siêu cấp mất nửa máu.', 'Màn thứ 6 của mỗi bản đồ có trùm: sau 1 phút nó xuất hiện, hạ được thêm 8 gạo.', 'Đặt tháp cùng loại chồng lên nhau là thêm sao, tối đa 3 sao. Xây bao nhiêu tháp cũng được.', 'Sau 5 phút gạo ra nhanh gấp 1,5, sau 10 phút gấp 3. Mỗi phút lính mạnh thêm, tháp thì không.', 'Thắng hay thua đều có xu để nâng cấp mình và thẻ. Mỗi cấp thẻ thêm 10% máu và sát thương.', 'Cấp của bạn càng cao thì trụ, nhà chính và lính thường càng mạnh. Thẻ không cao hơn cấp của bạn, tối đa cấp 30.', 'Nút xanh dương là quảng cáo: xem hết là có quà ngay, tắt giữa chừng thì không. Không xem vẫn qua hết màn được.'],
+    rules: ['Thứ tự phá: trụ ngoài, trụ trong, nhà chính. Trụ có khóa thì chưa đánh được.', 'Không giới hạn giờ. Nhà chính đổ là hết trận.', 'Phá trụ ngoài thì đường đó được thả lính, xây tháp lên phía trước.', 'Trụ ngoài đổ: hai bên đều mở thẻ cao cấp. Bên mất trụ được thêm 5 gạo.', 'Trụ trong đổ: bên mất trụ có ngay 1 lính siêu cấp. Sau đó cứ 4 đợt lính có thêm 1.', 'Ai phá trụ trong được ngay rồng thần và 5 gạo. Rồng thần đánh lính siêu cấp mất nửa máu.', 'Màn thứ 6 của mỗi bản đồ có trùm: sau 1 phút nó xuất hiện, hạ được thêm 8 gạo.', 'Đặt tháp cùng loại chồng lên nhau là thêm sao, tối đa 3 sao. Xây bao nhiêu tháp cũng được.', 'Sau 5 phút gạo ra nhanh gấp 1,5, sau 10 phút gấp 3. Mỗi phút lính mạnh thêm, tháp thì không.', 'Thắng hay thua đều có xu để nâng cấp mình và thẻ. Mỗi cấp thẻ thêm 10% máu và sát thương.', 'Cấp của bạn càng cao thì trụ, nhà chính và lính thường càng mạnh. Thẻ không cao hơn cấp của bạn, tối đa cấp 15.', 'Nút xanh dương là quảng cáo: xem hết là có quà ngay, tắt giữa chừng thì không. Không xem vẫn qua hết màn được.'],
     names: { spear: 'Lính giáo', archer: 'Cung thủ', buffalo: 'Trâu', boomer: 'Ném pháo', bees: 'Bầy ong', rider: 'Kỵ binh', doctor: 'Thầy lang', dummy: 'Bù nhìn', queen: 'Nữ hoàng', arrowT: 'Tháp cung', cannonT: 'Tháp pháo', fire: 'Mưa lửa', sticky: 'Bánh chưng', elephant: 'Voi chiến', crossT: 'Nỏ thần', lantern: 'Đèn trời', drummer: 'Tay trống', thunder: 'Sấm sét', dragon: 'Rồng thần',
       frog: 'Ếch xanh', croc: 'Cá sấu', barn: 'Kho gạo', wave: 'Sóng lớn', turtle: 'Rùa thần', rocket: 'Xe tên lửa', keg: 'Thùng nổ', mine: 'Bẫy nổ', flamer: 'Phun lửa', lion: 'Sư tử đá', wolf: 'Sói tuyết', mage: 'Pháp sư', iceT: 'Tháp băng', hen: 'Hóa gà', yeti: 'Quái tuyết',
       rattan: 'Giáp mây', panda: 'Gấu trúc', whirl: 'Lốc xoáy', rain: 'Mưa xuân', pangolin: 'Tê tê', ninja: 'Ninja', flameT: 'Tháp lửa', lava: 'Dung nham', phoenix: 'Phượng lửa', golem: 'Quái lửa', clone: 'Phân thân', meteor: 'Thiên thạch',
@@ -1875,7 +1879,7 @@ const LANG = (() => {
     hit: (m, l) => (m === 'base' ? 'Nhà chính' : (m === 'keep' ? 'Trụ trong ' : 'Trụ ngoài ') + side(l)) + ' bị đánh', lvl: n => `${n} sao!`, rage: 'Tăng tốc!', fixed: 'Sửa xong!', toLvl: n => `Lên ${n} sao`, toFix: 'Sửa tháp này', toRage: n => `Tăng tốc ${n} giây`, burn: 'Đốt đường này',
     pass: n => `Qua màn ${n}!`, all: 'Qua hết 60 màn!', lose: 'Thua rồi', winS: 'Bạn đã phá nhà chính của địch!', allS: 'Bạn giỏi quá!', rows: ['Trụ đã phá', 'Trụ bị mất', 'Địch bị hạ', 'Thời gian'],
     hints: ['Chờ lính tới chân trụ rồi hãy thả trâu cùng tấn công.', 'Để ý bản đồ nhỏ: đường nào nhiều chấm đỏ thì giữ trước.', 'Thấy ong hoặc đèn trời thì thả ngay cung thủ hoặc tháp cung.', 'Cho trâu đi trước, cung thủ và thầy lang theo sau.', 'Để dành hơn 15 gạo rồi tấn công một lượt.', 'Địch đông thì dùng bánh chưng giữ chân, rồi thả mưa lửa.', 'Mất trụ ngoài đừng lo: bạn được thêm 5 gạo và thẻ cao cấp.', 'Mất trụ trong thì cứ 4 đợt lính có 1 lính siêu cấp. Cho quân đi theo nó để phản công.', 'Lúc đông quân thì thả tay trống, cả đám đánh nhanh gấp đôi.', 'Địch không có cung thủ thì thả đèn trời đi phá trụ.', 'Lính siêu cấp tới thì dùng rồng thần: mất luôn nửa máu.', 'Thẻ không nâng được nữa? Nâng cấp mình trước.', 'Mang được 4 thẻ cao cấp, có thẻ mới thì nhớ đổi vào.', 'Trùm tới thì cho tháp và lính cùng đánh nó.'],
-    tryUp: 'Đánh không lại? Nâng cấp mình và thẻ trước, hoặc đổi vài thẻ khác.',
+    tryUp: 'Đánh không lại? Nâng cấp mình và thẻ trước, hoặc đổi vài thẻ khác.', lowLv: (n, m) => `Thẻ địch cấp ${n}, thẻ bạn trung bình cấp ${m}. Nâng cấp rồi đánh lại!`, retry: 'Hai tháp cung, đánh lại',
     adTag: 'Xem QC', adUp: '+1', adCoin: '+Xu', adFake: 'Quảng cáo thử', adNote: 'Sau này đặt quảng cáo thật ở đây', adBrand: 'Gạo Cầu Tre', adLine: 'Càng ăn càng khỏe!', adFor: s => `Xem hết được: ${s}`, adDone: 'Xem xong rồi!', adQuit: 'Tắt bây giờ là không có quà', adStay: 'Xem tiếp', adLeave: 'Tắt', adNone: 'Hôm nay hết lượt rồi, mai quay lại nhé', adLeft: n => `Hôm nay còn ${n} lượt`, adShut: 'Tắt quảng cáo',
     boonT: 'Vào trận mang gì?', boonS: 'mỗi thứ xem 1 quảng cáo', boon: { towers: 'Hai tháp cung', rice: 'Gạo +10', early: 'Thẻ cao cấp' }, boonOn: n => (n > 1 ? `Đã mang ×${n}` : 'Đã mang'), boonUse: s => `Mang vào trận: ${s}.`,
     air: { rice: 'Gạo +10', dragon: 'Rồng thần', brute: '2 siêu cấp', heal: 'Hồi máu hết' }, airT: 'Thả dù', airGot: s => `Quà thả dù: ${s}!`, old: 'Địch cũng dùng được thẻ cao cấp rồi',
@@ -3938,7 +3942,7 @@ const ART = (() => {
    中转是公开的，所以每句话都用链接里的钥匙锁上（AES-GCM），房间的地址也是算出来的乱码。以后有了自己的服务器，只要换 RELAYS。 */
 const NET = (() => {
   'use strict';
-  const VER = '5be3a161';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
+  const VER = 'e3730985';                                                 // 规则的版本，做网页的时候填。两个人不一样就打不了
   const RELAYS = ['wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'], ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
   const DEAD = 7000, OLD = -1e9;                                         // 多久没声音，就当对方断线了
   const enc = new TextEncoder(), dec = new TextDecoder(), now = () => performance.now(), G = globalThis;
@@ -4441,7 +4445,9 @@ const HOME = (() => {
     function dots() { const d = day(), on = { sign: camp.sign.at !== ads.today(), wheel: !d.free, vault: hours() >= 1.5, tasks: GOAL.some((_, i) => ready(i)) }; for (const k of SIDE) { const b = $('b_' + k); b.children[1].textContent = T('side')[k]; b.querySelector('.dot').hidden = !on[k]; } }
     SIDE.forEach(k => { const b = make('button', 'sq', '<span></span><em></em>'); b.id = 'b_' + k; b.firstChild.append(pic(k), make('i', 'dot')); document.querySelector(k === 'sign' || k === 'wheel' ? '.rail.l' : '.rail.r').append(b); b.addEventListener('click', () => { snd.wake(); snd.play('pick'); open(k); }); });
     BOONS.forEach(k => { const b = make('button', 'boon', '<b></b><span></span>'); b.prepend(pic(k, 132)); $('boons').append(b); b.addEventListener('click', async () => { snd.wake(); if (camp.boon[k] > 0) { snd.play('no'); return again(b, 'nope'); } if (await watch('boon', T('boon')[k], () => { camp.boon[k]++; save(); })) { show(); again(b, 'glow'); snd.play('gold'); } }); });
-    tap('pCoin', async () => { if (!grown() || ads.left('coin') < 1) return; const n = worth(1); if (await watch('coin', T('coins', num(n)), () => give({ coins: n }))) { got(T('coins', num(n))); show(); again($('pCoin'), 'glow'); } });
+    /* 看广告拿铜钱：等于打赢两局。首页和升级页都用 */
+    const lump = () => worth(2), coins = async f => { if (!grown() || ads.left('coin') < 1) return; const n = lump(); if (await watch('coin', T('coins', num(n)), () => give({ coins: n }))) { got(T('coins', num(n))); f(); } };
+    tap('pCoin', () => coins(() => { show(); again($('pCoin'), 'glow'); }));
     tap('pMe', async () => { if (!grown() || ads.left('me') < 1 || camp.me >= TOPLV) return ui.deck(); if (await watch('me', T('lvn', camp.me + 1), () => { camp.me++; save(); note('up'); })) { toast(T('meUp', camp.me)); snd.play('lvup'); show(); again($('pMe'), 'glow'); } });
     /* 开打了：把带上的东西用掉 */
     function pack() { const o = {}; for (const k of BOONS) if (camp.boon[k] > 0) { camp.boon[k]--; o[k] = k === 'rice' ? BOON.rice : 1; } save(); return Object.keys(o).length ? o : null; }
@@ -4482,7 +4488,7 @@ const HOME = (() => {
     function frame(now) {
       if ($('menu').hidden) return; const n = at * SIX + SIX, L = LEVELS[n - 1]; if (now && now - last < 40 && lit) return; if (now) { tide += Math.min(0.1, (now - last) / 1000 || 0); last = now; } if (calm && lit) return; lit = 1; if (kingC.width > 4) ART.king(kingC, L.boss.type, tide);
     }
-    return { show, frame, pack, note, give, got, toast, watch, grown, world: () => { drawn = ''; if (!$('menu').hidden) world(); lit = 0; }, open, get spinning() { return !!spin; } };
+    return { show, frame, pack, note, give, got, toast, watch, grown, gold: lump, coins, world: () => { drawn = ''; if (!$('menu').hidden) world(); lit = 0; }, open, get spinning() { return !!spin; } };
   }
   return { boot };
 })();
@@ -4503,13 +4509,13 @@ const HOME = (() => {
   };
   const stat = Object.assign({ games: 0, wins: 0 }, store.get('stat', {}));
   /* 我的进度。open：开到第几关，stars：每一关最多几颗星，me：我自己几级（卡片不能比我高），own：有哪些卡，lv：每张卡几级，coins：铜钱，decks：自己配的三套卡组，use：现在用哪一套，fresh：还没看过的新卡，
-     ticket：升级券，boon：看广告拿到、还没用的开局加成，sign：签到第几天、哪一天签的，vault：金库从什么时候开始存 */
+     ticket：升级券，boon：看广告拿到、还没用的开局加成，sign：签到第几天、哪一天签的，vault：金库从什么时候开始存，top：存的时候最高几级（没有写的是最早那一天的存档，那时候最高 30 级，对面也高一倍，所以等级减半） */
   const isHi = k => !!CARDS[k].tier, some = (l, f) => [...new Set(l)].filter(k => CARDS[k] && CARDS[k].kind && f(k)), count = v => (Number.isFinite(+v) ? Math.max(0, Math.floor(+v)) : 0);
   const fit12 = (d, own, lv) => { const l = Array.isArray(d) ? d : [], best = own.slice().reverse().sort((a, b) => lv[b] - lv[a]), has = some([...l, ...(l.length ? best : START), ...best], k => own.includes(k)); return has.filter(k => !isHi(k)).slice(0, DECK.normal).concat(has.filter(isHi).slice(0, DECK.elite)); };      // 一套一定是 8 张普通卡加 4 张高级卡。少了就用级数最高的补上
   function repair(c) {                              // 存档坏了一点也不怕，补成能用的
-    c = c && typeof c === 'object' ? c : {}; const list = v => (Array.isArray(v) ? v : []), stars = LEVELS.map((_, i) => Math.min(3, count(list(c.stars)[i]))), own = some([...START, ...list(c.own), ...LEVELS.flatMap((L, i) => (stars[i] ? L.win : []))], () => true), lv = {}, was = c.lv || {}; for (const k of own) lv[k] = clamp(count(was[k]), 1, TOPLV);
-    const me = clamp(Math.max(count(c.me), ...own.map(k => lv[k])), 1, TOPLV), open = clamp(Math.max(count(c.open), ...stars.map((n, i) => (n ? i + 2 : 1))), 1, LAST);
-    return { open, stars, me, own, lv, coins: count(c.coins), decks: [0, 1, 2].map(i => fit12(list(c.decks)[i], own, lv)), use: Math.min(2, count(c.use)), fresh: some(list(c.fresh), k => own.includes(k)),
+    c = c && typeof c === 'object' ? c : {}; const list = v => (Array.isArray(v) ? v : []), stars = LEVELS.map((_, i) => Math.min(3, count(list(c.stars)[i]))), own = some([...START, ...list(c.own), ...LEVELS.flatMap((L, i) => (stars[i] ? L.win : []))], () => true), lv = {}, was = c.lv || {}, scale = v => Math.ceil(count(v) / (c.top ? 1 : 2)); for (const k of own) lv[k] = clamp(scale(was[k]), 1, TOPLV);
+    const me = clamp(Math.max(scale(c.me), ...own.map(k => lv[k])), 1, TOPLV), open = clamp(Math.max(count(c.open), ...stars.map((n, i) => (n ? i + 2 : 1))), 1, LAST);
+    return { top: TOPLV, open, stars, me, own, lv, coins: count(c.coins), decks: [0, 1, 2].map(i => fit12(list(c.decks)[i], own, lv)), use: Math.min(2, count(c.use)), fresh: some(list(c.fresh), k => own.includes(k)),
       ticket: count(c.ticket), boon: Object.fromEntries(['towers', 'rice', 'early'].map(k => [k, Math.min(9, count((c.boon || {})[k]))])), sign: { n: count((c.sign || {}).n) % 7, at: String((c.sign || {}).at || '') }, vault: Math.min(Date.now(), count(c.vault) || Date.now()) };
   }
   /* 第一次打赢第 n 关：开下一关，拿到新卡（和对面一样几级，但是不会比我高） */
@@ -4610,12 +4616,12 @@ const HOME = (() => {
   const mine = () => T('myLv', camp.me), mean = () => num(Math.round(avg(deck()) * 10) / 10);      // 我几级，我这套卡平均几级
   let loot = 0;                                   // 这一局拿到几个铜钱（看广告可以变成 3 倍）
   function finish() {
-    endText(); lesson = 0; $('bTriple').hidden = !life; if (kind === 'duel') { say(''); endDot(); return room.end(); } $('gain').hidden = false; const o = g.over, won = o.win === 0, S = g.sides[0], F = g.sides[1], stars = won ? (F.score < 1 ? 3 : F.score < 3 ? 2 : 1) : 0, first = won && !camp.stars[level - 1];
+    endText(); lesson = 0; $('bTriple').hidden = !life; $('bTowers').hidden = true; if (kind === 'duel') { say(''); endDot(); return room.end(); } $('gain').hidden = false; const o = g.over, won = o.win === 0, S = g.sides[0], F = g.sides[1], stars = won ? (F.score < 1 ? 3 : F.score < 3 ? 2 : 1) : 0, first = won && !camp.stars[level - 1];
     stat.games++; if (won) stat.wins++; store.set('stat', stat); lobby.note('play'); if (won) lobby.note('win');
     const end = level === LAST, hints = T('hints'), base = SIM.pay(level, won, stars, S.score, false), { fresh, at } = first ? prize(camp, level) : { fresh: [] }; loot = SIM.pay(level, won, stars, S.score, first);
     camp.coins += loot; if (won) camp.stars[level - 1] = Math.max(camp.stars[level - 1], stars); save();
-    $('endT').textContent = !won ? T('lose') : end ? T('all') : T('pass', level); const weak = !won && todo();
-    $('endS').textContent = won ? T(end ? 'allS' : 'winS') : weak && stat.games % 2 ? T('tryUp') : hints[stat.games % hints.length];
+    $('endT').textContent = !won ? T('lose') : end ? T('all') : T('pass', level); const weak = !won && todo(), foe = LEVELS[level - 1].lv; $('bTowers').hidden = won || !life || camp.boon.towers > 0; $('bTowers').firstChild.textContent = T('retry');
+    $('endS').textContent = won ? T(end ? 'allS' : 'winS') : avg(deck()) < foe - 0.25 ? T('lowLv', foe, mean()) : weak && stat.games % 2 ? T('tryUp') : hints[stat.games % hints.length];
     $('endStars').className = ''; $('endStars').innerHTML = starRow(stars); $('gain').children[1].textContent = T('gain', num(loot)); $('gain').children[2].textContent = first ? T('first', num(loot - base)) : T('gainTip'); $('bTriple').firstChild.textContent = T('triple', num(loot * 3));
     $('endL').innerHTML = rows([S.score + ' / 5', F.score + ' / 5', S.kills, mmss(o.at)]);
     $('got').hidden = !first; if (first) { const [a, b, box] = $('got').children; a.textContent = fresh.length ? T('got') : T('chest'); b.textContent = fresh.length ? T('gotTip', at) : ''; if (fresh.length) minis(box, fresh); else box.replaceChildren(badge('vault', 104)); }
@@ -4776,6 +4782,7 @@ const HOME = (() => {
   /* 大本营倒了：每一局可以看广告复活一次 */
   const plea = () => { ART.badge($('saveC'), 'hall'); sheet('save'); snd.play('warn'); };
   tap('bLose', () => finish()); tap('bSave', () => lobby.watch('save', T('saveW'), () => { if (!g.revive(0)) return finish(); endAt = 0; hud = {}; fx.marks = fx.marks.filter(m => m.kind !== 'ruin' || m.side || m.y < MAP.H - 150); sheet(null); glide(MAP.H, 0.3); }));
+  tap('bTowers', () => lobby.watch('boon', T('boon').towers, () => { camp.boon.towers++; save(); begin('battle'); }));      // 看完马上再打这一关，两座箭塔已经站好
   tap('bDeck', () => openDeck('menu')); tap('bCards', () => openDeck('end')); tap('bShut', () => { camp.fresh = []; save(); swap = ''; snd.play('pick'); endDot(); if (from === 'room') return room.back(); if (from === 'menu') menu(); sheet(from); });
 
   /* ---------- 首页在 home.js。这里是大家都用的小东西 ---------- */
@@ -4801,7 +4808,7 @@ const HOME = (() => {
     if (!n) return nope(upAll); swap = ''; save(); snd.play('lvup'); shelf(camp.me > was); all('#mine .cell').forEach(e => again(e, 'glow')); if (camp.me > was) again($('self').firstElementChild, 'glow');
   });
   tap('bMe', () => { if (!meAble()) return nope(camp.me < TOPLV ? $('deck').querySelector('.purse') : $('bMe')); raise('me'); swap = ''; save(); snd.play('lvup'); shelf(true); again($('self').firstElementChild, 'glow'); });
-  tap('bMeAd', () => { if (camp.me < TOPLV) lobby.watch('me', T('lvn', camp.me + 1), () => { camp.me++; lobby.note('up'); swap = ''; save(); snd.play('lvup'); shelf(true); again($('self').firstElementChild, 'glow'); }); });
+  tap('bMeAd', () => { if (camp.me < TOPLV && ads.left('me') < 1) return cash(); if (camp.me < TOPLV) lobby.watch('me', T('lvn', camp.me + 1), () => { camp.me++; lobby.note('up'); swap = ''; save(); snd.play('lvup'); shelf(true); again($('self').firstElementChild, 'glow'); }); });
   function openDeck(where) { from = where; swap = ''; shown = camp.fresh[0] || (camp.own.includes(shown) ? shown : deck()[0]); shelf(); sheet('deck'); $('shelf').scrollTop = 0; }
   function cell(k) {
     const has = camp.own.includes(k), b = make('button', 'cell' + (isHi(k) ? ' hi' : '') + (has ? '' : ' shut'), '<span class="im"></span><em></em>'), box = b.firstChild; box.append(pic(k, 112)); b.dataset.k = k; b.lastChild.textContent = T('names')[k];
@@ -4814,10 +4821,12 @@ const HOME = (() => {
     if (swap && same(k) && k !== shown && (swap === 'in' ? d.includes(k) : camp.own.includes(k) && !d.includes(k))) { d[i] = put; swap = ''; shown = put; camp.fresh = camp.fresh.filter(q => q !== put); save(); snd.play('land'); fill(); shelf(); $('shelf').scrollTop = 0; again(all('#mine .cell')[i], 'glow'); return; }
     swap = ''; shown = k; snd.play('pick'); shelf();
   }
+  /* 按钮上两行字，五位数的价钱才放得下。fee：升级要多少钱，blue：蓝色按钮，没有写字的就是看广告拿铜钱 */
+  const fee = n => `<small>${T('up')}</small><span>${COIN}${num(n)}</span>`, blue = (e, s) => { e.firstChild.textContent = s || T('adTag'); e.lastChild.innerHTML = s ? '' : COIN + '+' + num(lobby.gold()); };
   /* cheer：刚刚升级了自己，说一下有什么好处 */
   function shelf(cheer) {
-    const m = $('self'), full = camp.me >= TOPLV; m.firstElementChild.textContent = camp.me; m.classList.toggle('cheer', !!cheer); m.children[1].lastElementChild.textContent = cheer ? T('meUp', camp.me) : full ? T('meTop') : T('meTip', camp.me); $('bMe').firstElementChild.innerHTML = full ? T('full') : T('up') + COIN + num(MECOST[camp.me - 1]); $('bMe').classList.toggle('off', !meAble()); $('bMe').setAttribute('aria-disabled', !meAble());
-    $('bMeAd').hidden = full || !lobby.grown() || ads.left('me') < 1; $('bMeAd').firstChild.textContent = T('adUp'); m.classList.toggle('two', !$('bMeAd').hidden);
+    const m = $('self'), full = camp.me >= TOPLV; m.firstElementChild.textContent = camp.me; m.classList.toggle('cheer', !!cheer); m.children[1].lastElementChild.textContent = cheer ? T('meUp', camp.me) : full ? T('meTop') : T('meTip', camp.me); $('bMe').firstElementChild.innerHTML = full ? T('full') : fee(MECOST[camp.me - 1]); $('bMe').classList.toggle('fee', !full); $('bMe').classList.toggle('off', !meAble()); $('bMe').setAttribute('aria-disabled', !meAble());
+    const poor = !meAble() && ads.left('me') < 1; $('bMeAd').hidden = full || !lobby.grown() || ads.left(poor ? 'coin' : 'me') < 1; blue($('bMeAd'), poor ? '' : T('adUp')); m.classList.toggle('two', !$('bMeAd').hidden);
     const d = deck(), own = Object.keys(CARDS).filter(k => camp.own.includes(k) && !d.includes(k)).sort((a, b) => camp.fresh.includes(b) - camp.fresh.includes(a) || isHi(a) - isHi(b)), lost = Object.keys(CARDS).filter(k => !camp.own.includes(k)).sort((a, b) => from1(a) - from1(b));
     tabs.forEach((b, i) => { b.textContent = T('tab', i + 1); b.classList.toggle('on', i === camp.use); b.setAttribute('aria-pressed', i === camp.use); }); upAll.firstChild.textContent = T('upAll'); upAll.classList.toggle('off', !step()); purse();
     $('mine').replaceChildren(...d.map(cell)); $('rest').replaceChildren(...own.map(cell)); $('lost').replaceChildren(...lost.map(cell)); for (const [id, l] of [['rest', own], ['lost', lost]]) $(id).hidden = $(id).previousElementSibling.hidden = !l.length;
@@ -4830,13 +4839,14 @@ const HOME = (() => {
     const k = shown, has = camp.own.includes(k), n = lvOf(k), top = n >= TOPLV, cap = has && !top && n >= camp.me, [cv1, say1, pair] = $('one').children, [b, p, dl] = say1.children, a = SIM.stats(k, has ? n : LEVELS[Math.max(0, from1(k) - 1)].lv), z = has && !top ? SIM.stats(k, n + 1) : a;
     ART.icon(cv1, k); cv1.classList.toggle('hi', isHi(k)); b.innerHTML = `${T('names')[k]}<em>${has ? T('lvn', n) + ' · ' : ''}${T('cost', CARDS[k].cost)}</em>`; p.textContent = T('texts')[k];
     const unit = (q, v) => num(v) + (T('unit')[q] || ''); dl.innerHTML = a.map(([q, v], i) => `<div><dt>${T('stat')[q]}</dt><dd>${unit(q, v)}${z[i][1] !== v ? `<ins>${unit(q, z[i][1])}</ins>` : ''}</dd></div>`).join('');
-    const up = $('bUp'), put = $('bPut'), inside = deck().includes(k); up.classList.toggle('off', !able(k)); up.setAttribute('aria-disabled', !able(k)); up.firstChild.innerHTML = !has ? T('locked', from1(k)) : top ? T('full') : cap ? T('meFirst') : T('up') + COIN + num(cost(k)); put.hidden = !has; put.firstChild.textContent = T(inside ? 'out' : 'put'); put.classList.toggle('on', !!swap); pair.classList.toggle('solo', !has);
-    const free = $('bFree'), tk = camp.ticket > 0; free.hidden = !has || top || cap || !(tk || lobby.grown() && ads.left('card') > 0); free.className = tk ? 'big tk' : 'adb'; free.firstChild.textContent = tk ? T('useTicket', camp.ticket) : T('freeUp'); pair.classList.toggle('trio', !free.hidden);
+    const up = $('bUp'), put = $('bPut'), inside = deck().includes(k); up.classList.toggle('off', !able(k)); up.setAttribute('aria-disabled', !able(k)); up.firstChild.innerHTML = !has ? T('locked', from1(k)) : top ? T('full') : cap ? T('meFirst') : fee(cost(k)); up.classList.toggle('fee', has && !top && !cap); put.hidden = !has; put.firstChild.textContent = T(inside ? 'out' : 'put'); put.classList.toggle('on', !!swap); pair.classList.toggle('solo', !has);
+    const free = $('bFree'), tk = camp.ticket > 0, gold = !tk && ads.left('card') < 1; free.hidden = !has || top || cap || !(tk || lobby.grown() && (gold ? !able(k) && ads.left('coin') > 0 : true)); free.className = tk ? 'big tk' : 'adb'; blue(free, tk ? T('useTicket', camp.ticket) : gold ? '' : T('freeUp')); pair.classList.toggle('trio', !free.hidden);
   }
   tap('bUp', () => { const k = shown; if (camp.own.includes(k) && lvOf(k) >= camp.me && camp.me < TOPLV) { nope($('self')); $('hint').hidden = false; $('hint').textContent = T('meCap'); return; } if (!able(k)) return nope(camp.own.includes(k) && lvOf(k) < TOPLV ? $('deck').querySelector('.purse') : $('bUp')); raise(k); better(k); });
   const better = k => { swap = ''; save(); snd.play('lvup'); shelf(); again($('one').firstElementChild, 'glow'); again(all('#shelf .cell').find(e => e.dataset.k === k), 'glow'); };
-  /* 不花铜钱升一级：先用升级券，没有券就看广告 */
-  tap('bFree', () => { const k = shown, up = () => { camp.lv[k]++; lobby.note('up'); better(k); }; if (!camp.own.includes(k) || lvOf(k) >= camp.me) return; if (camp.ticket > 0) { camp.ticket--; return up(); } lobby.watch('card', T('names')[k] + ' ' + T('lvn', lvOf(k) + 1), up); });
+  const cash = () => lobby.coins(() => { shelf(); again($('deck').querySelector('.purse'), 'glow'); });      // 看广告拿铜钱，和首页那个一样
+  /* 不花铜钱升一级：先用升级券，没有券就看广告；今天的免费升级用完了，就看广告拿铜钱 */
+  tap('bFree', () => { const k = shown, up = () => { camp.lv[k]++; lobby.note('up'); better(k); }; if (!camp.own.includes(k) || lvOf(k) >= camp.me) return; if (camp.ticket > 0) { camp.ticket--; return up(); } if (ads.left('card') < 1) return cash(); lobby.watch('card', T('names')[k] + ' ' + T('lvn', lvOf(k) + 1), up); });
   tap('bPut', () => {
     if (swap) { swap = ''; snd.play('pick'); return shelf(); } const inside = deck().includes(shown); if (inside && !others().some(same)) { swap = ''; shelf(); $('hint').hidden = false; $('hint').textContent = T('none'); snd.play('no'); return; }
     swap = inside ? 'out' : 'in'; snd.play('pick'); shelf(); if (inside) $('hint').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); else $('shelf').scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
